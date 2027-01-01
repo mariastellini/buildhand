@@ -19,7 +19,8 @@ it does not have. Keep entries short. buildhand proposes new entries during Brie
 | Word | Means | Not to be confused with |
 |---|---|---|
 | Task | One idea or problem, filed on the tracker with a priority, that buildhand carries from Captured to Done or Dropped. It is always in exactly one stage. | Ticket: the tracker's record that holds a task. Issue: what GitHub calls that record. |
-| Stage | Where a task is in its life. There are eight: Captured, Briefing, Ready to build, Building, Checking, Ready to accept, Done and Dropped. The stage written on the ticket is the truth. | Status or label: how a tracker displays a stage, which may be less exact. |
+| Stage | Where a task is in its life. There are eight: Captured, Briefing, Ready to build, Building, Checking, Ready to accept, Done and Dropped. The stage written on the ticket is the truth. | Status, label or column: how a tracker displays a stage, which may be less exact. |
 | Brief | The written agreement of what will be built and what will not, which the person approves before anything is built. | Briefing: the stage in which the questions are asked and the Brief is written. Briefing notes: the running list of what is settled and still open. |
 | Gate | A point where buildhand stops and waits for the person's decision. There are only two: the Brief gate and the Acceptance gate. | Blocker: something only the person can resolve, which stops work at any point. |
-| Tracker | The place where tasks are kept: GitHub Issues or Jira. The ticket on the tracker holds everything about a task. | Board: one view of the tracker. Task marker: the label that shows a ticket belongs to buildhand. |
+| Tracker | The place where tasks are kept: GitHub Issues or Jira. The ticket on the tracker holds everything about a task. | Board: a display of the tracker's tasks. Task marker: the label that shows a ticket belongs to buildhand. |
+| Board | A GitHub Project that shows a repository's tasks as cards, with a column for a stage. It displays the tracker; it is not a tracker itself. | Tracker: where the tasks are kept. In Jira, board keeps its usual Jira meaning. |
