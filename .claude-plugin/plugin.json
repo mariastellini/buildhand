@@ -6,6 +6,6 @@
     "name": "Maria Stellini"
   },
   "license": "MIT",
-  "keywords": ["product", "workflow", "jira", "delivery"],
+  "keywords": ["product", "workflow", "github", "jira", "delivery"],
   "skills": "./skills/"
 }

@@ -5,6 +5,20 @@ first. Edit it by hand, or run `/buildhand:setup` again.
 
 ## Tracker
 
+Setup keeps the block for the tracker in use and removes the other.
+
+### GitHub Issues
+
+| Setting | Value |
+|---|---|
+| Tracker | `github` |
+| Repository | `<owner>/<name>` |
+| Task marker | label `buildhand` |
+
+Each stage and each priority is shown by a label of its own, so there is nothing to map.
+
+### Jira
+
 | Setting | Value |
 |---|---|
 | Tracker | `jira` |
@@ -13,10 +27,8 @@ first. Edit it by hand, or run `/buildhand:setup` again.
 | Project key | `<KEY>` |
 | Task marker | label `buildhand` |
 
-## Stage map
-
-Which status on the board shows each stage. Several stages may share a status; the exact
-stage is always written on the ticket under `## Stage`.
+**Stage map.** Which status on the board shows each stage. Several stages may share a
+status; the exact stage is always written on the ticket under `## Stage`.
 
 | Stage | Status |
 |---|---|
@@ -29,9 +41,9 @@ stage is always written on the ticket under `## Stage`.
 | Done | `Done` |
 | Dropped | `Done`, with label `dropped` |
 
-## Priority map
+**Priority map.**
 
-| buildhand | Tracker priority |
+| buildhand | Jira priority |
 |---|---|
 | Urgent | `Highest` |
 | Next | `High` |

@@ -5,6 +5,7 @@ below. Each supported tracker has one file that says how to carry them out.
 
 | Tracker named in `docs/buildhand.md` | File to read |
 |---|---|
+| `github` | [tracker-github.md](tracker-github.md) |
 | `jira` | [tracker-jira.md](tracker-jira.md) |
 
 Read that file before the first operation. If the repository names a tracker with no file

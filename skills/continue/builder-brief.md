@@ -12,6 +12,7 @@ throughout; do not change directory into the working copy.
 
 - Fetch the base branch.
 - Branch name: `<task key>-<three or four words from the title>`, lower case, hyphens.
+  Use only letters, digits and hyphens: a key written `#12` becomes `12`.
 - If that branch already exists (locally or on the remote), reuse it and its working copy.
 - Otherwise create a working copy at `<repo root>/.buildhand/work/<task key>` from the
   fetched base branch, on the new branch.
@@ -59,7 +60,8 @@ report `tests-failing` with what fails and what you tried.
 - Push, and open a pull request against the base branch (or update the existing one).
 - Title: `<task key>: <the task's title>`.
 - Body: a plain-language summary of what changed for the person using the project, then
-  the list from "How we will know it works", then a short technical summary.
+  the list from "How we will know it works", then a short technical summary. Refer to the
+  task exactly as you were told to; never use wording that closes it automatically.
 
 ## 6. Wait for the checks
 

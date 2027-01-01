@@ -29,6 +29,8 @@ Start one general-purpose helper agent in the foreground. Give it:
 - the repository's root as an absolute path, the base branch, and the run and test
   commands from `docs/buildhand.md`;
 - the pull request link from `## Change`, or "none";
+- how the pull request should refer to the task, if the tracker's file says (for GitHub
+  Issues, `Refs #<number>` and never "Closes");
 - the instruction: "Do not call the issue tracker. Report back; I update the ticket."
 
 Keep the builder's id. Checking sends it fixes.

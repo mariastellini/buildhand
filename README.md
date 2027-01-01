@@ -17,9 +17,9 @@ never asked to approve a technical decision.
 
 | Command | What it does |
 |---|---|
-| `/buildhand:setup` | Prepares a repository and a Jira project. Run it first; run it again any time. |
+| `/buildhand:setup` | Prepares a repository and its task tracker. Run it first; run it again any time. |
 | `/buildhand:capture` | Files an idea or a problem as a task with a priority. |
-| `/buildhand:continue KEY-12` | Takes a task forward to the next decision that is yours. |
+| `/buildhand:continue 12` | Takes a task forward to the next decision that is yours. |
 
 ## How a task moves
 
@@ -40,11 +40,17 @@ new session with `/buildhand:continue`.
 ## What you need
 
 - [Claude Code](https://claude.com/claude-code)
-- A Jira project, and the Atlassian connector in Claude Code
 - A GitHub account and the GitHub command-line tool (`gh`)
+- Somewhere to keep your tasks. Pick one:
 
-You do not need Jira admin rights. buildhand works on a standard board (To Do, In Progress,
-Done) and will suggest extra statuses that make the board clearer.
+| Tracker | Choose it when | Also needs |
+|---|---|---|
+| GitHub Issues | You have no tracker yet, or the project is open source | Nothing more |
+| Jira | Your team already plans its work in Jira | The Atlassian connector in Claude Code |
+
+With Jira you do not need admin rights. buildhand works on a standard board (To Do, In
+Progress, Done) and will suggest extra statuses that make the board clearer. With GitHub
+Issues, setup adds a small set of labels that show each task's stage and priority.
 
 `/buildhand:setup` checks each of these and gives you step-by-step instructions for
 anything missing.
@@ -52,7 +58,7 @@ anything missing.
 ## Install
 
 ```
-claude plugin marketplace add <owner>/buildhand
+claude plugin marketplace add mariastellini/buildhand
 claude plugin install buildhand@buildhand
 ```
 
@@ -67,21 +73,22 @@ Then, inside the repository you want to work in:
 | File | Purpose |
 |---|---|
 | `CLAUDE.md` | A short index that every session reads first |
-| `docs/buildhand.md` | This repository's settings: Jira project, stage mapping, how to run and test |
+| `docs/buildhand.md` | This repository's settings: the tracker, how stages are shown, how to run and test |
 | `docs/wordbook.md` | The words your project uses, so they mean one thing everywhere |
 | `docs/decisions/` | One dated file per decision, so later work respects it |
 
 ## What buildhand will not do
 
 - Merge without your explicit acceptance, or while a check is failing.
-- Create anything in your GitHub or Jira account during setup. Those steps stay with you.
+- Create a repository, or change anything in Jira, during setup. Those steps stay with
+  you. The only thing setup adds to your GitHub account is its labels, after you say yes.
 - Pick up a ticket that does not carry the buildhand marker.
 - Ask you to judge code.
 
 ## Status
 
-Version 0.1. Jira is the only supported tracker. Task types, hosted previews and other
-trackers are not included yet.
+Version 0.1. GitHub Issues and Jira are the supported trackers. Task types, hosted
+previews and other trackers are not included yet.
 
 ## Licence
 

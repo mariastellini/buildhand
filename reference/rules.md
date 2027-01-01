@@ -50,9 +50,10 @@ There are two gates, and only two, where you stop and wait for the person:
 Between the gates you keep going without asking, unless you are blocked. A blocker is
 something only the person can resolve. State it plainly, record it on the ticket, and stop.
 
-The repository's stage map (in `docs/buildhand.md`) says which tracker status shows each
-stage. Several stages may share one status, so **the stage written on the ticket is the
-truth**, and the status is only how the board displays it.
+Each tracker shows a stage in its own way: a status in Jira (following the stage map in
+`docs/buildhand.md`), a label in GitHub Issues. Some trackers show several stages the same
+way, so **the stage written on the ticket is the truth**, and what the board shows is only
+a display of it.
 
 ## The ticket is the state store
 
@@ -83,11 +84,10 @@ changed. Never keep state in a comment.
 Always do both, in this order:
 
 1. Rewrite `## Stage` on the ticket.
-2. Move the ticket to the status the stage map gives for that stage (nothing to do when
-   the status is the same).
+2. Use the tracker's Move operation so the board shows the new stage.
 
-If the status the map names no longer exists in the tracker, stop and say so. Do not pick
-another status yourself.
+If the status or label the tracker needs for that stage does not exist, stop and say so.
+Do not pick another one yourself.
 
 ## Priority
 
@@ -100,7 +100,7 @@ Every task has one, set at capture.
 | Soon | Wanted, not yet |
 | Someday | Worth keeping, no plan |
 
-`docs/buildhand.md` maps these to the tracker's own priority values.
+The tracker's file says how a priority is stored.
 
 ## Blocked tasks
 

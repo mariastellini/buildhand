@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Prepare a repository and a Jira project for buildhand - check what is in place, create the local files, and guide the person through anything only they can do. Use when someone says "set up buildhand", "get started with buildhand", "check my buildhand setup", or when another buildhand skill reports that docs/buildhand.md is missing. Safe to run again at any time.
+description: Prepare a repository and its task tracker (GitHub Issues or Jira) for buildhand - check what is in place, create the local files, and guide the person through anything only they can do. Use when someone says "set up buildhand", "get started with buildhand", "check my buildhand setup", or when another buildhand skill reports that docs/buildhand.md is missing. Safe to run again at any time.
 ---
 
 # Setup
@@ -20,9 +20,11 @@ person and what the stages are.
 | Write the starter files in the repository | Create a repository on GitHub |
 | Write a first automated test workflow | Connect the Atlassian connector |
 | Add `.buildhand/` to `.gitignore` | Create or change anything in Jira |
+| Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | |
 
-Never create anything in the person's GitHub or Jira account, and never install software
-for them. Give exact steps, wait, then check again.
+Never install software for the person, never create a repository or change anything in
+Jira for them. Give exact steps, wait, then check again. The one thing setup creates in
+their GitHub account is the set of buildhand labels, and only after they say yes.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
 cover all the starter files together.
@@ -36,8 +38,8 @@ Run every check before asking for anything, so the person sees the whole picture
 | 1 | git is installed and this folder is a repository | `git rev-parse --is-inside-work-tree` |
 | 2 | The GitHub command-line tool is installed and signed in | `gh auth status` |
 | 3 | The repository exists on GitHub | `gh repo view` |
-| 4 | The Atlassian connector is available | a Jira tool is present in this session |
-| 5 | A Jira project is chosen and readable | read it through the connector |
+| 4 | A tracker is chosen and reachable | see step 4 below |
+| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, labels present |
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
@@ -58,11 +60,30 @@ handle their password or token.
 then give the steps to create one on github.com (name, private or public, no starter
 files) and the two commands that connect this folder to it. Wait, then check again.
 
-**4. The connector.** If no Jira tool is available, tell the person to add the Atlassian
-connector in Claude Code's connector settings and sign in, then start a new session and
-run `/buildhand:setup` again. Stop here; the remaining Jira steps need it.
+**4. The tracker.** If `docs/buildhand.md` already names a tracker, use it. Otherwise ask
+where the person wants their tasks to live, and recommend one:
 
-**5. The Jira project.** Ask for the project's key (the letters before the number in a
+| Tracker | Recommend it when |
+|---|---|
+| GitHub Issues | They have no tracker yet, work alone or in a small group, or the project is open source. Nothing else to connect. |
+| Jira | Their team already plans its work in Jira. |
+
+- **GitHub Issues** needs only checks 2 and 3. Confirm issues are switched on for the
+  repository (`gh repo view --json hasIssuesEnabled`); if not, give the steps to switch
+  them on in the repository's settings.
+- **Jira** needs the Atlassian connector. If no Jira tool is available in this session,
+  tell the person to add the Atlassian connector in Claude Code's connector settings and
+  sign in, then start a new session and run `/buildhand:setup` again. Stop here; the
+  remaining Jira steps need it.
+
+**5a. GitHub Issues: the labels.** buildhand needs eleven labels in the repository: the
+marker `buildhand`, six stage labels and four priority labels, as listed in
+[`../../reference/tracker-github.md`](../../reference/tracker-github.md). List the ones
+that are missing, explain in one sentence that labels are how the issue list shows each
+task's stage and priority, and create them with `gh label create` on a yes. There is no
+stage map to agree: every stage has its own label.
+
+**5b. Jira: the project.** Ask for the project's key (the letters before the number in a
 ticket, such as `SHOP` in `SHOP-12`), or offer a list of the projects they can see. Read
 the project's statuses, work types and priorities. Then settle three things:
 
@@ -105,8 +126,8 @@ project and what each means, and write those as the first entries.
 
 ## Mapping stages to statuses
 
-buildhand has eight stages. Map each to a status the project already has. Several stages
-may share one status: the exact stage is always written on the ticket.
+This applies to Jira only. buildhand has eight stages. Map each to a status the project
+already has. Several stages may share one status: the exact stage is always written on the ticket.
 
 1. List the project's statuses.
 2. Propose a map. Match by meaning, not by name. On a standard board:
@@ -139,6 +160,7 @@ may share one status: the exact stage is always written on the ticket.
 ## Running setup again
 
 On a repository that is already set up, setup checks the same eight things and reports.
-It re-reads the Jira project: if statuses were added since last time, it proposes a finer
-stage map and updates `docs/buildhand.md` on a yes. It never rewrites the wordbook or the
+With Jira it re-reads the project: if statuses were added since last time, it proposes a
+finer stage map and updates `docs/buildhand.md` on a yes. With GitHub Issues it checks the
+labels again and offers to create any that are missing. It never rewrites the wordbook or the
 decisions.
