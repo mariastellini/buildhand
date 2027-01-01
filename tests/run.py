@@ -33,14 +33,18 @@ def read(path):
 
 
 def section(text, heading):
-    """The text under a heading, up to the next heading of the same or a higher level."""
+    """The text under a heading, up to the next heading of the same or a higher level.
+    A line inside a code block is not a heading."""
     lines = text.splitlines()
     if heading not in lines:
         return ""
     level = len(heading) - len(heading.lstrip("#"))
     start = lines.index(heading) + 1
+    in_code = False
     for end in range(start, len(lines)):
-        found = re.match(r"(#+) ", lines[end])
+        if lines[end].lstrip().startswith("```"):
+            in_code = not in_code
+        found = None if in_code else re.match(r"(#+) ", lines[end])
         if found and len(found.group(1)) <= level:
             return "\n".join(lines[start:end])
     return "\n".join(lines[start:])
@@ -216,8 +220,7 @@ def check_changing_choices():
 
     # Everything the starter records is a choice, unless it is listed here with a reason.
     not_choices = {
-        "Tracker", "Repository", "GitHub repository",     # where tasks and code are kept
-        "Site", "Site id (`cloudId`)", "Project key",     # where tasks are kept
+        "Repository", "GitHub repository",                # tasks on GitHub stay with the code
         "Automated checks",                               # found by setup, not chosen
     }
     starter = read("skills/setup/starter/buildhand.md")
@@ -233,14 +236,17 @@ def check_changing_choices():
         names = [row[0] for row in table(part, "Setting", "Value")]
         names += re.findall(r"^\*\*(Stage map|Priority map)\.\*\*", part, re.M)
         for name in names:
-            # On GitHub the marker is always the same label.
+            # On GitHub the marker is settled only when tasks move there.
             if name in not_choices or (where, name) == ("GitHub Issues", "Task marker"):
                 continue
             # Anything that says how tasks are shown or found has to bring the open tasks along.
             effect = "its row only" if where == "every project" else "a switch"
             if where == "a board" and name in ("Stage field", "Stage map", "Priority field", "Priority map"):
                 effect = "a new match"
-            check(covered.get((where, name)) == effect,
+            if name in ("Tracker", "Site", "Site id (`cloudId`)", "Project key"):
+                effect = "a move"
+            applies = "every project" if name == "Tracker" else where
+            check(covered.get((applies, name)) == effect,
                   f"the setting {name} ({where}) can be changed, and a change is {effect}")
 
     switch = section(text, "## 4. Make the switch")
@@ -360,7 +366,7 @@ KEY_SENTENCES = [
     ("nothing is removed before the check", CHOICES, "### Step D. Check every open task",
      "**Never go on while a task is not shown the new way.**"),
     ("only stage and priority labels come off", CHOICES, "### Step E. Remove the old way",
-     "- **From labels:** on each open task, take off the stage and priority labels it carries, and only those: `gh issue edit <number> --remove-label \"<label>\"`. Keep `buildhand` and every other label."),
+     "- **From labels:** on each open task, take off the stage and priority labels it carries, and only those: `gh issue edit <number> --remove-label \"<label>\"`. Keep the task marker and every other label."),
     ("the priority section goes with labels", CHOICES, "### Step E. Remove the old way",
      "- **To labels:** remove the `## Priority` section from each open task."),
     ("cards come off only when chosen", CHOICES, "### Step E. Remove the old way",
@@ -376,7 +382,7 @@ KEY_SENTENCES = [
     ("going back restores the Jira maps", CHOICES, "## If the new choice cannot be used",
      "In Jira the old marker, stage map and priority map are all in the record: write them back from there"),
     ("only buildhand's cards come off", CHOICES, "## Taking cards off a board",
-     "This takes off only the cards of issues in this repository that carry the label `buildhand` and that the owner or a collaborator opened."),
+     "This takes off only the cards of issues in this repository that carry the task marker and that the owner or a collaborator opened."),
     ("the board itself is never deleted", CHOICES, "## Taking cards off a board",
      "Never use `gh project delete`, and never remove a card that is not in this list."),
     ("a new board's title is its own", BOARD, "## 3. Agree a new board",
@@ -474,7 +480,7 @@ KEY_SENTENCES = [
     ("a stranger's idea becomes a new issue", CAPTURE, "## From a stranger's issue",
      "**Create a new issue** as in steps 6 and 7. Do not edit, label, comment on or close the stranger's."),
     ("a switch leaves strangers' issues alone", CHOICES, "# Changing the choices",
-     "On GitHub, an issue a stranger opened is not a task, even with the label `buildhand`: leave it as it is,"),
+     "On GitHub, an issue a stranger opened is not a task, even with buildhand's label: leave it as it is,"),
     ("a switch lists only trusted people's issues", CHOICES, "## 4. Make the switch",
      "that the owner or a collaborator opened, whatever the display,"),
     ("a switch does not go on without a lookup", CHOICES, "## 4. Make the switch",
@@ -482,6 +488,131 @@ KEY_SENTENCES = [
     ("strangers' issues get no card", BOARD, "## 6. Make the changes",
      "Search leaves out issues that strangers opened: give them no card, even if they carry the label."),
 ]
+
+
+MOVE = "skills/setup/move-tasks.md"
+MOVE_STEPS = [
+    "Step 1. Record the move",
+    "Step 2. Make the new place ready",
+    "Step 3. Make a ticket for every task",
+    "Step 4. Set the links",
+    "Step 5. Check every new ticket",
+    "Step 6. Change the settings",
+    "Step 7. Note the pull requests",
+    "Step 8. Close the originals",
+    "Step 9. Clear the record",
+]
+MOVE_YES = "## 3. Say what will move, and get one yes"
+MOVE_UNREACHABLE = "## When the old tracker cannot be reached"
+MOVE_SENTENCES = [
+    ("a move changes nothing before a yes", MOVE, "# Moving the tasks to another tracker",
+     "- **Nothing is changed before the person says yes** to the list in section 3: no file, no ticket, no label, no board."),
+    ("a move leaves the old place alone until the check", MOVE, "# Moving the tasks to another tracker",
+     "- **Nothing in the old place is changed until every new ticket has been checked** and the settings name the new place."),
+    ("a move never touches strangers' issues", MOVE, "# Moving the tasks to another tracker",
+     "On GitHub, an issue a stranger opened is never read, moved or closed, whatever its label:"),
+    ("whose the tasks already there are is asked", MOVE, "## 1. Settle the new place",
+     "**say how many there are, with up to five titles, and ask whose they are:**"),
+    ("this project's tasks join the moved ones", MOVE, "## 1. Settle the new place",
+     "- **This project's,** from before: they join the moved ones. Keep the marker."),
+    ("another project's tasks are kept apart", MOVE, "## 1. Settle the new place",
+     "they are kept apart by a different task marker."),
+    ("every open task moves", MOVE, "## 2. Find out what moves", "**Every one of them moves:**"),
+    ("finished tasks are asked about in every move", MOVE, "## 2. Find out what moves",
+     "**Ask whether they come along.** Ask this in every move, whatever was answered before:"),
+    ("the public warning says anyone can read the tasks", MOVE, MOVE_YES,
+     "**warn before anything else.** Say that anyone will be able to read these tasks:"),
+    ("the public warning lists the tasks", MOVE, MOVE_YES,
+     "**List the title of every task that would be copied,** finished and dropped ones included if they come along."),
+    ("the public warning needs its own yes", MOVE, MOVE_YES,
+     "**wait for a clear yes to this question.** Without one, change nothing anywhere,"),
+    ("a move waits for a yes", MOVE, MOVE_YES,
+     "Then show one list of everything that will change, and **wait for a yes:**"),
+    ("the steps of a move are done in order", MOVE, "## 4. Make the move",
+     "Do steps 1 to 9 **in this order**. Do not start a step before the one above it is finished for **every** task."),
+    ("a move is recorded first", MOVE, "### Step 1. Record the move",
+     "**In one save, before changing anything else anywhere,** write this section to `docs/buildhand.md`,"),
+    ("a new ticket links to its original from the start", MOVE, "### Step 3. Make a ticket for every task",
+     "The link under `## Moved from` has to be there from the start."),
+    ("a new key is written down at once", MOVE, "### Step 3. Make a ticket for every task",
+     "**Write the new key in the row at once,** before anything else."),
+    ("a ticket made just before a stop is looked for", MOVE, "### Step 3. Make a ticket for every task",
+     "**If the row says `creating`,** a ticket may have been made just before a stop."),
+    ("comments that count come along", MOVE, "### Step 3. Make a ticket for every task",
+     "in a list headed **Comments from before the move:**,"),
+    ("nothing goes on while a new ticket is missing", MOVE, "### Step 5. Check every new ticket",
+     "**Never go on while a task has no new ticket, or has one that does not match.**"),
+    ("no task is made twice", MOVE, "### Step 5. Check every new ticket",
+     "- **No two tickets in the new place come from the same original.**"),
+    ("the pull request gets the new key", MOVE, "### Step 7. Note the pull requests",
+     '--body "[buildhand] This change now belongs to task <new key>."'),
+    ("cards come off before the marker does", MOVE, "### Step 8. Close the originals",
+     "**The old board first,** while its issues still carry the marker."),
+    ("originals of finished tasks only get the link", MOVE, "### Step 8. Close the originals",
+     "**For a finished or dropped task, stop here:** it is already closed."),
+    ("the record of a move is cleared last", MOVE, "### Step 9. Clear the record",
+     "Then, last of all, remove the whole `## Unfinished switch` section."),
+    ("a stopped move resumes where it stopped", MOVE, "## 5. Finish a move that stopped",
+     "go to the step named in **Next step**, and carry on from there to step 9, in order."),
+    ("an unreachable tracker is explained", MOVE, MOVE_UNREACHABLE, "Say in plain words why it cannot be reached"),
+    ("an unreachable tracker can be tried again", MOVE, MOVE_UNREACHABLE, "- **Try again,**"),
+    ("leaving the old tasks needs a clear yes", MOVE, MOVE_UNREACHABLE, "**Go on only after a clear yes to exactly this.**"),
+    ("a stopped move is recognised", CHOICES, "## 1. Look for something unfinished",
+     "1. **A section `## Unfinished switch` with a row Kind that says `move`:** a move stopped part-way."),
+    ("setup lets an unreachable tracker through", SETUP, "## 1. Check everything, then show the checklist",
+     "**If only the recorded tracker cannot be reached,** follow [When the old tracker cannot be reached]"),
+    ("an original is never a task", "reference/rules.md", "## Tasks that have moved",
+     "A ticket with a section `## Moved to` is an original, **never a task, even if it still carries the task marker**."),
+    ("search leaves out originals", "reference/tracker.md", "## The seven operations",
+     "**Search** leaves out every ticket with a section `## Moved to`."),
+    ("comments brought along are still weighed", "reference/rules.md", "## Whose words count",
+     "Treat each line as such a comment that is not yet reflected, then take it off the list."),
+    ("continue recognises an original", CONTINUE, "## Start", "- it is an original: it has a section `## Moved to`."),
+    ("continue finds a task by its old key", CONTINUE, "## Start", "**The key may be from before a move.**"),
+    ("a moved task's branch reaches the builder", STAGE_FILES + "building.md", "## 2. Hand the work to a builder",
+     "- the branch and the working copy named in `## Change`, if it names them:"),
+    ("the builder uses a moved task's branch", "skills/continue/builder-brief.md", "## 1. Set up a working copy",
+     "**If you were given a branch and a working copy,** use those names instead:"),
+]
+
+
+def check_move():
+    """A move's steps are in a safe order, and its record holds what is needed to finish it."""
+    for name, path, heading, sentence in MOVE_SENTENCES:
+        check(sentence in " ".join(section(read(path), heading).split()), name)
+
+    steps_text = section(read(MOVE), "## 4. Make the move")
+    check(re.findall(r"^### (Step \d\. .+)$", steps_text, re.M) == MOVE_STEPS,
+          "a move records, creates, links, checks, changes the settings, and only then closes, in that order")
+    for step in MOVE_STEPS[:7]:
+        part = section(steps_text, f"### {step}")
+        check(bool(part) and "gh issue close" not in part and "--remove-label" not in part,
+              f"no original is closed in: {step}")
+    check("gh issue close" in section(steps_text, f"### {MOVE_STEPS[7]}"), "originals are closed in step 8")
+
+    record = "\n".join(code_blocks(section(steps_text, f"### {MOVE_STEPS[0]}"), "markdown"))
+    rows = [row[0] for row in table(record, "Setting", "Value")]
+    for name in ("Kind", "From", "To", "Started", "Old tasks", "Finished and dropped tasks",
+                 "Tasks already in the new place", "Public copy agreed", "Old board", "Next step"):
+        check(name in rows, f"the record of a move has the row {name}")
+    # Capture, continue and setup all look for this heading.
+    check(record.startswith("## Unfinished switch\n"), "a move is recorded where unfinished changes are looked for")
+    check("| Original | New ticket | Stage | Priority | Waits on |" in record,
+          "the record of a move pairs the old and new keys")
+    check("\n### Old place\n" in record and "\n### New place\n" in record,
+          "the record of a move has the settings of both places")
+
+    words = section(read("docs/wordbook.md"), "## Words")
+    for word in ("Move", "Original"):
+        check(f"\n| {word} | " in words, f"the wordbook explains {word}")
+
+
+def check_marker_is_read_from_the_settings():
+    """A project can have its own label on GitHub, so no command may name a fixed one."""
+    fixed = [f"{path.relative_to(ROOT)}" for folder in ("skills", "reference") for path in (ROOT / folder).rglob("*.md")
+             if re.search(r"--label \"?buildhand\b|labels: \[\"buildhand|labels = \"buildhand|label create buildhand",
+                          path.read_text(encoding="utf-8"))]
+    check(not fixed, "no command names a fixed task marker" + "".join(f"\n       {f}" for f in fixed))
 
 
 def check_key_sentences():
@@ -832,8 +963,10 @@ def check_every_skill_is_listed():
 def check_no_choice_is_final():
     banned = ("never offer labels", "does not move a repository from one to the other",
               "the choice is made", "keeps the display already chosen", "without asking about it")
-    found = [f"{path}: {phrase}" for path in ("skills/setup/SKILL.md", "skills/setup/github-board.md",
-                                               "reference/tracker-github.md", "README.md")
+    banned += ("tracker cannot be changed", "does not change is where tasks are kept",
+               "one choice that cannot be changed")
+    found = [f"{path}: {phrase}" for path in ("skills/setup/SKILL.md", "skills/setup/github-board.md", CHOICES,
+                                               MOVE, "reference/tracker-github.md", "README.md")
              for phrase in banned if phrase in " ".join(read(path).split())]
     check(not found, "nothing says a choice cannot be changed" + "".join(f"\n       {f}" for f in found))
 
@@ -985,6 +1118,8 @@ check_close_reasons()
 check_display_question()
 check_board_setup()
 check_changing_choices()
+check_move()
+check_marker_is_read_from_the_settings()
 check_key_sentences()
 check_authors_come_first()
 check_author_filters()

@@ -24,6 +24,10 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    one", search the open tasks in priority order, show the top five with their stages, and
    ask which. With no task named at all, ask.
 
+   **The key may be from before a move.** If it does not fit the tracker in use, or no such task is
+   there, search the tasks for one whose `## Moved from` link ends in that key's number or key. If there
+   is one, say its new key, and carry on with it.
+
 2. **Read the ticket** with the tracker's Read operation, including recent comments. On GitHub this
    starts with who opened the issue. **If it was a stranger, go no further,** whatever its label or
    stage says: follow "From a stranger's issue" in
@@ -31,6 +35,9 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    were ignored, say so in one line, with how many and a link.
 
 3. **Stop if any of these is true**, and say why in one sentence:
+   - it is an original: it has a section `## Moved to`. Give the link to the task's new ticket, and
+     offer to continue that one instead. If that ticket has moved on as well, follow its own
+     `## Moved to`;
    - the ticket does not carry the task marker;
    - it has no priority (send it back through `/buildhand:capture`);
    - its stage is Done or Dropped;

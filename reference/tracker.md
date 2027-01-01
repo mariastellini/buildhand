@@ -24,7 +24,9 @@ here, stop and say that buildhand does not support it yet.
 | **Search** | a filter: open tasks, by stage, by priority | a list of tasks |
 
 Every operation applies only to tickets that carry the task marker. **Create** adds the
-marker; **Search** filters on it; the others refuse a ticket without it.
+marker; **Search** filters on it; the others refuse a ticket without it. None applies to an original,
+the ticket a moved task had before, as "Tasks that have moved" in [rules.md](rules.md) says:
+**Search** leaves out every ticket with a section `## Moved to`.
 
 On GitHub they also apply only to issues opened by the owner or a collaborator, as "Whose words
 count" in [rules.md](rules.md) says. **Read** finds out who wrote the ticket and each comment before
@@ -49,6 +51,7 @@ seven operations, and neither is the **Link** operation, which joins two tasks.
 
 Write one file, `tracker-<name>.md`, that explains each of the seven operations for that
 tracker, including how it shows a stage, how it stores the marker and how it records "blocks".
-Say how it finds out who wrote a ticket or a comment, or that it does not check. Also explain
-how to form the link to the whole tracker. Add a row to the table above. No skill needs to
+Say how an original is closed when tasks move away, in step 8 of
+[move-tasks.md](../skills/setup/move-tasks.md). Say how it finds out who wrote a
+ticket or a comment, or that it does not check. Also explain how to form the link to the whole tracker. Add a row to the table above. No other skill needs to
 change.

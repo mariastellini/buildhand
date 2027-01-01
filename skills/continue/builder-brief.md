@@ -13,6 +13,9 @@ throughout; do not change directory into the working copy.
 - Fetch the base branch.
 - Branch name: `<task key>-<three or four words from the title>`, lower case, hyphens.
   Use only letters, digits and hyphens: a key written `#12` becomes `12`.
+- **If you were given a branch and a working copy,** use those names instead: the task has moved from
+  another tracker, and its work keeps the names it had. The working copy is the folder of that name in
+  `<repo root>/.buildhand/work/`. If it is missing, create it there from that branch.
 - **If you were given a pull request, check whose it is first,** as "Pull requests" in
   [`../../reference/github-authors.md`](../../reference/github-authors.md#pull-requests) says,
   before fetching its branch. If it is a stranger's or comes from a fork, do not use it: carry on as

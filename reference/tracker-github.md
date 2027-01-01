@@ -32,7 +32,7 @@ These hold for both displays:
 
 | What | How it is stored |
 |---|---|
-| The marker | the label `buildhand` |
+| The marker | the label in the **Task marker** row of the settings. It is `buildhand`, unless a move chose another to keep two projects' tasks apart |
 | "A blocks B" | a line `- #A` under `## Blocked by` in B's description |
 | The open stages (Captured to Ready to accept) | the issue is open |
 | Done | the issue is closed as completed |
@@ -41,8 +41,8 @@ These hold for both displays:
 The `## Stage` section on the issue is always written, and is the truth if the display
 disagrees.
 
-Refuse to edit, move, comment on or link an issue that does not carry the `buildhand`
-label, or that a stranger opened. Say which issue and why.
+Refuse to edit, move, comment on or link an issue that does not carry the task
+marker, or that a stranger opened. Say which issue and why.
 
 ### With labels
 
@@ -132,7 +132,7 @@ take its line out of `## Blocked by`,** and do it only on the person's yes.
 ### With labels
 
 **Create.** `gh issue create` with the title, the description from a file
-(`--body-file`), and three labels: `buildhand`, `stage: captured` and the priority label.
+(`--body-file`), and three labels: the task marker, `stage: captured` and the priority label.
 Return the issue number and its link.
 
 **Read.** In this order:
@@ -155,7 +155,7 @@ Return the issue number and its link.
 If a stage label does not exist in the repository, stop and suggest running
 `/buildhand:setup` again. Do not create labels from here.
 
-**Search.** `gh issue list --label buildhand --limit 1000` with further filters, **twice**, as
+**Search.** `gh issue list --label "<task marker>" --limit 1000` with further filters, **twice**, as
 [Lists of issues](github-authors.md#lists-of-issues) says: first for the authors, then for the
 issues of the trusted ones only. Without `--limit` only the first 30 are returned.
 
@@ -175,7 +175,7 @@ The second time, use
    for Captured or for the priority, stop before creating anything.
 2. Add `## Priority` to the description, straight after `## Stage`. Create the issue:
    `gh issue create` with the title, the description from a file (`--body-file`) and the
-   one label `buildhand`.
+   one label that is the task marker.
 3. [Set the card](#setting-the-card) to the column for Captured and to the priority.
 
 Return the issue number and its link. If step 3 fails, the task is still captured: say that
@@ -218,8 +218,8 @@ adds the card.
 issues of the trusted ones only:
 
 ```
-gh issue list --label buildhand --state open --limit 1000 --json number,author,url --jq '.[] | [.number, .author.login // "-", .author.is_bot, .url] | @tsv'
-gh issue list --label buildhand --state open --limit 1000 --json number,title,body,createdAt,url,author --jq '[.[] | select(.author.login | IN("<trusted login>", "<trusted login>"))]'
+gh issue list --label "<task marker>" --state open --limit 1000 --json number,author,url --jq '.[] | [.number, .author.login // "-", .author.is_bot, .url] | @tsv'
+gh issue list --label "<task marker>" --state open --limit 1000 --json number,title,body,createdAt,url,author --jq '[.[] | select(.author.login | IN("<trusted login>", "<trusted login>"))]'
 ```
 
 Without `--limit` only the first 30 are returned. If exactly 1000 come back, raise it and
@@ -312,6 +312,9 @@ No such entry means the card is missing.
    do.
 
 Never report a card as moved that you did not see in its column.
+
+If a move left a full link to a ticket on another tracker under `## Blocked by`, see "Blocked tasks" in
+[rules.md](rules.md).
 
 ## Pull requests
 

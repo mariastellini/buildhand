@@ -18,7 +18,7 @@ How to carry out the seven tracker operations in Jira, through the Atlassian con
 
 | Marker | On create | In a search | To check a ticket |
 |---|---|---|---|
-| A label (default `buildhand`) | add it to `labels` | `labels = "buildhand"` | the label is present |
+| A label (default `buildhand`) | add it to `labels` | `labels = "<label>"` | the label is present |
 | A work type | create with that work type | `issuetype = "<name>"` | the work type matches |
 
 Refuse to edit, move, comment on or link a ticket that does not carry the marker. Say which
@@ -51,8 +51,9 @@ the Jira priority from the priority map, and the marker. When the marker is a la
 the project's ordinary task work type. Return the key and the browse link.
 
 **Read.** `getJiraIssue` for the key, asking for description, status, priority, labels,
-work type and links. If the ticket has comments, fetch the latest few: they say where the
-last session stopped.
+work type and links. What the task waits on is in its `Blocks` links, and after a move possibly also
+under `## Blocked by` in the description, as "Blocked tasks" in [rules.md](rules.md) says. If the
+ticket has comments, fetch the latest few: they say where the last session stopped.
 
 **Edit description.** `editJiraIssue` with the full description. Always read first and
 send the whole text back with one section changed.
@@ -72,7 +73,7 @@ it with the connector's `discover` tool and run it with its write tool.
 **Search.** `searchJiraIssuesUsingJql`. The base filter is the project plus the marker:
 
 ```
-project = <KEY> AND labels = "buildhand"
+project = <KEY> AND labels = "<task marker>"
 ```
 
 Add `AND statusCategory != Done` for open tasks and `ORDER BY priority DESC, created ASC`

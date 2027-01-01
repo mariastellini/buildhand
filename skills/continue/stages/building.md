@@ -32,6 +32,8 @@ Start one general-purpose helper agent in the foreground. Give it:
 - the pull request link from `## Change`, once you have checked
   [whose it is](../../../reference/github-authors.md#pull-requests), or "none". Never hand over a
   stranger's pull request, or one from a fork;
+- the branch and the working copy named in `## Change`, if it names them: the task has moved, and they
+  keep the names they had before;
 - how the pull request should refer to the task, if the tracker's file says (for GitHub
   Issues, `Refs #<number>` and never "Closes");
 - the instruction: "Do not call the issue tracker. Report back; I update the ticket."
@@ -47,7 +49,7 @@ The builder ends with exactly one of these.
 
 | Report | Meaning | What you do |
 |---|---|---|
-| `change-ready <link>` | The pull request is open and its checks are green | Write the link into `## Change`. Move to **Checking**. Read [checking.md](checking.md) and carry on. |
+| `change-ready <link>` | The pull request is open and its checks are green | Write the link into `## Change`, keeping any branch and working copy named there. Move to **Checking**. Read [checking.md](checking.md) and carry on. |
 | `tests-failing` | It could not get the tests to pass in two attempts | Blocker. See below. |
 | `checks-stuck <link>` | The automated checks did not finish in time | Ask the person whether to wait again. |
 | `base-broken <link>` | The checks fail on something this change did not touch, and the base branch fails too | Blocker: the base branch needs fixing first, as its own task. |

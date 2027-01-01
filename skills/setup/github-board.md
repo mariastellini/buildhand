@@ -26,9 +26,9 @@ The path through this file: check the permission (step 1). If no board is record
 where it comes from (step 2), agree what to add (step 3 or 4), then make the changes
 (step 6). If a board is recorded, go from step 1 to step 5.
 
-**When [`change-choices.md`](change-choices.md) sent you here to settle a board or a match,**
-steps 1 to 4 only settle what to do. Do not ask for the yes in step 3 or 4, and do not go on to
-step 6: take the list back there, where one yes covers every change.
+**When [`change-choices.md`](change-choices.md) or [`move-tasks.md`](move-tasks.md) sent you here to
+settle a board or a match,** steps 1 to 4 only settle what to do. Do not ask for the yes in step 3 or 4,
+and do not go on to step 6: take the list back there, where one yes covers every change.
 
 ## 1. Check the permission
 
@@ -98,7 +98,7 @@ Say what will be added, and wait for a yes:
 - eight columns, one for each stage: Captured, Briefing, Ready to build, Building, Checking, Ready to accept, Done, Dropped;
 - a priority on each card: Urgent, Next, Soon, Someday;
 - a board view named `Tasks`, which shows the cards in those columns;
-- the label `buildhand` in the repository, if it is missing;
+- the label used as the task marker, `buildhand`, in the repository, if it is missing;
 - a card for each open task the repository already has, if any. Say how many;
 - the board's details, in `docs/buildhand.md`.
 
@@ -157,7 +157,7 @@ On the yes, go to step 6. Each stage and each priority maps to the option of the
      its filter or fields hide. If there is no such view, use the board's own address.
 
 8. **Get one yes** for the additions they took, plus these, which buildhand cannot work
-   without: the label `buildhand` in the repository, if it is missing; a card for each open
+   without: the label used as the task marker, if the repository lacks it; a card for each open
    task the repository already has, if any (say how many); and the board's details in
    `docs/buildhand.md`. Then go to step 6. Without a yes to these, change nothing and ask
    step 2's question again.
@@ -187,7 +187,7 @@ Read [the board's details](#reading-the-boards-details).
   |---|---|
   | No line **Board setup** in the settings | an earlier setup stopped part-way |
   | The two fields, and every option in both maps | list what is missing by name |
-  | The label `buildhand` | list it |
+  | The label used as the task marker | list it |
   | A view that will do, as in step 4 point 5 | list it |
 
   If anything is listed, or an earlier setup stopped, say what is left, including setting
@@ -251,7 +251,9 @@ already there**, so that it can be run again after stopping part-way.
    While the **Board setup** row is there, every run of setup knows there is more to do, and no task can be
    filed or continued. On a board already marked, keep that row as it is, and change **Board view**
    only if something else was agreed since. During a switch all of
-   this is already recorded: only put in the number and link of a board just created.
+   this is already recorded: only put in the number and link of a board just created. During a
+   move, the board's settings are in the record, under **New place**: read and write them there, and
+   leave `## Tracker` alone.
 
 3. **The columns.** Add the options in the stage map that the column field lacks, as in
    [Changing a field's options](#changing-a-fields-options).
@@ -275,7 +277,7 @@ already there**, so that it can be run again after stopping part-way.
    [Adding a board view](#adding-a-board-view). A new project opens as a table, so a new
    board always needs this.
 
-6. **The label,** if it is missing: `gh label create buildhand --repo <owner/name>`.
+6. **The label,** if it is missing: `gh label create "<task marker>" --repo <owner/name>`.
 
 7. **The cards of the open tasks.** List the open tasks and set each one's card from the
    stage and priority on its issue, with the Search and "Setting the card" instructions in
