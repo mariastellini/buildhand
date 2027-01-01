@@ -98,7 +98,7 @@ Say what will be added, and wait for a yes:
 - eight columns, one for each stage: Captured, Briefing, Ready to build, Building, Checking, Ready to accept, Done, Dropped;
 - a priority on each card: Urgent, Next, Soon, Someday;
 - a board view named `Tasks`, which shows the cards in those columns;
-- the label used as the task marker, `buildhand`, in the repository, if it is missing;
+- the label used as the task marker, if the repository lacks it;
 - a card for each open task the repository already has, if any. Say how many;
 - the board's details, in `docs/buildhand.md`.
 

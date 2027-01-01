@@ -431,7 +431,7 @@ KEY_SENTENCES = [
      "the third value is `true`: its branch is in this repository."),
     ("a refused pull request is explained", AUTHORS, "## Pull requests", "Otherwise **refuse it and say why,**"),
     ("an unapproved Brief is not built after a refusal", AUTHORS, "## Pull requests",
-     "**Captured or Briefing:** take the link out of `## Change`, say so, and carry on with that stage. **Never move the task to Building from here,** even if there is a `## Brief`:"),
+     "**Captured or Briefing:** take the link out of `## Change`, with any branch and working copy named there, say so, and carry on with that stage. **Never move the task to Building from here,** even if there is a `## Brief`:"),
     ("building afresh is offered only once the Brief is approved", AUTHORS, "## Pull requests",
      "**Ready to build or later:** the Brief is approved, so offer to make the change from it instead."),
     ("a fork is explained when one is refused", AUTHORS, "## Pull requests",
@@ -549,11 +549,57 @@ MOVE_SENTENCES = [
     ("cards come off before the marker does", MOVE, "### Step 8. Close the originals",
      "**The old board first,** while its issues still carry the marker."),
     ("originals of finished tasks only get the link", MOVE, "### Step 8. Close the originals",
-     "**For a finished or dropped task, stop here:** it is already closed."),
+     "**For a finished or dropped task, go to point 6:** it is already closed, and only gets the link."),
     ("the record of a move is cleared last", MOVE, "### Step 9. Clear the record",
-     "Then, last of all, remove the whole `## Unfinished switch` section."),
+     "Then, last of all, remove the whole `## Unfinished switch` section,"),
     ("a stopped move resumes where it stopped", MOVE, "## 5. Finish a move that stopped",
      "go to the step named in **Next step**, and carry on from there to step 9, in order."),
+    ("leaving the old tasks holds to the end", MOVE, "## 4. Make the move",
+     "**If Old tasks says `leave behind`, never read or change anything in the old place, even if it can be reached again.** Do every step except 8, so that 9 follows 7,"),
+    ("a task left behind is never touched", MOVE, "## 4. Make the move",
+     "**A row that says `left behind` is never touched,** in any step:"),
+    ("an original without a new ticket is never closed", MOVE, "### Step 8. Close the originals",
+     "**Only a row with a new key:** never close an original without one."),
+    ("a closed original is written down", MOVE, "### Step 8. Close the originals",
+     "Read it back, and write `yes` under **Original closed**."),
+    ("leaving the rest behind is recorded in one save", MOVE, MOVE_UNREACHABLE,
+     "**In one save,** write `leave behind` under **Old tasks** and `left behind` in every row that has no new key. If **Next step** is 8, make it 9."),
+    ("a resumed move follows what the record says", MOVE, "## 5. Finish a move that stopped",
+     "- **`leave behind`:** check that the new place can be used, as in point 1 of section 1."),
+    ("calling off is recorded before anything is closed", MOVE, "### Calling the move off",
+     "On the yes, and before closing anything, write `call off` under **Old tasks**."),
+    ("calling off is finished on resume", MOVE, "## 5. Finish a move that stopped",
+     "- **`call off`:** go to [Calling the move off](#calling-the-move-off), and do nothing else here."),
+    ("a ticket made before a stop is not looked for by date", MOVE, "### Step 3. Make a ticket for every task",
+     "Do not limit the list by date."),
+    ("tasks that were already there are not taken for copies", MOVE, "### Step 3. Make a ticket for every task",
+     "not among **Tasks already in the new place**."),
+    ("Jira is not searched by time", "reference/tracker-jira.md", "## The operations",
+     "Do not search by a time: Jira reads it in the person's own timezone,"),
+    ("the recorded stage is the one written", MOVE, "### Step 3. Make a ticket for every task",
+     "If it is missing, or is not the stage in the record, write the stage in the record with today's date."),
+    ("the move's choices are not asked again", SETUP, "## 1. Check everything, then show the checklist",
+     "**If this finished a move,** do checks 4 and 5 again for the tracker now in `docs/buildhand.md`."),
+    ("the display a move settled is kept", SETUP, "## 2. Fix what is missing",
+     "when this run started, or a move in this run ended there:**"),
+    ("the Jira choices a move settled are kept", SETUP, "## 2. Fix what is missing", "or a move in this run ended in Jira,"),
+    ("comments written during a move are found at the check", MOVE, "### Step 5. Check every new ticket",
+     "Add any that is not reflected in the new ticket yet, such as one written since it was made,"),
+    ("comments are read once more before closing", MOVE, "### Step 8. Close the originals",
+     "**Read it and its comments that count once more.**"),
+    ("a move keeps a blocker its stranger closed", MOVE, "## 2. Find out what moves",
+     "one that a stranger opened and closed themselves does."),
+    ("a blocker left on GitHub follows the same rule", "reference/rules.md", "## Blocked tasks",
+     "for a GitHub issue, the rule under Link in [tracker-github.md](tracker-github.md) decides."),
+    ("a failed lookup also warns on resume", MOVE, "## 5. Finish a move that stopped",
+     "If it says `PUBLIC` or the lookup fails, and **Public copy agreed** is not `yes`, give the warning"),
+    ("a refused pull request leaves no branch to move", MOVE, "## 2. Find out what moves",
+     "**If it may not be used, the task has no branch,** whatever `## Change` says."),
+    ("a refused pull request's branch is not handed over", STAGE_FILES + "building.md", "## 2. Hand the work to a builder",
+     "Hand them over only if there is no pull request, or the one there passed that check;"),
+    ("the builder drops a refused pull request's branch", "skills/continue/builder-brief.md", "## 1. Set up a working copy",
+     "If a pull request you were given fails the check below, use neither:"),
+    ("an old key is matched whole", CONTINUE, "## Start", "a link ending in `/112` does not match `12`."),
     ("an unreachable tracker is explained", MOVE, MOVE_UNREACHABLE, "Say in plain words why it cannot be reached"),
     ("an unreachable tracker can be tried again", MOVE, MOVE_UNREACHABLE, "- **Try again,**"),
     ("leaving the old tasks needs a clear yes", MOVE, MOVE_UNREACHABLE, "**Go on only after a clear yes to exactly this.**"),
@@ -592,15 +638,36 @@ def check_move():
 
     record = "\n".join(code_blocks(section(steps_text, f"### {MOVE_STEPS[0]}"), "markdown"))
     rows = [row[0] for row in table(record, "Setting", "Value")]
-    for name in ("Kind", "From", "To", "Started", "Old tasks", "Finished and dropped tasks",
+    for name in ("Kind", "From", "To", "Old tasks", "Finished and dropped tasks",
                  "Tasks already in the new place", "Public copy agreed", "Old board", "Next step"):
         check(name in rows, f"the record of a move has the row {name}")
     # Capture, continue and setup all look for this heading.
     check(record.startswith("## Unfinished switch\n"), "a move is recorded where unfinished changes are looked for")
-    check("| Original | New ticket | Stage | Priority | Waits on |" in record,
+    check("| Original | New ticket | Stage | Priority | Waits on | Original closed |" in record,
           "the record of a move pairs the old and new keys")
     check("\n### Old place\n" in record and "\n### New place\n" in record,
           "the record of a move has the settings of both places")
+
+    close = section(steps_text, f"### {MOVE_STEPS[7]}")
+    order = [close.find(text) for text in ("once more.**", "Add `## Moved to`", "**Close it.**",
+                                           "**Take the marker off, last.**", "write `yes` under")]
+    check(0 <= order[0] and order == sorted(order), "an original is read, linked, closed, unmarked and only then recorded")
+    off = section(read(MOVE), "### Calling the move off")
+    check(0 <= off.find("write `call off`") < off.find("close the new ticket"), "calling off is recorded first")
+
+    github = section(read("reference/tracker-github.md"), "## The operations")
+    searches = {name[4:].lower(): section(github, name).partition("**Search.**")[2]
+                for name in ("### With labels", "### With a board")}
+    searches["jira"] = section(read("reference/tracker-jira.md"), "## The operations").partition("**Search.**")[2]
+    for where, text in searches.items():
+        plain = " ".join(text.split())
+        check("**Leave out every" in plain and "with a section `## Moved to`" in plain,
+              f"{where}, Search leaves out originals")
+        fields = re.findall(r"--json (number,title[\w,]*)", text)
+        check("description" in plain if where == "jira" else bool(fields) and all("body" in f.split(",") for f in fields),
+              f"{where}, Search fetches the description that shows an original")
+    check("`buildhand`" not in section(read(BOARD), "## 3. Agree a new board"),
+          "a new board is agreed without naming a fixed task marker")
 
     words = section(read("docs/wordbook.md"), "## Words")
     for word in ("Move", "Original"):

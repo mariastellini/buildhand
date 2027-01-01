@@ -25,8 +25,9 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    ask which. With no task named at all, ask.
 
    **The key may be from before a move.** If it does not fit the tracker in use, or no such task is
-   there, search the tasks for one whose `## Moved from` link ends in that key's number or key. If there
-   is one, say its new key, and carry on with it.
+   there, search the tasks, open and closed, for one whose `## Moved from` link has that key as its whole last
+   part: a link ending in `/112` does not match `12`. If there is one, say its new key, and carry on with it.
+   If more than one task could be meant, ask which.
 
 2. **Read the ticket** with the tracker's Read operation, including recent comments. On GitHub this
    starts with who opened the issue. **If it was a stranger, go no further,** whatever its label or

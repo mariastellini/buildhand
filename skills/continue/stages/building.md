@@ -33,7 +33,8 @@ Start one general-purpose helper agent in the foreground. Give it:
   [whose it is](../../../reference/github-authors.md#pull-requests), or "none". Never hand over a
   stranger's pull request, or one from a fork;
 - the branch and the working copy named in `## Change`, if it names them: the task has moved, and they
-  keep the names they had before;
+  keep the names they had before. Hand them over only if there is no pull request, or the one there passed
+  that check;
 - how the pull request should refer to the task, if the tracker's file says (for GitHub
   Issues, `Refs #<number>` and never "Closes");
 - the instruction: "Do not call the issue tracker. Report back; I update the ticket."

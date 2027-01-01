@@ -69,7 +69,8 @@ task whose author has since lost access counts as a stranger's.
 
    `true` is an automated account: a stranger.
 2. Find out who is trusted, once for each login.
-3. Run it again with the fields you need and `author`, keeping only the trusted logins:
+3. Run it again with the fields you need and `author`, keeping only the trusted logins. When listing tasks,
+   add `body` and leave out [originals](rules.md#tasks-that-have-moved):
 
    ```
    --json number,title,author --jq '[.[] | select(.author.login | IN("<login>", "<login>"))]'
@@ -98,12 +99,13 @@ copy of the repository that people you have not given access can change." Do not
 look at its changes, start it or merge it. What comes next depends on the task's stage:
 
 - **If a lookup failed,** leave the link and the stage as they are, offer to try again, and stop.
-- **Captured or Briefing:** take the link out of `## Change`, say so, and carry on with that stage.
+- **Captured or Briefing:** take the link out of `## Change`, with any branch and working copy named there,
+  say so, and carry on with that stage.
   **Never move the task to Building from here,** even if there is a `## Brief`: it is written before
   the person approves it, and they still have to.
 - **Ready to build or later:** the Brief is approved, so offer to make the change from it instead. On
-  a yes, take the link out of `## Change`, move the task to Building and build with no existing pull
-  request. Otherwise stop, with the stage as it is.
+  a yes, take the same out of `## Change`, move the task to Building and build with no existing pull
+  request, on a new branch. Otherwise stop, with the stage as it is.
 
 ## The visible text of a stranger's issue
 

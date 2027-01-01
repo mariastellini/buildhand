@@ -162,8 +162,8 @@ There is no override. The one thing that can be taken off the list, on the perso
 that is closed but still blocks because of who closed it, as the GitHub tracker's file describes.
 
 After a move, `## Blocked by` can hold a full link to a ticket that is not a task and stayed on another
-tracker. It blocks like any other. Look up whether it is finished, without reading the rest of it. If you
-cannot, ask the person, and take the line out on their word that it is finished.
+tracker. It blocks like any other. Look up whether it is finished, without reading the rest of it; for a
+GitHub issue, the rule under Link in [tracker-github.md](tracker-github.md) decides. If you cannot, ask the person, and take the line out on their word that it is finished.
 
 ## Tasks that have moved
 

@@ -157,7 +157,8 @@ If a stage label does not exist in the repository, stop and suggest running
 
 **Search.** `gh issue list --label "<task marker>" --limit 1000` with further filters, **twice**, as
 [Lists of issues](github-authors.md#lists-of-issues) says: first for the authors, then for the
-issues of the trusted ones only. Without `--limit` only the first 30 are returned.
+issues of the trusted ones only. Without `--limit` only the first 30 are returned. **Leave out every issue
+with a section `## Moved to` in its `body`:** it is an original, not a task.
 
 - open tasks: `--state open`
 - by stage: `--label "stage: ready to accept"`
@@ -165,7 +166,7 @@ issues of the trusted ones only. Without `--limit` only the first 30 are returne
 - what is next: list open tasks and order them urgent, next, soon, someday, oldest first
 
 The second time, use
-`--json number,title,labels,createdAt,author --jq '[.[] | select(.author.login | IN("<trusted login>", "<trusted login>"))]'`.
+`--json number,title,body,labels,createdAt,url,author --jq '[.[] | select(.author.login | IN("<trusted login>", "<trusted login>"))]'`.
 
 ### With a board
 
@@ -223,7 +224,8 @@ gh issue list --label "<task marker>" --state open --limit 1000 --json number,ti
 ```
 
 Without `--limit` only the first 30 are returned. If exactly 1000 come back, raise it and
-search again. Then filter the results yourself:
+search again. **Leave out every issue with a section `## Moved to` in its `body`:** it is an original, not
+a task. Then filter the results yourself:
 
 - **open tasks:** all of them
 - **by stage:** read `## Stage` in each `body`. A task without that section is Captured. For

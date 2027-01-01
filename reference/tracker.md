@@ -26,7 +26,7 @@ here, stop and say that buildhand does not support it yet.
 Every operation applies only to tickets that carry the task marker. **Create** adds the
 marker; **Search** filters on it; the others refuse a ticket without it. None applies to an original,
 the ticket a moved task had before, as "Tasks that have moved" in [rules.md](rules.md) says:
-**Search** leaves out every ticket with a section `## Moved to`.
+**Search** leaves out every ticket with a section `## Moved to`. Only setup, finishing a move, works on one.
 
 On GitHub they also apply only to issues opened by the owner or a collaborator, as "Whose words
 count" in [rules.md](rules.md) says. **Read** finds out who wrote the ticket and each comment before

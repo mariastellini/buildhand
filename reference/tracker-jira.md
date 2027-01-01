@@ -76,6 +76,10 @@ it with the connector's `discover` tool and run it with its write tool.
 project = <KEY> AND labels = "<task marker>"
 ```
 
+Ask for the summary, description, status, priority, labels and work type, and read every page of results.
+**Leave out every ticket with a section `## Moved to` in its description:** it is an original, not a task.
+Do not search by a time: Jira reads it in the person's own timezone, so a ticket can be missed.
+
 Add `AND statusCategory != Done` for open tasks and `ORDER BY priority DESC, created ASC`
 for "what is next". Jira cannot search by buildhand stage when several stages share one
 status: search by status, then read `## Stage` on each result.

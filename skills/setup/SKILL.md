@@ -77,6 +77,10 @@ fixing anything else:
 2. Follow [`change-choices.md`](change-choices.md). It finishes a switch or a move that stopped part-way, or
    goes through every choice with its current answer filled in.
 
+**If this finished a move,** do checks 4 and 5 again for the tracker now in `docs/buildhand.md`. The move
+settled its display or project, its marker and its maps: use what is recorded, and do not ask about them in
+steps 4 to 5b.
+
 Then work through what is not done, top to bottom.
 
 ## 2. Fix what is missing
@@ -115,9 +119,9 @@ where the person wants their tasks to live, and recommend one:
 **5a. GitHub Issues: the display.** First settle how each task's stage and priority are
 shown.
 
-- **`docs/buildhand.md` already named GitHub Issues as the tracker when this run started:** the
-  person has just kept or changed this choice in [`change-choices.md`](change-choices.md), so do
-  not ask again. Use the setting **Stages and priorities shown with**. If there is no such
+- **`docs/buildhand.md` already named GitHub Issues as the tracker when this run started, or a move in
+  this run ended there:** the person has already settled this choice, in
+  [`change-choices.md`](change-choices.md) or in the move, so do not ask again. Use the setting **Stages and priorities shown with**. If there is no such
   setting, it is labels: do not add the setting.
 - **Otherwise, ask.** Say that every task is an issue in the repository either way, and
   recommend one:
@@ -149,8 +153,8 @@ together with the tracker's.
 ticket, such as `SHOP` in `SHOP-12`), or offer a list of the projects they can see. Read
 the project's statuses, work types and priorities. Once the project can be read, the
 tracker is set: show its link, if this run has not shown it yet. If the three things below were
-already recorded when this run started, they were kept or changed in
-[`change-choices.md`](change-choices.md): do not ask again. Otherwise settle them:
+already recorded when this run started, or a move in this run ended in Jira, they were settled in
+[`change-choices.md`](change-choices.md) or in the move: do not ask again. Otherwise settle them:
 
 - **The stage map.** Follow [Mapping stages to statuses](#mapping-stages-to-statuses).
 - **The task marker.** The default is the label `buildhand`, which needs no admin rights.

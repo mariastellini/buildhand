@@ -1,7 +1,7 @@
 # Setup can change any choice except the tracker, and open tasks follow the change
 
 - **Date:** 2027-01-01
-- **Standing:** in force, except that where tasks are kept cannot be changed, which is replaced by 2027-01-01-setup-can-change-the-tracker.md
+- **Standing:** in force, except that where tasks are kept can now be changed, and finished and dropped tasks can come along then: see 2027-01-01-setup-can-change-the-tracker.md
 - **Replaces:** only the last line of 2027-01-01-github-tasks-are-always-issues.md, which said
   that setup does not change from one display to the other. The rest of it stands.
 

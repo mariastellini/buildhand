@@ -192,8 +192,8 @@ step** row.
 
 At the start of each step, search for the open tasks again. On GitHub that is every open issue
 with the task marker that the owner or a collaborator opened, whatever the display, found
-as [Lists of issues](../../reference/github-authors.md#lists-of-issues) says, except one whose
-`## Stage` says Done or Dropped. In Jira, leave out the same ones, and search by the **Find
+as [Lists of issues](../../reference/github-authors.md#lists-of-issues) says, except an original and one
+whose `## Stage` says Done or Dropped. In Jira, leave out the same ones, and search by the **Find
 tickets by** row if the record has one, otherwise by the marker. Never include a ticket without
 `## Stage` that carries only a new marker: it is not buildhand's. On GitHub, if the lookup of an
 author fails, stop and leave the section in place: running setup again carries on from there.

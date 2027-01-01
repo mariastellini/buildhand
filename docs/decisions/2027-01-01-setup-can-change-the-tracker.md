@@ -2,15 +2,17 @@
 
 - **Date:** 2027-01-01
 - **Standing:** in force
-- **Replaces:** only the part of 2027-01-01-setup-can-change-any-choice-but-the-tracker.md that says
-  where tasks are kept cannot be changed. The rest of it stands.
+- **Replaces:** the part of 2027-01-01-setup-can-change-any-choice-but-the-tracker.md that says where
+  tasks are kept cannot be changed. What it says about leaving finished and dropped tasks as they are now
+  holds only for a switch, which changes how tasks are shown or found in the same place. The rest stands.
 
 ## What we decided
 
 Running setup again can move a project's tasks from GitHub Issues to Jira, from Jira to GitHub Issues,
 or from one Jira project to another. Every open task gets a new ticket there, and finished and dropped
 ones come along if the person wants. Each original of an open task is closed, and every original links to
-the new ticket.
+the new ticket. If the old tracker cannot be reached, the person can switch to the new one without the old
+tasks.
 
 ## Why
 
