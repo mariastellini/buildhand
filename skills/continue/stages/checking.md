@@ -1,0 +1,72 @@
+# Checking
+
+Review the change against the Brief and fix what is wrong, before the person ever sees it.
+The person is not needed in this stage unless you get stuck.
+
+| | |
+|---|---|
+| **Reads** | `## Brief` · the pull request's changes · `docs/wordbook.md` · `docs/decisions/` |
+| **Writes** | one findings comment on the pull request, kept up to date · fixes, through the builder |
+| **Ends at** | no gate: when nothing is open, carries straight on into Acceptance |
+
+## 1. Find the findings comment
+
+Look on the pull request for a comment containing `<!-- buildhand-check -->`.
+
+- **None:** run the review in step 2 and post one.
+- **One exists** (you are resuming): do not review from scratch. Go through its open items
+  against the current changes, tick the ones since fixed, and carry on from step 3.
+
+## 2. Review with fresh eyes
+
+Run the review in two helper agents at once, so the changes do not fill this conversation
+and so the reviewers are not the agent that wrote the code. Give each the pull request
+link, the Brief and the repository's root. Each returns findings only (what is wrong,
+where, why it matters, and a specific fix) or "none".
+
+- **Does it do the job?** Does the change do everything under "What will be different" and
+  "How we will know it works", and nothing listed under "Left out on purpose"? Look for
+  mistakes in logic, missed edge cases, unhandled failures, tests that would pass even if
+  the behaviour were broken, and a fix with no test that proves it.
+- **Is it safe and consistent?** The wordbook's words in names and in text people read;
+  recorded decisions respected; no secret committed; no dependency the Brief did not
+  settle; no unrelated files changed; the wordbook entries and decision files the Brief
+  listed are present.
+
+Discard anything that is a matter of taste or a guess. Then post one comment:
+
+```markdown
+<!-- buildhand-check -->
+## Check findings
+Fix rounds: 0
+
+- [ ] <finding> - Fix: <what to do>
+```
+
+or the same heading with "No findings." From now on, update this one comment; never post a
+second.
+
+## 3. Fix what is open
+
+- **Nothing open:** go to step 4.
+- **Something open:** do not ask. Send every open finding to the builder (the same one if
+  you still hold its id, otherwise a fresh one with
+  [`../builder-brief.md`](../builder-brief.md) and the findings). When it reports
+  `change-ready`, tick the fixed items, add one to `Fix rounds`, and repeat this step.
+
+**After two rounds with findings still open, stop and ask the person.** Explain each
+remaining finding in plain words: what could go wrong for someone using the project, not
+what the code does. Offer:
+
+- **Try once more** (recommended when the findings are real problems).
+- **Accept as it is** for named findings: strike them through on the comment with the
+  person's reason. Never delete a finding.
+- **Stop here:** leave the task in Checking and post a `[buildhand]` comment.
+
+This is the only question Checking ever asks.
+
+## 4. Move on
+
+Move the task to **Ready to accept**. Keep a one-paragraph, plain-language note of what
+Checking found and fixed: Acceptance shows it to the person. Then read
+[acceptance.md](acceptance.md) and carry on.

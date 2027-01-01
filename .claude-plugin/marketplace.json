@@ -1,0 +1,13 @@
+{
+  "name": "buildhand",
+  "owner": {
+    "name": "Maria Stellini"
+  },
+  "plugins": [
+    {
+      "name": "buildhand",
+      "source": "./",
+      "description": "You make the product decisions; buildhand carries each task from idea to merged change."
+    }
+  ]
+}

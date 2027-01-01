@@ -1,0 +1,23 @@
+# A starting point. Setup adapts the "Set up" and "Run the tests" steps to the
+# project's language and its test command before writing this file.
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Set up: replace with the setup step for the project's language, for example
+      # actions/setup-node, actions/setup-python or actions/setup-go, and install
+      # the project's dependencies.
+
+      - name: Run the tests
+        run: echo "Replace this line with the project's test command" && exit 1

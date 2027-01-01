@@ -1,0 +1,60 @@
+# Building
+
+Make the change the Brief describes, in a separate working copy, and open a pull request.
+The person is not needed in this stage.
+
+| | |
+|---|---|
+| **Reads** | `## Brief` (fetched fresh from the ticket) · `## Change` if present · `docs/buildhand.md` |
+| **Writes** | a working copy and branch · commits · a pull request · `## Change` on the ticket |
+| **Ends at** | no gate: on success, carries straight on into Checking |
+
+## 1. Enter
+
+1. Move the task to **Building** (nothing to do if it is already there).
+2. **Read the ticket again.** Always, even if this session wrote the Brief: an edit made in
+   the tracker wins over anything in the conversation. If there is no `## Brief`, move the
+   task back to Briefing and follow [briefing.md](briefing.md).
+3. Tell the person once, in one sentence, that you are building and will come back when
+   there is something for them to try.
+
+## 2. Hand the work to a builder
+
+Start one general-purpose helper agent in the foreground. Give it:
+
+- the absolute path of [`../builder-brief.md`](../builder-brief.md), with the instruction
+  to read it first and follow it;
+- the Brief exactly as just fetched, builder's notes included;
+- the task's key, title and link;
+- the repository's root as an absolute path, the base branch, and the run and test
+  commands from `docs/buildhand.md`;
+- the pull request link from `## Change`, or "none";
+- the instruction: "Do not call the issue tracker. Report back; I update the ticket."
+
+Keep the builder's id. Checking sends it fixes.
+
+## 3. When the builder reports
+
+The builder ends with exactly one of these.
+
+| Report | Meaning | What you do |
+|---|---|---|
+| `change-ready <link>` | The pull request is open and its checks are green | Write the link into `## Change`. Move to **Checking**. Read [checking.md](checking.md) and carry on. |
+| `tests-failing` | It could not get the tests to pass in two attempts | Blocker. See below. |
+| `checks-stuck <link>` | The automated checks did not finish in time | Ask the person whether to wait again. |
+| `base-broken <link>` | The checks fail on something this change did not touch, and the base branch fails too | Blocker: the base branch needs fixing first, as its own task. |
+| `brief-unclear <question>` | The Brief does not say what to do in a case that matters | Move back to Briefing with the question under **Still open**. |
+| `already-merged <link>` | The pull request was merged outside buildhand | Go to the close-out steps in [acceptance.md](acceptance.md). |
+
+If the builder stops responding or fails outright, start a fresh one once with the same
+brief plus "an earlier attempt stopped; reuse any branch or pull request it left". A second
+failure is a blocker.
+
+## Blockers
+
+Tell the person in plain words what happened and what you need from them. Post a
+`[buildhand]` comment with the builder's report. Leave the task in **Building**.
+
+Translate before you tell them: not "3 assertions failed in the parser suite", but "the
+change breaks how dates are read, and I could not fix it in two attempts. Here is what I
+think is going on."

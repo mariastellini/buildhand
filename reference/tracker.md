@@ -1,0 +1,32 @@
+# The tracker seam
+
+buildhand's skills never call an issue tracker directly. They use the seven operations
+below. Each supported tracker has one file that says how to carry them out.
+
+| Tracker named in `docs/buildhand.md` | File to read |
+|---|---|
+| `jira` | [tracker-jira.md](tracker-jira.md) |
+
+Read that file before the first operation. If the repository names a tracker with no file
+here, stop and say that buildhand does not support it yet.
+
+## The seven operations
+
+| Operation | Given | Returns |
+|---|---|---|
+| **Create** | title, description, priority | the new task's key and link |
+| **Read** | a task key | title, description, status, priority, marker, links, recent comments |
+| **Edit description** | a task key, the full new description | nothing |
+| **Move** | a task key, a stage | nothing; the ticket shows the status mapped to that stage |
+| **Comment** | a task key, one line of text | nothing |
+| **Link** | two task keys, "A blocks B" | nothing |
+| **Search** | a filter: open tasks, by stage, by priority | a list of tasks |
+
+Every operation applies only to tickets that carry the task marker. **Create** adds the
+marker; **Search** filters on it; the others refuse a ticket without it.
+
+## Adding a tracker
+
+Write one file, `tracker-<name>.md`, that explains each of the seven operations for that
+tracker, including how it shows a stage, how it stores the marker and how it records
+"blocks". Add a row to the table above. No skill needs to change.

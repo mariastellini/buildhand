@@ -1,0 +1,57 @@
+# The Brief
+
+The Brief is the one document the person approves. It says what will be built, what will
+not, and how they will know it works. It is written onto the ticket as `## Brief`.
+
+It has two layers. The person reads and approves the first. You write the second for
+whoever builds, and the person is told it exists but is not asked to approve it.
+
+## Writing rules
+
+- Write the product layer in the person's own words and the wordbook's terms. No jargon, no
+  file paths, no code.
+- Every sentence describes something a person could see or do. "The list shows the newest
+  order first", not "sort by created date descending".
+- Write it from what was settled in Briefing. Do not ask new questions while writing; if
+  something is still open, go back to Briefing.
+- Keep it short. A Brief that needs more than a page usually describes more than one task.
+
+## Layout
+
+```markdown
+## Brief
+
+### What is wrong or missing
+What someone cannot do today, or what goes wrong, and who it happens to.
+
+### What will be different
+What that person will be able to do, or will see, once this is built. Plain statements,
+one per line.
+
+### Left out on purpose
+What this task does not do, so nobody expects it.
+
+### How we will know it works
+A short numbered list of things to try. Each one says what to do and what should happen.
+These become the checks at Acceptance, so each must be something a person can try.
+
+---
+
+### Builder's notes
+(Written by buildhand. Not part of what the person approves.)
+
+- **Approach:** how the change will be made, in a few lines.
+- **Tests:** which behaviours get an automated test.
+- **Cause:** for something broken, the confirmed cause and how to make it happen.
+- **Words to add:** new wordbook entries, each with its meaning.
+- **Decisions to record:** each as a title and one sentence.
+```
+
+Leave out any builder's note that has nothing to say.
+
+## A good check
+
+| Weak | Strong |
+|---|---|
+| "Export works" | "Click Export on the orders page. A file downloads with one row per order shown." |
+| "Errors are handled" | "Enter a date in the past and press Save. A message says the date must be in the future, and nothing is saved." |

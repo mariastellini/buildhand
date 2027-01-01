@@ -1,0 +1,98 @@
+# Acceptance
+
+Show the person that the work does what the Brief said, let them try it, and merge on
+their word.
+
+| | |
+|---|---|
+| **Reads** | `## Brief` · `## Change` · the pull request's checks |
+| **Writes** | `## Acceptance` on the ticket · the merge · the stage |
+| **Ends at** | the Acceptance gate, then Done |
+
+## 1. Enter
+
+1. Confirm the stage is **Ready to accept** and `## Change` holds a pull request link.
+2. Look at the pull request's checks. If any is failing or still running, do not go on:
+   a failing check goes back to Checking as a finding, and a running one is waited for.
+3. If the pull request is already merged, skip to step 6.
+
+## 2. Gather evidence first
+
+Before asking the person for anything, run every item under "How we will know it works"
+yourself, on the change's branch, in its working copy. Start the project with the run
+command from `docs/buildhand.md`.
+
+For each check, capture proof a non-technical person can read: a screenshot of the screen
+showing the result, or the relevant few lines of output with a sentence explaining them.
+
+If a check fails when you try it, stop here. Record it as a finding on the pull request's
+findings comment, move the task back to **Checking**, and follow
+[checking.md](checking.md). Never present a check as passed that you did not see pass.
+
+If a check cannot be run by you (it needs a real account, a device, or someone's
+judgement), say so. It is one the person must try themselves.
+
+## 3. Present it
+
+Show the person, in this order:
+
+1. One sentence: what was built.
+2. Each check, numbered as in the Brief, with its evidence and a plain verdict.
+3. One short paragraph: what Checking found and fixed along the way. If nothing, say so.
+4. Any check you could not run, marked clearly as "needs you".
+
+## 4. Offer the guided try
+
+Offer to walk them through trying it themselves: "Would you like to try it? I will start
+it and take you through each check." Recommend it for anything people will see or touch.
+
+If they say yes, start the project, give them the address or the command, and take the
+checks one at a time: what to do, what they should see, then wait for their answer before
+the next.
+
+If something is not right when they try it, it is a finding. Record it, go back to
+**Checking**, and return here when it is fixed.
+
+## 5. The Acceptance gate
+
+Ask for their decision in these words, so that an acceptance is unmistakable:
+
+- **Accept** - the work does what the Brief said. buildhand merges it.
+- **Something is wrong** - they say what; it becomes a finding and goes back to Checking.
+- **Not now** - leave it in Ready to accept.
+
+If they accept having tried only some checks, or none, do not argue. Say once which checks
+they are accepting on evidence alone, and record it.
+
+Treat only a clear "accept" (or an equally clear yes to this question) in this session as
+acceptance. "Looks good", said before you asked, is not.
+
+## 6. Merge and close out
+
+On **Accept**:
+
+1. Check the pull request's checks one more time. Merge only if all are green.
+2. Merge the pull request, using the merge method recorded in `docs/buildhand.md`.
+3. Write `## Acceptance` on the ticket:
+
+   ```markdown
+   ## Acceptance
+
+   | Check | Confirmed by |
+   |---|---|
+   | 1. <check> | Tried by <person> |
+   | 2. <check> | Accepted on evidence |
+
+   Accepted on <date>, at commit <short id>. Merged on <date>.
+   ```
+
+4. Move the task to **Done**.
+5. Tidy up: update the base branch in the main checkout if it has no uncommitted changes
+   (otherwise say it needs updating), and remove the task's working copy and local branch.
+6. For each task this one was blocking, post a `[buildhand]` comment that it is unblocked.
+7. Tell the person in one or two sentences that it is merged and the task is Done.
+
+If the merge is refused (a conflict, a rule on the repository, missing permission), do not
+force it. Say plainly what stopped it. A conflict goes back to the builder to bring the
+branch up to date, then checks run again and you return to step 6 without asking for a
+second acceptance, unless what the person tried has changed.

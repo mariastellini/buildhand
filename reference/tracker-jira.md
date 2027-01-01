@@ -1,0 +1,81 @@
+# Jira
+
+How to carry out the seven tracker operations in Jira, through the Atlassian connector.
+
+## Before the first call
+
+- **The connector.** The operations use the Atlassian connector's Jira tools. If none is
+  available in this session, stop and tell the person to connect it (setup explains how).
+- **The site.** Every call needs the site's `cloudId`. Take it from `docs/buildhand.md`. If
+  it is not recorded there, call `getAccessibleAtlassianResources` once and use the site the
+  settings name.
+- **The settings.** From `docs/buildhand.md` you need: the project key, the task marker
+  (a label, or a work type), the stage map and the priority map.
+
+## The marker
+
+`docs/buildhand.md` records one of two markers.
+
+| Marker | On create | In a search | To check a ticket |
+|---|---|---|---|
+| A label (default `buildhand`) | add it to `labels` | `labels = "buildhand"` | the label is present |
+| A work type | create with that work type | `issuetype = "<name>"` | the work type matches |
+
+Refuse to edit, move, comment on or link a ticket that does not carry the marker. Say which
+ticket and why.
+
+## The operations
+
+**Create.** `createJiraIssue` with the project key, the title as summary, the description,
+the Jira priority from the priority map, and the marker. When the marker is a label, use
+the project's ordinary task work type. Return the key and the browse link.
+
+**Read.** `getJiraIssue` for the key, asking for description, status, priority, labels,
+work type and links. If the ticket has comments, fetch the latest few: they say where the
+last session stopped.
+
+**Edit description.** `editJiraIssue` with the full description. Always read first and
+send the whole text back with one section changed.
+
+**Move.** Look up the status the stage map gives for the stage. If the ticket is already in
+that status, do nothing. Otherwise `transitionJiraIssue` to it. A transition's own name can
+differ from the status it leads to (a transition called "Start" may lead to "In
+Progress"), so list the ticket's transitions and choose the one whose **target status**
+matches. If no transition leads there, stop and report it; never choose a different status.
+
+**Comment.** `addOrEditJiraIssueComment` with the one line, which starts `[buildhand]`.
+
+**Link.** Create an issue link of type `Blocks`, with the blocking ticket as the inward
+issue and the blocked ticket as the outward issue. If no link tool is listed directly, find
+it with the connector's `discover` tool and run it with its write tool.
+
+**Search.** `searchJiraIssuesUsingJql`. The base filter is the project plus the marker:
+
+```
+project = <KEY> AND labels = "buildhand"
+```
+
+Add `AND statusCategory != Done` for open tasks and `ORDER BY priority DESC, created ASC`
+for "what is next". Jira cannot search by buildhand stage when several stages share one
+status: search by status, then read `## Stage` on each result.
+
+## Stages that share a status
+
+On a standard board the stage map usually looks like this:
+
+| Stage | Status |
+|---|---|
+| Captured | To Do |
+| Briefing, Ready to build, Building, Checking, Ready to accept | In Progress |
+| Done | Done |
+| Dropped | Done, plus the label `dropped` |
+
+When Dropped has no status of its own, move the ticket to the done status and add the
+`dropped` label so it can be told apart from finished work.
+
+## If something is missing
+
+- A status in the stage map does not exist: stop, name it, and suggest running
+  `/buildhand:setup` again.
+- The connector refuses a write for lack of permission: stop and tell the person which
+  permission is missing. Do not try another route.

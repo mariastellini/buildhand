@@ -1,0 +1,103 @@
+# Briefing
+
+Turn a captured idea into a Brief the person approves. Everything lands on the ticket.
+Nothing in the repository changes in this stage.
+
+| | |
+|---|---|
+| **Reads** | the ticket · `docs/wordbook.md` · `docs/decisions/` · the code the task touches (through a helper) |
+| **Writes** | `## Briefing notes` and `## Brief` on the ticket · new tasks and links when a task is split |
+| **Ends at** | the Brief gate |
+
+## 1. Enter
+
+If the stage is Captured, move the task to **Briefing**. If it is already Briefing, read
+`## Briefing notes` and resume from **Still open**.
+
+## 2. Look before asking
+
+Start a read-only helper agent to find out how the relevant part of the project works
+today: where the behaviour lives, what tests cover it, and which recorded decisions apply.
+Ask it for conclusions, not file contents. This keeps you from asking the person anything
+the project can already answer.
+
+**If the task describes something broken, make it happen first.** Run the relevant test or
+start the project (the run command is in `docs/buildhand.md`) and trigger the problem. Find
+the confirmed cause. If you need to add temporary logging, do it in a throwaway working
+copy and remove it afterwards. Stop at the cause: the fix belongs to Building. If you cannot
+make it happen, say so and ask the person how they saw it.
+
+## 3. Ask until nothing is open
+
+Ask the person one question at a time. Each question comes with the answer you would
+recommend and a one-line reason, so they can simply agree.
+
+Ask about the product, never about the engineering:
+
+- **Who and when.** Who needs this, and at what moment in their work?
+- **What should happen.** Walk through it step by step from that person's side, including
+  what happens when something goes wrong or is empty.
+- **Edges.** The unusual cases that would embarrass you if they were missed.
+- **Left out.** What this task will deliberately not do.
+- **Words.** If the task uses a word the wordbook lacks, or uses one differently, settle
+  the meaning now.
+- **Earlier decisions.** If the task conflicts with a recorded decision, say so plainly and
+  ask whether the task changes or the decision is replaced.
+- **Proof.** What would they try, by hand, to be satisfied it works?
+
+Update `## Briefing notes` as each answer lands, not at the end:
+
+```markdown
+## Briefing notes
+
+**Settled:**
+- ...
+
+**Still open:**
+- ...
+```
+
+Stop asking when **Still open** is empty. Do not ask questions whose answer would not
+change what is built.
+
+## 4. Split it if it is too big
+
+One task should be one change that can be tried and accepted on its own. If it is not,
+split it into **parts**: each part delivers something a person can try by itself. Prefer
+several small parts to a few large ones.
+
+1. Show the parts (a title and one line each, and which must come first) and get a yes.
+2. Create each part with the tracker's Create operation, at the same priority, with a body
+   that names the original task.
+3. Link parts that depend on each other with the Link operation.
+4. Comment on the original task listing the parts, then move it to **Dropped** with the
+   reason "split into parts".
+
+Then stop. Each part is continued on its own with `/buildhand:continue`.
+
+## 5. Write the Brief
+
+Read [`../../../reference/brief-layout.md`](../../../reference/brief-layout.md) and write
+`## Brief` onto the ticket from what was settled. This step is never skipped, even when
+the person wants to start building straight away.
+
+## 6. The Brief gate
+
+Show the person the product layer of the Brief (not the builder's notes) and ask for their
+decision:
+
+- **Approve** - it describes the right thing.
+- **Change something** - they say what; update the notes and the Brief, and ask again.
+- **Stop for now** - leave it in Briefing.
+
+Mention in one sentence that you have also written notes for the build and what approach
+you chose, in plain words. Do not ask them to approve those.
+
+On **Approve**:
+
+1. Move the task to **Ready to build**.
+2. Check its blockers again. If one is open, name it and stop.
+3. Ask one thing: build now, or later? On "now", read [building.md](building.md) and carry
+   on. On "later", post a `[buildhand]` comment that the Brief is approved, and end.
+
+Never start building without an approved Brief.

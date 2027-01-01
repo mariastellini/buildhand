@@ -1,0 +1,70 @@
+---
+name: continue
+description: Take one buildhand task forward from wherever it sits to the next decision that belongs to the person - through Briefing, building, checking and acceptance, to Done. Use when someone says "continue KEY-12", "pick up KEY-12", "start KEY-12", "work on the next task", "what is next", or wants to resume a task.
+---
+
+# Continue
+
+Take one task from its current stage towards **Done**, stopping only at the two gates or
+when blocked. The ticket holds all the state, so this works the same in a fresh session as
+in the one that started the task.
+
+Read [`../../reference/rules.md`](../../reference/rules.md) first, then the repository's
+`docs/buildhand.md`, `docs/wordbook.md` and the titles in `docs/decisions/`, then
+[`../../reference/tracker.md`](../../reference/tracker.md) and the tracker file it points
+to.
+
+## Start
+
+1. **Find the task.** The person gives a key, a number or a link. If they said "the next
+   one", search the open tasks in priority order, show the top five with their stages, and
+   ask which. With no task named at all, ask.
+
+2. **Read the ticket** with the tracker's Read operation, including recent comments.
+
+3. **Stop if any of these is true**, and say why in one sentence:
+   - the ticket does not carry the task marker;
+   - it has no priority (send it back through `/buildhand:capture`);
+   - its stage is Done or Dropped;
+   - it has an open blocker and its stage is Ready to build or later.
+
+4. **Work out the stage.** Read `## Stage` on the ticket. If the section is missing, the
+   task is Captured. If the stage and the board's status disagree with the stage map, trust
+   the stage, fix the status, and mention it.
+
+5. **Check the repository.** Fetch the base branch. If the main checkout has uncommitted
+   changes, say so and carry on: building never touches it.
+
+6. **Say where things stand** in two or three plain sentences: what the task is, which
+   stage it is in, and what happens next. Then go to the stage's file.
+
+## Where each stage goes
+
+| Stage on the ticket | Read and follow |
+|---|---|
+| Captured, Briefing | [stages/briefing.md](stages/briefing.md) |
+| Ready to build, Building | [stages/building.md](stages/building.md) |
+| Checking | [stages/checking.md](stages/checking.md) |
+| Ready to accept | [stages/acceptance.md](stages/acceptance.md) |
+
+Each file ends by naming the next one. Keep going from file to file in the same session
+until you reach a gate, a blocker, or Done.
+
+## Stopping part-way
+
+The person can stop at any time. When a session ends with the ticket changed, post one
+`[buildhand]` comment saying what happened and what comes next. Nothing else is needed:
+`/buildhand:continue <key>` resumes from the ticket.
+
+## Dropping a task
+
+If the person says to drop a task, confirm once, then move it to Dropped, and add a
+`[buildhand]` comment with their reason. If a pull request is open, ask whether to close
+it; never delete a branch without asking.
+
+## Speaking to the person
+
+- Lead with what you need from them, or with what just happened. Keep it short.
+- Never show a diff, a stack trace or a file listing unless they ask.
+- When you are working without needing them, say so once ("Building now; I will come back
+  when there is something for you to try") and do not ask for reassurance.
