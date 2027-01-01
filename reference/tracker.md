@@ -25,14 +25,15 @@ here, stop and say that buildhand does not support it yet.
 | **Search** | a filter: open tasks, by stage, by priority, waiting for a given task | a list of tasks, each with its stage, its priority and the unfinished tasks it waits for |
 
 Every operation applies only to tickets that carry the task marker. **Create** adds the
-marker; **Search** filters on it; the others refuse a ticket without it. **Unlink** needs it only on
-B, the task that was waiting: A is not changed.
-
-Before **Link**, **Unlink** or dropping a task, follow "Dependencies" in [rules.md](rules.md).
+marker; **Search** filters on it; the others refuse a ticket without it.
 
 On GitHub they also apply only to issues opened by the owner or a collaborator, as "Whose words
 count" in [rules.md](rules.md) says. **Read** finds out who wrote the ticket and each comment before
 reading them, **Search** leaves out strangers' issues, and the others refuse them.
+
+**Unlink** needs the marker, and on GitHub a trusted author, only on B, the task that was waiting. A is
+not changed, so it can be any ticket. Before **Link**, **Unlink** or dropping a task, follow
+"Dependencies" in [rules.md](rules.md).
 
 **Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a
 section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the

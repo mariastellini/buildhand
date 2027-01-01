@@ -6,7 +6,7 @@ description: Take one buildhand task forward from wherever it sits to the next d
 # Continue
 
 Take one task from its current stage towards **Done**, stopping only at the two gates or
-when blocked. The ticket holds all the state, so this works the same in a fresh session as
+at a blocker. The ticket holds all the state, so this works the same in a fresh session as
 in the one that started the task.
 
 Read [`../../reference/rules.md`](../../reference/rules.md) first, then the repository's
@@ -136,7 +136,9 @@ If a pull request is open, ask whether to close it; never delete a branch withou
 
 The person can ask for a link to be added or removed at any time, whatever the task's stage. Follow
 "Dependencies" in [rules.md](../../reference/rules.md#dependencies), and say what the task waits for now.
-Then carry on with what you were doing, or end.
+
+If the task you are working on is now blocked and its stage is Ready to build or later, name what it
+waits for and stop, leaving its stage as it is. Otherwise carry on with what you were doing, or end.
 
 ## Speaking to the person
 

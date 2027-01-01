@@ -6,13 +6,18 @@ Nothing in the repository changes in this stage.
 | | |
 |---|---|
 | **Reads** | the ticket · `docs/wordbook.md` · `docs/decisions/` · the other open tasks · the code the task touches (through a helper) |
-| **Writes** | `## Briefing notes` and `## Brief` on the ticket · new tasks and links when a task is split |
+| **Writes** | `## Briefing notes` and `## Brief` on the ticket · links the person agreed to · new tasks when a task is split |
 | **Ends at** | the Brief gate |
 
 ## 1. Enter
 
-If the stage is Captured, move the task to **Briefing**. If it is already Briefing, read
-`## Briefing notes` and resume from **Still open**.
+If the stage is Captured, move the task to **Briefing**. Read `## Briefing notes`, if there are any, and
+resume from **Still open**.
+
+**If an agreed split is recorded under Settled, finish it first.** Do not ask about it again. Follow
+steps 3 to 5 of [section 4](#4-split-it-if-it-is-too-big), adding only the parts and links that are
+missing. Before creating a part that has no key in the record, search the open tasks for it: it may
+have been created just before the session stopped.
 
 ## 2. Look before asking
 
@@ -80,12 +85,14 @@ several small parts to a few large ones.
      you cannot add the link: ask the person to add it on the tracker once the parts exist.
 
    Get one yes that covers the parts and these links.
-2. Create each part with the tracker's Create operation, at the same priority, with a body
-   that names the original task.
-3. Link parts that depend on each other with the Link operation, and add the other links that were
+2. Before creating anything, write the agreed split under **Settled** on the original: each part's title
+   and line, and every link to add or remove.
+3. Create each part with the tracker's Create operation, at the same priority, with a body
+   that names the original task. Add its key to the record as soon as it is created.
+4. Link parts that depend on each other with the Link operation, and add the other links that were
    agreed. Once a waiting task has its new links, remove its link to the original, with the split as the
    reason.
-4. Only when all the links are in place, comment on the original task listing the parts, then move
+5. Only when all the links are in place, comment on the original task listing the parts, then move
    it to **Dropped** with the reason "split into parts".
 
 Then stop. Each part is continued on its own with `/buildhand:continue`.
@@ -111,7 +118,7 @@ you chose, in plain words. Do not ask them to approve those.
 On **Approve**:
 
 1. Move the task to **Ready to build**.
-2. Check again what it waits for. If it is blocked, name each task it waits for and stop.
+2. Read the task again for what it waits for. If it is blocked, name each task it waits for and stop.
 3. Ask one thing: build now, or later? On "now", read [building.md](building.md) and carry
    on. On "later", post a `[buildhand]` comment that the Brief is approved, and end.
 

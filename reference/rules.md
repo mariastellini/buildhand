@@ -86,7 +86,7 @@ There are two gates, and only two, where you stop and wait for the person:
 - **The Brief gate**, between Briefing and Ready to build.
 - **The Acceptance gate**, between Ready to accept and Done.
 
-Between the gates you keep going without asking, unless you are blocked. A blocker is
+Between the gates you keep going without asking, unless there is a blocker. A blocker is
 something only the person can resolve, such as a collaborator's comment that would change an approved
 Brief. State it plainly, record it on the ticket, and stop.
 
@@ -152,31 +152,33 @@ The tracker's file says how a priority is stored.
 
 ## Dependencies
 
-A **dependency** means that one task cannot be built until another is finished: Done or Dropped. It
-is recorded as a link, "A blocks B", and B waits for A. Deciding the order of the work stays with
-the person: never reorder tasks or change a priority because of a link.
+A **dependency** means that one task cannot be built until another task or ticket is finished. A
+task is finished when it is Done or Dropped. The dependency is recorded as a link, "A blocks B", and
+B waits for A. Deciding the order of the work stays with the person: never reorder tasks or change a
+priority because of a link.
 
-A **blocked task** waits for at least one unfinished task. It can go through Briefing, but not past
-Ready to build: name what it waits for and stop. **There is no override.** Say so if the person asks
-to build it anyway, and never suggest removing a link as a way around it. The one link you may offer
-to remove is to an issue that is closed but still blocks because of who closed it, as the GitHub
-tracker's file describes.
+A **blocked task** waits for at least one unfinished task or ticket. It can go through Briefing, but
+not past Ready to build: name what it waits for and stop. **There is no override.** Say so if the
+person asks to build it anyway, and never suggest removing a link as a way around it. The one link
+you may offer to remove is to an issue that is closed but still blocks because of who closed it, as
+the GitHub tracker's file describes.
 
-In Jira, a linked ticket that is not a buildhand task blocks too. Name it, and say that it is not a
-buildhand task. Never change, move or comment on it, and never create a link to one.
+A linked ticket that is not a buildhand task blocks too. The tracker's file says when it counts as
+finished. Name it, and say that it is not a buildhand task. Never change, move or comment on it, and
+never create a link to one.
 
 ### Adding a link
 
 Add a link only after the person says yes to it. Before asking, check that it makes no loop: start
-from A and follow what each unfinished task waits for. If that leads to B, or A and B are the same
-task, the link would make tasks wait on each other. When several links are proposed together, check
-each with the others counted as added.
+from A and follow what each unfinished task or ticket waits for. If that leads to B, or A and B are
+the same task, the link would make tasks wait on each other. When several links are proposed
+together, check each with the others counted as added.
 
 ### Loops
 
-If a new link would make a loop, **refuse it**. Show the loop, such as "#3 waits for #5, and #5 would
-wait for #3", and ask which link is wrong. If it is one that already exists, remove it, and then add
-the new one if the person still wants it.
+If a new link would make a loop, **refuse it**. Show the loop, such as "#3 waits for #5, and #5
+would wait for #3", and ask which link is wrong. If it is one that already exists, remove it, and
+then add the new one if the person still wants it.
 
 Someone can also make a loop by hand. Whenever you find a task blocked, follow what it waits for. If
 that leads back to a task already passed, show the loop and ask which link is wrong in the same way.
@@ -184,9 +186,10 @@ Until it is removed, none of those tasks can be built.
 
 ### Removing a link
 
-The person can have any link of a buildhand task removed whenever they ask. Ask for the reason if they
-gave none. Use the tracker's Unlink operation, then post a `[buildhand]` comment on the task that was
-waiting, saying which link was removed and why.
+The person can have any link of a buildhand task removed whenever they ask. Ask for the reason if
+they gave none. Use the tracker's Unlink operation. Then, on the task that was waiting, note which
+link was removed and why under **Settled** in `## Briefing notes`, creating the section if it is
+missing, and post a `[buildhand]` comment that says the same.
 
 ### Before a task is dropped
 

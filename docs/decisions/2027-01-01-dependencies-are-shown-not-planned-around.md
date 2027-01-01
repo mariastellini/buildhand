@@ -29,4 +29,6 @@ for what, and if no task is released without them knowing.
 - "What is next" lists ready tasks first, then every blocked task with what it waits for.
 - Every link is added or removed only on the owner's word.
 - A new way to drop or replace a task has to settle the tasks waiting for it first.
-- buildhand never offers to remove a link as a way around a block.
+- buildhand never offers to remove a link as a way around a block. The one removal it
+  offers is of an issue that is closed but still blocks, because it cannot tell whether someone trusted
+  closed it.

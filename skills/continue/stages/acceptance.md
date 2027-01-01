@@ -77,6 +77,8 @@ On **Accept**:
    `docs/buildhand.md` again: if it has a section `## Unfinished switch` or a row Board setup, do
    not merge. Leave the task in Ready to accept, and say that the change to the setup has to be
    finished first, by running `/buildhand:setup` again, and that this task can be continued after.
+   Last, unless the pull request is already merged, read the task again: another session may have added
+   a link. If it is blocked, do not merge. Leave it in Ready to accept, name what it waits for, and stop.
 2. Merge the pull request you checked in section 1 and showed the person, and no other, using
    the merge method recorded in `docs/buildhand.md`.
 3. Write `## Acceptance` on the ticket:
