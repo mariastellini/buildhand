@@ -24,6 +24,12 @@ How to carry out the seven tracker operations in Jira, through the Atlassian con
 Refuse to edit, move, comment on or link a ticket that does not carry the marker. Say which
 ticket and why.
 
+## Who wrote a ticket
+
+This is not checked in Jira. A Jira project is normally limited to people who were given access, so
+buildhand acts on what anyone writes in its tickets. The tasks' pull requests are on GitHub, where
+strangers can write: check those as [github-authors.md](github-authors.md) says.
+
 ## The link to the tracker
 
 `https://<site>/browse/<KEY>`, with the site's address (such as `acme.atlassian.net`) and

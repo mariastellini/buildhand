@@ -12,6 +12,8 @@ their word.
 ## 1. Enter
 
 1. Confirm the stage is **Ready to accept** and `## Change` holds a pull request link.
+   Check [whose pull request it is](../../../reference/github-authors.md#pull-requests), if this
+   session has not yet. Never try out or merge a stranger's, or one from a fork.
 2. Look at the pull request's checks. If any is failing or still running, do not go on:
    a failing check goes back to Checking as a finding, and a running one is waited for.
 3. If the pull request is already merged, skip to step 6.
@@ -75,7 +77,8 @@ On **Accept**:
    `docs/buildhand.md` again: if it has a section `## Unfinished switch` or a row Board setup, do
    not merge. Leave the task in Ready to accept, and say that the change to the setup has to be
    finished first, by running `/buildhand:setup` again, and that this task can be continued after.
-2. Merge the pull request, using the merge method recorded in `docs/buildhand.md`.
+2. Merge the pull request you checked in section 1 and showed the person, and no other, using
+   the merge method recorded in `docs/buildhand.md`.
 3. Write `## Acceptance` on the ticket:
 
    ```markdown

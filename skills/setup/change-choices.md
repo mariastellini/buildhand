@@ -15,9 +15,11 @@ These rules hold throughout:
 
 - **Nothing is changed before the person says yes** to a list of everything that will
   change: no file, no task, no board.
-- **Only open tasks that carry the task marker are updated.** Finished and dropped tasks stay
-  exactly as they are, with one exception: if the person chooses to take buildhand's cards off a
-  board left behind, theirs come off too. Every ticket that is not buildhand's stays as it is.
+- **Only open tasks that carry the task marker are updated.** On GitHub, an issue a stranger
+  opened is not a task, even with the label `buildhand`: leave it as it is, and say how many
+  there are. Finished and dropped tasks stay exactly as they are, with one exception: if the
+  person chooses to take buildhand's cards off a board left behind, theirs come off too. Every
+  ticket that is not buildhand's stays as it is.
 - **A switch that has started is finished before anything else.** Until then no task can be
   filed or continued.
 - **The tracker cannot be changed here:** not from GitHub Issues to Jira or back, and not to
@@ -101,7 +103,9 @@ and then what should happen to the old one. Nothing is filled in for this questi
 
 - **Leave it as it is.** Its cards stay, and buildhand no longer updates them.
 - **Take buildhand's cards off it.** This covers the cards of every buildhand task in this
-  repository, finished and dropped ones included. Say how many there are of each.
+  repository, finished and dropped ones included. Say how many there are of each: first look up who
+  opened them, as [Taking cards off a board](#taking-cards-off-a-board) says, and count only those of
+  the owner and collaborators. If a lookup fails, say so and stop here. Nothing has changed yet.
   Other cards, and the board itself, always stay. The tasks are not affected.
 
 Do not offer to take cards off a board that is gone, closed or cannot be changed by this
@@ -113,8 +117,9 @@ person: it is left as it is.
 the **Board setup** row is there, say again that tasks stay blocked until the board is finished.
 
 **If any change is more than "its row only",** first read the open tasks with the Search
-operation, using the current settings. This only reads. Work out each one's stage and
-priority:
+operation, using the current settings. This only reads. On GitHub, if the lookup of an author
+**fails**, stop here and say so: a task left out by mistake would be lost in the change. Work
+out each one's stage and priority:
 
 - **Stage:** `## Stage` on the ticket. If that section is missing, the stage its label shows,
   or Captured if there is none.
@@ -168,11 +173,13 @@ safely after stopping. Do not start a step before the one above it is finished f
 open task. As soon as B, C, D or E is finished, write the letter of the next one in the **Next
 step** row.
 
-At the start of each step, search for the open tasks again. On GitHub that is every open
-issue with the label `buildhand`, whatever the display, except one whose `## Stage` says Done or
-Dropped. In Jira, leave out the same ones, and search by the **Find tickets by** row if the record
-has one, otherwise by the marker. Never include a ticket without `## Stage` that carries only a new
-marker: it is not buildhand's.
+At the start of each step, search for the open tasks again. On GitHub that is every open issue
+with the label `buildhand` that the owner or a collaborator opened, whatever the display, found
+as [Lists of issues](../../reference/github-authors.md#lists-of-issues) says, except one whose
+`## Stage` says Done or Dropped. In Jira, leave out the same ones, and search by the **Find
+tickets by** row if the record has one, otherwise by the marker. Never include a ticket without
+`## Stage` that carries only a new marker: it is not buildhand's. On GitHub, if the lookup of an
+author fails, stop and leave the section in place: running setup again carries on from there.
 
 If a task appeared since the switch started and lacks a stage or priority that step B would have
 written, do step B for it first; in Jira, ask the person for its priority. If a task left out
@@ -343,8 +350,9 @@ cards, say so, do the rest of step E, and go on to step F.
 
 ## Taking cards off a board
 
-This takes off only the cards of issues in this repository that carry the label `buildhand`. It
-changes no issue. List those issues, open and closed, with their cards:
+This takes off only the cards of issues in this repository that carry the label `buildhand` and
+that the owner or a collaborator opened. It changes no issue. List those issues, open and
+closed, with their cards:
 
 ```
 gh api graphql --paginate -f owner='<repository owner>' -f name='<repository name>' -f query='
@@ -353,7 +361,7 @@ query($owner: String!, $name: String!, $endCursor: String) {
     issues(first: 50, after: $endCursor, labels: ["buildhand"]) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        number state
+        number state author { login __typename }
         projectItems(first: 100, includeArchived: true) {
           nodes { id project { number owner { ... on User { login } ... on Organization { login } } } }
         }
@@ -363,12 +371,17 @@ query($owner: String!, $name: String!, $endCursor: String) {
 }'
 ```
 
-Keep only the cards whose `project` has both the owner and the number in the **Old board** row,
-and make sure that is not the board now in use. Take each off:
+Leave out the issues of strangers, as [Is this person
+trusted?](../../reference/github-authors.md#is-this-person-trusted) says, with `__typename` as
+the type, and say how many cards stay for that reason. **If a lookup fails,** do not count that
+person as a stranger here: stop, take off no cards, and leave the `## Unfinished switch` section in
+place. Running setup again carries on from there. Of the rest, keep only the cards whose
+`project` has both the owner and the number in the **Old board** row, and make sure that is not
+the board now in use. Take each off:
 
 ```
 gh project item-delete <old board number> --owner <old board owner> --id <card id>
 ```
 
-Then list them again. None should be left on the old board. Never use `gh project delete`, and
+Then list them again. None of those should be left on the old board. Never use `gh project delete`, and
 never remove a card that is not in this list.

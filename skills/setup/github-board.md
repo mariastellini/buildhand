@@ -280,7 +280,8 @@ already there**, so that it can be run again after stopping part-way.
 7. **The cards of the open tasks.** List the open tasks and set each one's card from the
    stage and priority on its issue, with the Search and "Setting the card" instructions in
    [`../../reference/tracker-github.md`](../../reference/tracker-github.md). This adds
-   cards that are missing and moves those whose column has changed. Leave every other card
+   cards that are missing and moves those whose column has changed. Search leaves out issues that
+   strangers opened: give them no card, even if they carry the label. Leave every other card
    on the board alone, and skip an open issue whose `## Stage` says Done or Dropped. If a task
    has no `## Priority`, leave its card's priority empty and name the task to the person.
 
