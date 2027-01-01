@@ -184,12 +184,18 @@ def check_board_setup():
           and all({"name", "color", "description"} <= set(option) for option in sent),
           "options are sent with their details, and existing ones with their id")
 
-    view = json_block(section(setup, "## Adding a board view"))
-    check(view.get("layout") == "board", "the view that is added is a board")
-    check(view.get("vertical_group_by") == ["column field databaseId"],
-          "the view's columns are the column field")
-    check({"Title databaseId", "priority field databaseId"} <= set(view.get("visible_fields", [])),
-          "the view's cards show the title and the priority")
+    adding = section(setup, "## Adding a board view")
+    view = json_block(adding)
+    query = view.get("query", "")
+    check("createProjectV2View(input: {projectId: $projectId, name: $name, layout: BOARD_LAYOUT, "
+          "configuration: {visibleFieldIds: $fieldIds}})" in query
+          and "projectV2View { number" in query,
+          "the request that adds a view adds a board, and answers with its number")
+    check(view.get("variables", {}).get("fieldIds")
+          == ["<Title id>", "<column field id>", "<priority field id>"],
+          "the view's cards show the title, the stage and the priority")
+    check("projectsV2/" not in setup and "html_url" not in setup and "databaseId" not in setup,
+          "the address that did not work for a personal board is gone")
 
 
 def check_changing_choices():
@@ -335,6 +341,11 @@ KEY_SENTENCES = [
     ("a switch is not finished as a board check", BOARD, "## 5. Check a board that is already recorded",
      "**If the settings have a section `## Unfinished switch`,** do not use this step:"),
     ("the agreed board view is recorded", BOARD, "## 6. Make the changes", "| Board view | add `Tasks` |"),
+    ("an added view is checked", BOARD, "## Adding a board view",
+     "its columns (`verticalGroupByFields`) are the stage field in the settings"),
+    ("no second view is added", BOARD, "## Adding a board view", "**Do not add a second view.**"),
+    ("a view's address is known", BOARD, "## Adding a board view",
+     "Its address is the board's `url` followed by `/views/<number>`."),
     ("work stops on an unfinished change", "reference/rules.md", "## This repository's settings",
      "**If the settings have a section `## Unfinished switch` or a row Board setup, stop** before filing or continuing any task."),
     ("a stage is not rewritten during an unfinished change", "reference/rules.md", "## Moving a task to a new stage",

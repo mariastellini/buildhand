@@ -289,8 +289,8 @@ already there**, so that it can be run again after stopping part-way.
    Never report a step as done that you did not see.
 
 9. **Finish the record.** Set the link to the address in the **Board view** row, or, if that row
-   says to add `Tasks`, to the address of the view that will do. Then, last of all, remove the
-   **Board setup** and **Board view** rows together, in one save.
+   says to add `Tasks`, to the address of the view that was added or found. Then, last of all,
+   remove the **Board setup** and **Board view** rows together, in one save.
 
 ## Reading the board's details
 
@@ -303,10 +303,10 @@ query($owner: String!, $number: Int!) {
     ... on ProjectV2Owner {
       projectV2(number: $number) {
         id number title url closed viewerCanUpdate
-        owner { __typename ... on User { login databaseId } ... on Organization { login } }
+        owner { __typename ... on User { login } ... on Organization { login } }
         fields(first: 100) {
           nodes {
-            ... on ProjectV2FieldCommon { id databaseId name dataType }
+            ... on ProjectV2FieldCommon { id name dataType }
             ... on ProjectV2SingleSelectField {
               isIssueField
               options { id name color description }
@@ -364,29 +364,41 @@ For a stage's description, use its meaning from
 
 ## Adding a board view
 
-The column field and the fields shown on a card are given by their `databaseId`, a plain
-number, from the board's details. Read them again first, since a field added a moment ago is
-not in an earlier answer. Use the ids of `Title`, the column field and the priority
-field. Write this to a temporary file outside the repository, leaving the priority out if
-the priority field is `none`:
+This works the same for a person's board and an organisation's. Read the board's details again
+first, since a field added a moment ago is not in an earlier answer.
 
-```json
-{
-  "name": "Tasks",
-  "layout": "board",
-  "vertical_group_by": [<column field databaseId>],
-  "visible_fields": [<Title databaseId>, <column field databaseId>, <priority field databaseId>]
-}
-```
+1. **Look for one that setup already added.** If there is a view named `Tasks` with layout
+   `BOARD_LAYOUT` that will not do, ask whether it is the one setup added before. If it is, do not
+   add another: go to point 4. If it is the person's own, leave it as it is, and name the new one
+   `buildhand tasks` below.
+2. **Write the request** to a temporary file outside the repository. Use the board's `id`, and the
+   `id` of `Title`, of the column field and of the priority field. Leave the priority out if the
+   priority field is `none`:
 
-Then send it to the address for the kind of owner the board has:
+   ```json
+   {
+     "query": "mutation($projectId: ID!, $name: String!, $fieldIds: [ID!]) { createProjectV2View(input: {projectId: $projectId, name: $name, layout: BOARD_LAYOUT, configuration: {visibleFieldIds: $fieldIds}}) { projectV2View { number name } } }",
+     "variables": {
+       "projectId": "<board id>",
+       "name": "Tasks",
+       "fieldIds": ["<Title id>", "<column field id>", "<priority field id>"]
+     }
+   }
+   ```
 
-| `owner.__typename` | Command |
-|---|---|
-| `Organization` | `gh api --method POST orgs/<login>/projectsV2/<number>/views --input <file>` |
-| `User` | `gh api --method POST users/<owner databaseId>/projectsV2/<number>/views --input <file>` |
+3. **Send it once:** `gh api graphql --input <file>`. The answer gives the view's `number`. Its
+   address is the board's `url` followed by `/views/<number>`.
+4. **Check it.** The request cannot choose the field that makes the columns, so read the board's
+   details again and look at that view: its layout is `BOARD_LAYOUT`, its columns
+   (`verticalGroupByFields`) are the stage field in the settings, and it shows the title and, unless
+   it is `none`, the priority field.
 
-The answer's `html_url` is the view's address. If GitHub refuses, the board still works as a
-table: give the person the steps to do it by hand (open the board, **New view**, **Board**,
-then show the priority under **View**, **Fields**, and save), wait, and read the details
-again.
+   If the columns come from another field, give the person the steps to change it by hand: open the
+   view's address, then **View**, **Column by**, choose the stage field, and save. If a field is not
+   shown, they add it under **View**, **Fields**, and save. Wait, and read the details again. **Do
+   not add a second view.** If they would rather leave it, carry on with this view and say what it
+   does not show.
+
+If GitHub refuses to add the view, the board still works as a table: give the person the steps to
+do it by hand (open the board, **New view**, **Board**, then show the priority under **View**,
+**Fields**, and save), wait, and check it as in point 4.
