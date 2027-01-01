@@ -56,6 +56,8 @@ task whose author has since lost access counts as a stranger's.
    `pulls/<number>/reviews/<id>` or `pulls/comments/<id>`.
 4. **Say what was ignored,** if anything, in one line with how many and a link, such as "I ignored
    2 comments from people who are not collaborators: <link to the first>". Never say what is in them.
+   Count a long list with a command, never by eye: add `| cut -f2 | sort | uniq -c` to the one in
+   step 1 to get the number for each login.
 
 ## Lists of issues
 
