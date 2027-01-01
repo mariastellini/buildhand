@@ -1,7 +1,7 @@
 # On GitHub, tasks are always issues, and a project board only shows them
 
 - **Date:** 2027-01-01
-- **Standing:** in force
+- **Standing:** in force, except its last line, which is replaced by 2027-01-01-setup-can-change-any-choice-but-the-tracker.md
 
 ## What we decided
 

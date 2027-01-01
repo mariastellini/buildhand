@@ -22,6 +22,11 @@ project, the task marker, the stage map, the base branch and the commands that r
 test the project. If the file is missing, stop and tell the person to run
 `/buildhand:setup`.
 
+**If the settings have a section `## Unfinished switch` or a row Board setup, stop** before
+filing or continuing any task. Say that a change to the setup was not finished, and that running
+`/buildhand:setup` again finishes it. Change nothing on any ticket. Only setup itself works on
+tickets while either is there.
+
 Also read `docs/wordbook.md` (the project's words) and the titles in `docs/decisions/`
 (the project's decisions). Use the wordbook's words in every ticket, Brief and message. A
 task that contradicts a recorded decision either changes shape or replaces that decision

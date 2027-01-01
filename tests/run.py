@@ -192,6 +192,99 @@ def check_board_setup():
           "the view's cards show the title and the priority")
 
 
+def check_changing_choices():
+    """Every recorded choice can be changed, and a switch is described in a safe order."""
+    text = read("skills/setup/change-choices.md")
+    setup = read("skills/setup/SKILL.md")
+    checklist = section(setup, "## 1. Check everything, then show the checklist")
+    check("(change-choices.md)" in checklist, "setup goes through the choices after the checklist")
+
+    choices = section(text, "## 2. Go through every choice")
+    header = "| Choice | Applies to | Setting in `docs/buildhand.md` | If it changes |"
+    check(header in choices, "the choices that can be changed are listed in a table")
+    rows = [[cell.strip() for cell in line.strip("|").split("|")]
+            for line in choices.partition(header)[2].splitlines() if line.startswith("| ")]
+    covered = {(row[1], name.strip()) for row in rows for name in row[2].split(",")}
+
+    # Everything the starter records is a choice, unless it is listed here with a reason.
+    not_choices = {
+        "Tracker", "Repository", "GitHub repository",     # where tasks and code are kept
+        "Site", "Site id (`cloudId`)", "Project key",     # where tasks are kept
+        "Automated checks",                               # found by setup, not chosen
+    }
+    starter = read("skills/setup/starter/buildhand.md")
+    github = section(starter, "### GitHub Issues")
+    board = section(github, "#### Shown on a board")
+    parts = {
+        "GitHub Issues": github.partition("#### ")[0],
+        "a board": board,
+        "Jira": section(starter, "### Jira"),
+        "every project": section(starter, "## Repository"),
+    }
+    for where, part in parts.items():
+        names = [row[0] for row in table(part, "Setting", "Value")]
+        names += re.findall(r"^\*\*(Stage map|Priority map)\.\*\*", part, re.M)
+        for name in names:
+            # On GitHub the marker is always the same label.
+            if name in not_choices or (where, name) == ("GitHub Issues", "Task marker"):
+                continue
+            check((where, name) in covered, f"the setting {name} ({where}) can be changed")
+
+    agreed = section(text, "## 3. Say what will change, and get one yes")
+    check("**wait for a yes**" in agreed, "changes wait for a yes")
+    check("**If every answer was kept,**" in agreed, "keeping every answer changes nothing")
+
+    switch = section(text, "## 4. Make the switch")
+    steps = re.findall(r"^### (Step [A-Z]\. .+)$", switch, re.M)
+    check(steps == [
+        "Step A. Record the switch",
+        "Step B. Write the stage and the priority on every open task",
+        "Step C. Show every open task the new way",
+        "Step D. Check every open task",
+        "Step E. Remove the old way",
+        "Step F. Clear the record",
+    ], "a switch records, writes, shows, checks, removes and clears, in that order")
+    record, write, show, _, remove, clear = [
+        section(switch, f"### {step}") for step in steps] if len(steps) == 6 else [""] * 6
+    check("   ## Unfinished switch\n" in record and "| Next step | B |" in record,
+          "an unfinished switch is recorded with its next step")
+    for direction in ("From labels", "From a board", "In Jira"):
+        check(f"**{direction}" in write, f"the priority is written on the task: {direction.lower()}")
+    for direction in ("To a board", "To labels", "In Jira"):
+        check(f"- **{direction}" in show, f"open tasks are shown the new way: {direction.lower()}")
+    for direction in ("From labels", "To labels", "Cards on the old board", "In Jira"):
+        check(f"- **{direction}" in remove, f"the old way is removed: {direction.lower()}")
+    check("--remove-label" not in write + show, "no old label comes off before the check")
+    check("remove the whole `## Unfinished switch` section" in clear, "the record is cleared last")
+    check(bool(section(text, "## 5. Finish a switch that stopped")), "a stopped switch can be finished")
+
+    cards = section(text, "## Taking cards off a board")
+    check('labels: ["buildhand"]' in cards and "gh project item-delete" in cards,
+          "only the cards of buildhand's issues are taken off a board")
+
+
+def check_unfinished_switch_stops_work():
+    places = {
+        "rules": section(read("reference/rules.md"), "## This repository's settings"),
+        "Create and Move": section(read("reference/tracker.md"), "## The seven operations"),
+        "capture": section(read("skills/capture/SKILL.md"), "## Steps").partition("1. **")[0],
+        "continue": section(read("skills/continue/SKILL.md"), "## Start").partition("1. **")[0],
+    }
+    for name, text in places.items():
+        check("`## Unfinished switch`" in text and "Board setup" in text
+              and "stop" in text and "`/buildhand:setup`" in text,
+              f"an unfinished switch stops work: {name}")
+
+
+def check_no_choice_is_final():
+    banned = ("never offer labels", "does not move a repository from one to the other",
+              "the choice is made", "keeps the display already chosen", "without asking about it")
+    found = [f"{path}: {phrase}" for path in ("skills/setup/SKILL.md", "skills/setup/github-board.md",
+                                               "reference/tracker-github.md", "README.md")
+             for phrase in banned if phrase in " ".join(read(path).split())]
+    check(not found, "nothing says a choice cannot be changed" + "".join(f"\n       {f}" for f in found))
+
+
 def check_links():
     """Every relative link in a Markdown file leads to a file, and to a heading if it names one."""
     def anchors(path):
@@ -221,6 +314,9 @@ check_github_reference()
 check_close_reasons()
 check_display_question()
 check_board_setup()
+check_changing_choices()
+check_unfinished_switch_stops_work()
+check_no_choice_is_final()
 check_links()
 
 if problems:

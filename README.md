@@ -17,7 +17,7 @@ never asked to approve a technical decision.
 
 | Command | What it does |
 |---|---|
-| `/buildhand:setup` | Prepares a repository and its task tracker. Run it first; run it again any time. |
+| `/buildhand:setup` | Prepares a repository and its task tracker. Run it first; run it again any time to check it or change your choices. |
 | `/buildhand:capture` | Files an idea or a problem as a task with a priority. |
 | `/buildhand:continue 12` | Takes a task forward to the next decision that is yours. |
 
@@ -57,6 +57,11 @@ Issues, every task is an issue, and you choose how its stage and priority are sh
   create one, or use a GitHub Project you already have. It needs one more permission on your
   GitHub sign-in, and setup gives you the step to allow it.
 
+You can change your mind later. Run `/buildhand:setup` again and it goes through every choice
+with your current answer filled in: labels or a board, which board, how stages and priorities
+match, how the project is run and tested, and how changes are merged. Your open tasks follow,
+with the same stage and priority. The one thing it does not change is where tasks are kept.
+
 `/buildhand:setup` checks each of these and gives you step-by-step instructions for
 anything missing.
 
@@ -85,10 +90,14 @@ Then, inside the repository you want to work in:
 ## What buildhand will not do
 
 - Merge without your explicit acceptance, or while a check is failing.
-- Create a repository, or change anything in Jira, during setup. Those steps stay with
+- Create a repository, or change your Jira project, during setup. Those steps stay with
   you. The only things setup adds to your GitHub account are its labels and, if you choose
   a project board, either a new board or the columns, priorities and view your own board
   lacks, with cards for your tasks. It adds them after you say yes.
+- Change a task or a board when you change your setup, before you say yes. Then it updates only
+  its own open tasks, in GitHub or Jira, and takes only its own labels off them. If you leave a
+  board behind, it asks whether to take its own cards off. It never removes other cards or the
+  board.
 - Pick up a ticket that does not carry the buildhand marker.
 - Ask you to judge code.
 

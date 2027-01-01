@@ -16,6 +16,10 @@ to.
 
 ## Start
 
+Before anything else, look in `docs/buildhand.md` for a section `## Unfinished switch` or a row
+Board setup. If either is there, say that the change to the setup has to be finished first, by
+running `/buildhand:setup` again, and stop. Change nothing on any ticket.
+
 1. **Find the task.** The person gives a key, a number or a link. If they said "the next
    one", search the open tasks in priority order, show the top five with their stages, and
    ask which. With no task named at all, ask.

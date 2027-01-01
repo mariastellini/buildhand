@@ -2,7 +2,8 @@
 
 How setup prepares a GitHub Project to show each task's stage and priority. Follow this
 only when the person chose the board in this run, or when `docs/buildhand.md` already says
-`board`.
+`board`. Changing from labels to a board, from one board to another, or how a board is matched,
+starts in [`change-choices.md`](change-choices.md), which sends you to the steps here.
 
 A **board** here is a GitHub Project. The tasks themselves are always issues, and the stage
 and priority written on the issue are the truth; the board only shows them. How cards are
@@ -13,8 +14,9 @@ Three rules hold throughout:
 
 - **Nothing is created or changed on GitHub before the person says yes** to a list of
   exactly what will be added. Everything before that yes only reads.
-- **Labels are an alternative only while no board is recorded** in `docs/buildhand.md`. Once
-  one is, never offer labels: setup does not move a repository from one to the other.
+- **A recorded choice is changed only through [`change-choices.md`](change-choices.md),** which
+  brings every open task along. Never replace labels with a board, a board with labels, or one
+  board with another by only editing the settings.
 - **Send each change once.** If a call fails, read what is there before trying again, so
   nothing is created twice.
 
@@ -23,6 +25,10 @@ Values in `<angle brackets>` are for you to fill in.
 The path through this file: check the permission (step 1). If no board is recorded, ask
 where it comes from (step 2), agree what to add (step 3 or 4), then make the changes
 (step 6). If a board is recorded, go from step 1 to step 5.
+
+**When [`change-choices.md`](change-choices.md) sent you here to settle a board or a match,**
+steps 1 to 4 only settle what to do. Do not ask for the yes in step 3 or 4, and do not go on to
+step 6: take the list back there, where one yes covers every change.
 
 ## 1. Check the permission
 
@@ -40,8 +46,9 @@ default, and `read:project` is not enough. Look at the "Token scopes" line of
 
   Never run it for them. Wait, then check again. Until the permission is there, create
   nothing: no board, no label. If they would rather not allow it: with no board recorded,
-  offer labels instead; with one recorded, say that buildhand cannot move its cards until
-  this is done, and leave it as theirs to do.
+  offer labels instead; when changing to a board, offer to keep what they have; with a board
+  recorded, say that buildhand cannot move its cards until this is done, and that they can
+  allow it or change to labels.
 - **The sign-in comes from a `GH_TOKEN` or `GITHUB_TOKEN` variable:** `gh auth refresh`
   cannot change it. Ask the person to give that token the `project` permission on GitHub,
   or to sign in with `gh auth login` instead. Then check again.
@@ -147,10 +154,13 @@ On the yes, go to step 6. Each stage and each priority maps to the option of the
 Read [the board's details](#reading-the-boards-details).
 
 - **The board is not found, or is closed:** say so. Tasks are safe: they are issues, and
-  each carries its stage and priority. Ask step 2's question again and carry on from there.
-  The board they choose replaces the recorded one.
+  each carries its stage and priority. If the settings have the row **Board setup**, ask step
+  2's question again and carry on from there: the board they choose replaces the recorded one.
+  Otherwise go to section 2 of [`change-choices.md`](change-choices.md), where they choose another
+  board, or labels.
 - **`viewerCanUpdate` is false:** say that their GitHub account can no longer change this
-  board, and leave it as theirs to do: someone who manages the board has to let them.
+  board: someone who manages the board has to let them, or they can change to another board
+  or to labels.
 - **Otherwise,** compare the board and the repository with the settings:
 
   | Look for | If it is not there |
@@ -173,10 +183,12 @@ columns can be added. If they want that, go to step 4 point 6.
 
 ## 6. Make the changes
 
-Do this only after a yes from step 3, 4 or 5. Go through it in order, and **skip whatever is
+Do this only after a yes from step 3, 4 or 5, or from
+[`change-choices.md`](change-choices.md). Go through it in order, and **skip whatever is
 already there**, so that it can be run again after stopping part-way.
 
-1. **Create the board** (only when a new one was agreed in step 3 of this run). Get the
+1. **Create the board** (only when a new one was agreed in step 3 of this run, or the settings
+   give the board's number as `not created yet`). Get the
    ids of the repository and its owner:
 
    ```
@@ -198,9 +210,12 @@ already there**, so that it can be run again after stopping part-way.
    ```
 
    If GitHub refuses, nothing was created. Say what it said, and ask step 2's question again.
+   During a switch, follow "If the new choice cannot be used" in
+   [`change-choices.md`](change-choices.md) instead.
 
 2. **Record the board at once,** before changing anything on it. In `docs/buildhand.md`
-   (written from [`starter/buildhand.md`](starter/buildhand.md) if it does not exist), put
+   (written from [`starter/buildhand.md`](starter/buildhand.md) if it does not exist), set
+   **Stages and priorities shown with** to `board`, keep only the part for a board, and put
    the board's owner, number, its `url` as the link, the two fields and both maps **as
    agreed**, replacing any board recorded before. Add this row to the board's settings, with
    `new board` or `existing board`:
@@ -209,8 +224,9 @@ already there**, so that it can be run again after stopping part-way.
    | Board setup | unfinished, new board |
    ```
 
-   While that row is there, every run of setup knows there is more to do. On a board already
-   marked, keep the row as it is.
+   While that row is there, every run of setup knows there is more to do, and no task can be
+   filed or continued. On a board already marked, keep the row as it is. During a switch all of
+   this is already recorded: only put in the number and link of a board just created.
 
 3. **The columns.** Add the options in the stage map that the column field lacks, as in
    [Changing a field's options](#changing-a-fields-options).
@@ -239,7 +255,7 @@ already there**, so that it can be run again after stopping part-way.
    stage and priority on its issue, with the Search and "Setting the card" instructions in
    [`../../reference/tracker-github.md`](../../reference/tracker-github.md). This adds
    cards that are missing and moves those whose column has changed. Leave every other card
-   on the board alone. If a task has no `## Priority`, leave its card's priority empty and
+   on the board alone, and skip an open issue whose `## Stage` says Done or Dropped. If a task has no `## Priority`, leave its card's priority empty and
    name the task to the person.
 
 8. **Check.** Read the board's details again, and compare them with the settings, the label

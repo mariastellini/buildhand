@@ -23,7 +23,9 @@ priority. The setting **Stages and priorities shown with** in `docs/buildhand.md
 
 Either way the task is an issue, with its number, link and comments. A **board** is a
 GitHub Project. It only displays tasks, and is never a tracker itself. Use only the display
-in the settings, and never both.
+in the settings, and never both. The person changes the display by running `/buildhand:setup`
+again, which brings every open task along. Tasks finished before such a change keep the labels
+or the card they had: leave them.
 
 These hold for both displays:
 
@@ -88,8 +90,8 @@ out whatever concerns the priority on the board: the check for its option, the `
 line and `$priorityField` in the queries, setting it on the card, and reading it back.
 
 **If the settings have a row Board setup,** setting up the board was not finished. Stop
-before creating or moving a task, and suggest running `/buildhand:setup` again. (Setup
-itself sets cards while that row is there.)
+before creating or moving a task, as [tracker.md](tracker.md) says for any unfinished change,
+and suggest running `/buildhand:setup` again. (Setup itself sets cards while that row is there.)
 
 ## The link to the tracker
 

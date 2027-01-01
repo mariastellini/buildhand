@@ -15,6 +15,10 @@ the tracker file it points to.
 
 ## Steps
 
+Before anything else, look in `docs/buildhand.md` for a section `## Unfinished switch` or a row
+Board setup. If either is there, say that the change to the setup has to be finished first, by
+running `/buildhand:setup` again, and stop. File nothing, and ask nothing about the idea.
+
 1. **Understand it in one pass.** From the person's words, work out what they want to be
    able to do, or what is going wrong. If you cannot say that in two sentences, ask one
    question. Ask at most two questions in total; the rest belongs to Briefing.
