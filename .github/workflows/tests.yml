@@ -1,0 +1,23 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # The project is a plugin made of text files, so there is nothing to install.
+      # For now the tests confirm that the plugin's manifest files are well-formed.
+      - name: Run the tests
+        run: |
+          for f in .claude-plugin/*.json; do
+            python3 -m json.tool "$f" > /dev/null || { echo "Not valid JSON: $f"; exit 1; }
+            echo "ok $f"
+          done

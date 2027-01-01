@@ -2,8 +2,8 @@
 
 You make the product decisions. buildhand does the engineering process.
 
-buildhand is a Claude Code plugin for product managers and semi-technical builders. It
-carries one task at a time from an idea to a merged change, and stops for you only twice:
+buildhand is a Claude Code plugin for anyone who wants to decide what gets built without
+running the engineering process themselves. It carries one task at a time from an idea to a merged change, and stops for you only twice:
 
 1. **The Brief.** buildhand asks you questions until it can write down what will be built
    and what will not. You approve it.
