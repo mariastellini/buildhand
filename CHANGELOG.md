@@ -8,6 +8,9 @@ What changed in each version of buildhand, newest first. The README says
 - Cofounder checks who wrote an issue, comment or pull request on GitHub before reading it, and
   ignores what strangers wrote. Ask it to debate something a stranger wrote, and it treats the text as
   a claim to challenge.
+- Setup can move your tasks from GitHub Issues to Jira, from Jira to GitHub Issues, or from one Jira
+  project to another. Each open task gets a new ticket with the same stage, priority and pull request,
+  and its original is closed with a link. Finished and dropped tasks come along if you want.
 
 ## 0.1.0
 
