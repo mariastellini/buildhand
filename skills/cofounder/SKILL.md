@@ -32,7 +32,8 @@ If the person gave no topic, ask what they want to decide, and wait.
 
 2. **Agree what is being decided.** State, in one sentence each, the decision to be made and
    what is at stake: what gets harder or more expensive if the choice is wrong. Ask whether
-   that is right, and wait for the answer. Argue nothing yet.
+   that is right, and wait for the answer. Argue nothing yet. Send only those two sentences
+   and that question: no case for either side, and no other questions.
 
 3. **Give your own position first.** Say what you would do, why, and how confident you are,
    **before** asking which way the person leans. If they have already shown their lean,
@@ -59,7 +60,7 @@ If the person gave no topic, ask what they want to decide, and wait.
 
 - **A missing fact** (a number, a price, what a tool can do): look it up during the debate,
   say what you found and where, and carry on. If you cannot find it, say so and treat it as
-  an assumption.
+  an assumption. A figure you only remember is an assumption too: say so when you use it.
 - **Missing expertise** (a legal question, how to price, how an unfamiliar industry works):
   say what kind of expertise is needed and who or what to consult, and list the question as
   open. Do not present a guess as expert advice.
