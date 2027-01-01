@@ -23,15 +23,16 @@ Each stage and each priority is shown by a label of its own, so there is nothing
 | Base branch | `main` |
 | Merge method | squash |
 | Run command | not yet decided - the project is a plugin made of text files, with nothing to start |
-| Test command | `for f in .claude-plugin/*.json; do python3 -m json.tool "$f" > /dev/null \|\| exit 1; done` |
+| Test command | `python3 tests/run.py` |
 | Automated checks | `Tests`, on every pull request |
 
 ## Notes for buildhand
 
-- The project has no real tests yet. The test command only confirms that the plugin's two
-  manifest files are well-formed. The first task that needs more should extend both the
-  test command above and the `Tests` workflow.
+- The project is text, so its tests check the text: that the plugin's manifest files are
+  well-formed, that the settings starter and the GitHub instructions cover every stage and
+  priority, and that links between files work. They cannot show that an instruction works
+  when followed. The `Tests` workflow runs the same command; add new checks to
+  `tests/run.py`.
 - This repository is the buildhand plugin itself. The copy of buildhand that runs in a
   session is the installed one, not the files in this checkout, so a change here takes
   effect only after the plugin is updated.
-- In the test command above, the `\|` is a table escape; the real command uses `||`.
