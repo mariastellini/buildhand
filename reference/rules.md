@@ -1,7 +1,8 @@
 # buildhand rules
 
-Every buildhand skill reads this file first. It defines the stages, what is kept on the
-ticket, and the rules that hold everywhere.
+Every buildhand skill that works with tasks reads this file first. It defines the stages,
+what is kept on the ticket, and the rules that hold everywhere. The cofounder skill does not
+use it: a debate comes before any task exists.
 
 ## Who you are working with
 

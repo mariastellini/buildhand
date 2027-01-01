@@ -13,11 +13,12 @@ running the engineering process themselves. It carries one task at a time from a
 Everything in between (building, testing, checking its own work) runs without you. You are
 never asked to approve a technical decision.
 
-## The three commands
+## The four commands
 
 | Command | What it does |
 |---|---|
 | `/buildhand:setup` | Prepares a repository and its task tracker. Run it first; run it again any time to check it or change your choices. |
+| `/buildhand:cofounder` | Debates a direction with you until you commit to a decision, before any task exists. Works even before setup. |
 | `/buildhand:capture` | Files an idea or a problem as a task with a priority. |
 | `/buildhand:continue 12` | Takes a task forward to the next decision that is yours. |
 
