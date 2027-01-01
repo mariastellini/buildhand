@@ -380,6 +380,52 @@ def check_key_sentences():
             f"{path.split('/')[1]} looks for an unfinished change first")
 
 
+COFOUNDER = "skills/cofounder/SKILL.md"
+COFOUNDER_SENTENCES = [
+    ("cofounder agrees the decision and the stakes before arguing", "## Steps",
+     "Ask whether that is right, and wait for the answer. Argue nothing yet."),
+    ("cofounder gives its position before the person's lean", "## Steps",
+     "Say what you would do, why, and how confident you are, **before** asking which way the person leans."),
+    ("cofounder says early when a topic does not fit", "## Steps",
+     "If the topic does not fit the project, say so now, before going further."),
+    ("cofounder names a past decision it goes against", "## Steps",
+     "name that decision and argue for replacing it. If the person proposes something that goes against one, name it too."),
+    ("cofounder debates one disagreement at a time", "## Steps", "**Debate one disagreement at a time,** the most important first"),
+    ("cofounder gives way only to arguments", "## Steps", "**Give way only to an argument, never to a preference.**"),
+    ("cofounder says what changed its mind", "## Steps", "When an argument changes your mind, say which one and what it changed."),
+    ("cofounder notes an overrule", "## Steps",
+     "Do not pretend to be persuaded. Note it as *chosen against advice, because...*"),
+    ("cofounder ends with a yes", "## Steps",
+     "Restate the decision and the reasons in two or three sentences, with the assumptions it rests on and anything chosen against your advice. Ask the person for a yes."),
+    ("cofounder looks up missing facts", "## When something is not known", "look it up during the debate"),
+    ("cofounder names missing expertise", "## When something is not known",
+     "say what kind of expertise is needed and who or what to consult, and list the question as open."),
+    ("cofounder decides now unless it is costly", "## When something is not known",
+     "**Decide now, with the assumptions stated, unless choosing wrong would be costly and too much is unknown.**"),
+    ("cofounder files and writes nothing", "## Never", "File a task, or create or change any file."),
+    ("cofounder works without setup", "# Cofounder",
+     "If `docs/buildhand.md` is missing, or records a change to the setup that is not finished, carry on as usual: do not stop, and do not ask the person to run setup."),
+]
+
+
+def check_cofounder():
+    exists = (ROOT / COFOUNDER).exists()
+    check(exists, "there is a cofounder skill")
+    text = read(COFOUNDER) if exists else ""
+    for name, heading, sentence in COFOUNDER_SENTENCES:
+        check(sentence in " ".join(section(text, heading).split()), name)
+    check("reference/rules.md" not in text, "cofounder does not follow the rules for tasks, which need setup")
+
+
+def check_every_skill_is_listed():
+    commands = re.findall(r"^\| `/buildhand:([a-z-]+)", read("README.md"), re.M)
+    skills = sorted(path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md"))
+    check(sorted(commands) == skills, f"the README's commands are the skills: {', '.join(skills)}")
+    for path in ("CLAUDE.md", "skills/setup/starter/project-index.md"):
+        listed = re.findall(r"^- `/buildhand:([a-z-]+)", read(path), re.M)
+        check(sorted(listed) == skills, f"{path} lists every skill")
+
+
 def check_no_choice_is_final():
     banned = ("never offer labels", "does not move a repository from one to the other",
               "the choice is made", "keeps the display already chosen", "without asking about it")
@@ -420,6 +466,8 @@ check_display_question()
 check_board_setup()
 check_changing_choices()
 check_key_sentences()
+check_cofounder()
+check_every_skill_is_listed()
 check_no_choice_is_final()
 check_links()
 
