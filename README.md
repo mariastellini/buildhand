@@ -36,7 +36,8 @@ never asked to approve a technical decision.
 | Dropped | Cancelled | Nobody |
 
 The ticket holds everything about a task, so you can stop at any point and pick it up in a
-new session with `/buildhand:continue`.
+new session with `/buildhand:continue`. In the Claude desktop app, the session is then named after
+the task, unless you chose its name yourself.
 
 ## What you need
 
