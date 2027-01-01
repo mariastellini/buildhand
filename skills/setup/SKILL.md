@@ -45,6 +45,8 @@ Run every check before asking for anything, so the person sees the whole picture
 | 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
 
 Show the result as a short list with a plain mark for each: done, missing, or needs you.
+If the tracker is already set, show its link with this list, as
+[Showing the link to the tracker](#showing-the-link-to-the-tracker) describes.
 Then work through what is not done, top to bottom.
 
 ## 2. Fix what is missing
@@ -70,11 +72,13 @@ where the person wants their tasks to live, and recommend one:
 
 - **GitHub Issues** needs only checks 2 and 3. Confirm issues are switched on for the
   repository (`gh repo view --json hasIssuesEnabled`); if not, give the steps to switch
-  them on in the repository's settings.
+  them on in the repository's settings, wait, then check again. Once issues are on, the
+  tracker is set: show its link, if this run has not shown it yet, before going on to the
+  labels.
 - **Jira** needs the Atlassian connector. If no Jira tool is available in this session,
   tell the person to add the Atlassian connector in Claude Code's connector settings and
-  sign in, then start a new session and run `/buildhand:setup` again. Stop here; the
-  remaining Jira steps need it.
+  sign in, then start a new session and run `/buildhand:setup` again. The remaining
+  Jira steps need it, so stop here and go to [Finish](#3-finish).
 
 **5a. GitHub Issues: the labels.** buildhand needs eleven labels in the repository: the
 marker `buildhand`, six stage labels and four priority labels, as listed in
@@ -85,7 +89,8 @@ stage map to agree: every stage has its own label.
 
 **5b. Jira: the project.** Ask for the project's key (the letters before the number in a
 ticket, such as `SHOP` in `SHOP-12`), or offer a list of the projects they can see. Read
-the project's statuses, work types and priorities. Then settle three things:
+the project's statuses, work types and priorities. Once the project can be read, the
+tracker is set: show its link, if this run has not shown it yet. Then settle three things:
 
 - **The stage map.** Follow [Mapping stages to statuses](#mapping-stages-to-statuses).
 - **The task marker.** The default is the label `buildhand`, which needs no admin rights.
@@ -124,6 +129,31 @@ exists: for an existing `CLAUDE.md`, add the buildhand section from
 For the wordbook, ask the person for the three to five words that matter most in their
 project and what each means, and write those as the first entries.
 
+## Showing the link to the tracker
+
+On every run, show the person a link to their tracker at two moments:
+
+1. **As soon as the tracker is set.** If the first checks find it already set, that is
+   with the first checklist. Otherwise it is the moment step 4 (GitHub Issues) or step 5b (Jira)
+   sets it.
+2. **In the final summary.** Show the same link again, even if the first was only just
+   shown.
+
+The tracker is **set** when the person has chosen it, in this run or an earlier one, and
+this run has confirmed it can be used:
+
+- **GitHub Issues:** the repository can be reached and issues are switched on. The labels
+  can still be missing.
+- **Jira:** the project is known and can be read. The maps can still be unsettled.
+
+Form the link as the tracker's file, listed in
+[`../../reference/tracker.md`](../../reference/tracker.md), describes. Write the address out
+in full, and say in a few words that it opens the whole tracker, including tickets that
+are not buildhand's.
+
+Until the tracker is set, show no link to it. A GitHub repository on its own does not mean
+GitHub Issues was chosen.
+
 ## Mapping stages to statuses
 
 This applies to Jira only. buildhand has eight stages. Map each to a status the project
@@ -150,7 +180,12 @@ already has. Several stages may share one status: the exact stage is always writ
 
 ## 3. Finish
 
-1. Show the checklist again with its final marks.
+Finish this way on every run, including when setup stops early or the person asks to stop.
+
+1. Show the checklist again with its final marks. If the tracker is set, show its link
+   again. If it is not, show no link and say what is still needed: a tracker still needs to
+   be chosen, or the chosen one still needs a named step, such as switching issues on or
+   adding the Atlassian connector.
 2. If files were written, offer to commit them on a branch and open a pull request, or to
    leave them for the person to review first. Do not commit without a yes.
 3. Say what is still theirs to do, if anything, as a numbered list.
@@ -160,6 +195,8 @@ already has. Several stages may share one status: the exact stage is always writ
 ## Running setup again
 
 On a repository that is already set up, setup checks the same eight things and reports.
+It shows the link to the tracker both with the first checklist and in the final summary,
+even when nothing needs fixing.
 With Jira it re-reads the project: if statuses were added since last time, it proposes a
 finer stage map and updates `docs/buildhand.md` on a yes. With GitHub Issues it checks the
 labels again and offers to create any that are missing. It never rewrites the wordbook or the

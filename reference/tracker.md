@@ -26,8 +26,16 @@ here, stop and say that buildhand does not support it yet.
 Every operation applies only to tickets that carry the task marker. **Create** adds the
 marker; **Search** filters on it; the others refuse a ticket without it.
 
+## The link to the tracker
+
+Each tracker's file also says how to form the link a person opens to see the whole
+tracker: every ticket in the repository or project, not only those with the task marker.
+Setup shows this link. It is not one of the seven operations, and it is not the **Link**
+operation, which joins two tasks.
+
 ## Adding a tracker
 
 Write one file, `tracker-<name>.md`, that explains each of the seven operations for that
 tracker, including how it shows a stage, how it stores the marker and how it records
-"blocks". Add a row to the table above. No skill needs to change.
+"blocks". Also explain how to form the link to the whole tracker. Add a row to the table
+above. No skill needs to change.
