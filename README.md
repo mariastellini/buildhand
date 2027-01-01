@@ -39,6 +39,28 @@ The ticket holds everything about a task, so you can stop at any point and pick 
 new session with `/buildhand:continue`. In the Claude desktop app, the session is then named after
 the task, unless you chose its name yourself.
 
+## When one task waits for another
+
+Some tasks cannot be built until another is finished. buildhand calls this a dependency, and records it
+as a link between the two.
+
+- **Finding them.** Mention a dependency when you capture an idea, and buildhand records it. During
+  Briefing, it looks for others and suggests them. It adds a link only after you say yes.
+- **Seeing them.** Ask `/buildhand:continue` what is next. It shows up to five tasks that are ready, then
+  every blocked task with what it waits for.
+- **While a task is blocked,** you can still go through its Briefing. It cannot be built until the task
+  it waits for is finished, and there is no way to override that.
+- **When a task is split or dropped,** buildhand settles with you what happens to the tasks waiting for
+  it, before any of them is released.
+- **If a link is wrong,** ask for it to be removed. buildhand notes your reason on the task.
+- **Tasks cannot wait on each other.** buildhand refuses a link that would cause that, shows you the
+  loop and asks which link is wrong.
+
+In Jira, a linked ticket that is not a buildhand task also blocks, until Jira shows it as done. buildhand
+names it, but never changes it and never creates a link to one.
+
+buildhand does not plan around dependencies: the order of the work and the priorities stay yours.
+
 ## What you need
 
 - [Claude Code](https://claude.com/claude-code)

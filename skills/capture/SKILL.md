@@ -30,6 +30,11 @@ running `/buildhand:setup` again, and stop. File nothing, and ask nothing about 
 2. **Check it is not already there.** Search the open tasks for the same idea. If one
    looks like a match, show it and ask whether to add to it or file a new one.
 
+   **If the person said that it waits for another task, or that another task waits for it,** find
+   that task in the same list. If it is not clear which one they mean, ask. If it is already finished,
+   or is not a buildhand task, say that no link will be added and why. If they said nothing of the
+   kind, do not ask about dependencies.
+
 3. **Write the task.**
    - **Title:** what the person will be able to do, or what is wrong, in under ten words.
      Use the wordbook's terms.
@@ -40,8 +45,8 @@ running `/buildhand:setup` again, and stop. File nothing, and ask nothing about 
    reason, and let the person change it. Be honest: the priority decides what is worked on
    next.
 
-5. **Show it and confirm.** Show the title, body and priority. Create the task only after
-   the person says yes.
+5. **Show it and confirm.** Show the title, body and priority, and any task it will wait for or that
+   will wait for it. Create the task only after the person says yes.
 
 6. **Create.** Use the tracker's Create operation. The description is the body followed by:
 
@@ -49,6 +54,9 @@ running `/buildhand:setup` again, and stop. File nothing, and ask nothing about 
    ## Stage
    Captured, <today's date>
    ```
+
+   Then add the links they agreed to, as "Dependencies" in
+   [rules.md](../../reference/rules.md#dependencies) says.
 
 7. **Report.** Give the task's key and link in one line, and say that
    `/buildhand:continue <key>` starts the Briefing whenever they are ready.
@@ -80,8 +88,8 @@ own. This is also where `/buildhand:continue` comes when it is pointed at one.
 ## Several ideas at once
 
 If the person lists several things, capture each as its own task. Show them all together
-for one confirmation, then create them in order. If one must be done before another, link
-them with the tracker's Link operation.
+for one confirmation, then create them in order. If the person said that one must be done before
+another, show that link with them, and add it once both exist.
 
 ## Never
 

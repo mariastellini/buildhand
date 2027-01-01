@@ -114,7 +114,7 @@ def check_github_reference():
         check(f"`priority: {priority.lower()}`" in labels, f"there is a label for {priority}")
 
     operations = section(reference, "## The operations")
-    for operation in ("Edit description", "Comment", "Link"):
+    for operation in ("Edit description", "Comment", "Link", "Unlink"):
         check(f"**{operation}.**" in operations, f"{operation} is described for GitHub")
     for name in ("### With labels", "### With a board"):
         for operation in ("Create", "Read", "Move", "Search"):
@@ -395,7 +395,7 @@ KEY_SENTENCES = [
      "1. Read `docs/buildhand.md` again. If it now has a section `## Unfinished switch` or a row Board setup, stop here, before changing anything on the ticket,"),
     ("a stage that is rewritten is carried through", "reference/rules.md", "## Moving a task to a new stage",
      "Once `## Stage` is rewritten, always carry this through"),
-    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The seven operations",
+    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The eight operations",
      "**Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the person to finish the change by running `/buildhand:setup` again."),
     ("nothing is merged during an unfinished change", "skills/continue/stages/acceptance.md", "## 6. Merge and close out",
      "Then read `docs/buildhand.md` again: if it has a section `## Unfinished switch` or a row Board setup, do not merge."),
@@ -443,7 +443,7 @@ KEY_SENTENCES = [
     ("a closed blocker that still blocks has a way out", "reference/tracker-github.md", "## The operations",
      "**Offer to take its line out of `## Blocked by`,** and do it only on the person's yes."),
     ("a stranger closing their own issue unblocks nothing", "reference/tracker-github.md", "## The operations",
-     "it stays open as a blocker unless someone trusted closed it"),
+     "it goes on blocking unless someone trusted closed it"),
     ("the number of cards counts only trusted people's", CHOICES, "## 2. Go through every choice",
      "count only those of the owner and collaborators. If a lookup fails, say so and stop here."),
     ("cards are not skipped after a failed lookup", CHOICES, "## Taking cards off a board",
@@ -648,7 +648,7 @@ def check_author_filters():
 
 def check_author_words():
     words = section(read("docs/wordbook.md"), "## Words")
-    for word in ("Collaborator", "Stranger"):
+    for word in ("Collaborator", "Stranger", "Dependency", "Blocked task", "Ready task"):
         check(f"\n| {word} | " in words, f"the wordbook explains {word}")
 
 
@@ -818,6 +818,106 @@ def check_session_name():
     renames = [str(path.relative_to(ROOT)) for folder in ("skills", "reference")
                for path in (ROOT / folder).rglob("*.md") if "set_session_title" in path.read_text(encoding="utf-8")]
     check(renames == [CONTINUE], "only continue names the session")
+
+
+# Whole sentences, as for cofounder, about tasks that wait for other tasks.
+RULES = "reference/rules.md"
+GITHUB = "reference/tracker-github.md"
+JIRA = "reference/tracker-jira.md"
+BRIEFING = STAGE_FILES + "briefing.md"
+SPLIT = "## 4. Split it if it is too big"
+DEPENDENCY_SENTENCES = [
+    ("a blocked task can be briefed but not built", RULES, "## Dependencies",
+     "It can go through Briefing, but not past Ready to build: name what it waits for and stop."),
+    ("a block cannot be overridden", RULES, "## Dependencies", "**There is no override.**"),
+    ("removing a link is not suggested as a way around a block", RULES, "## Dependencies",
+     "Say so if the person asks to build it anyway, and never suggest removing a link as a way around it."),
+    ("links do not change the order or a priority", RULES, "## Dependencies",
+     "Deciding the order of the work stays with the person: never reorder tasks or change a priority because of a link."),
+    ("a Jira ticket that is not a task blocks too", RULES, "## Dependencies",
+     "In Jira, a linked ticket that is not a buildhand task blocks too."),
+    ("a ticket that is not a task is never changed", RULES, "## Dependencies",
+     "Never change, move or comment on it, and never create a link to one."),
+    ("a link is added only on a yes", RULES, "### Adding a link", "Add a link only after the person says yes to it."),
+    ("a link is checked for a loop before it is added", RULES, "### Adding a link",
+     "Before asking, check that it makes no loop: start from A and follow what each unfinished task waits for."),
+    ("a link that makes a loop is refused", RULES, "### Loops", "If a new link would make a loop, **refuse it**."),
+    ("the loop is shown, and the person says which link is wrong", RULES, "### Loops",
+     'Show the loop, such as "#3 waits for #5, and #5 would wait for #3", and ask which link is wrong.'),
+    ("a loop made by hand is found", RULES, "### Loops",
+     "If that leads back to a task already passed, show the loop and ask which link is wrong in the same way."),
+    ("a link is removed when the person asks", RULES, "### Removing a link",
+     "The person can have any link of a buildhand task removed whenever they ask."),
+    ("the reason for removing a link is noted on the task", RULES, "### Removing a link",
+     "Use the tracker's Unlink operation, then post a `[buildhand]` comment on the task that was waiting, saying which link was removed and why."),
+    ("waiting tasks are settled before a task is dropped", RULES, "### Before a task is dropped",
+     "So before the move to Dropped, use Search to find the tasks waiting for it, settle with the person what each one waits for instead, and change their links."),
+    ("a link can be removed on GitHub", GITHUB, "## The operations",
+     "To record that A no longer blocks B, take the line `- #A` out of `## Blocked by` in B's description, using Edit description."),
+    ("a blocking issue missing from the open tasks is looked up", GITHUB, "## The operations",
+     "If it is not, it may be finished, a stranger's, or not a task: look up who opened it and its state, and decide as Link says."),
+    ("the tasks waiting for a task can be found on GitHub", GITHUB, "## The operations",
+     "List the open tasks with Search, and keep those with a line `- #A` under `## Blocked by` for exactly that number."),
+    ("a link can be removed in Jira without editing a ticket", JIRA, "## The operations", "Edit neither ticket."),
+    ("a Jira ticket that is not a task blocks until it is done", JIRA, "## The operations",
+     "**Without the marker,** it is finished when its status is in Jira's done category, whatever that status is called. Until then it blocks."),
+    ("the tasks waiting for a task can be found in Jira", JIRA, "## The operations",
+     'For the tasks waiting for a given task, add `AND statusCategory != Done AND issue in linkedIssues("<its key>", "blocks")`.'),
+    ("a search in Jira asks for the links", JIRA, "## The operations",
+     "Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created` and `issuelinks`, in the `full` view: the smaller views leave out the links."),
+    ("capture records a dependency the person mentions", CAPTURE, "## Steps",
+     "**If the person said that it waits for another task, or that another task waits for it,** find that task in the same list."),
+    ("capture does not ask about dependencies", CAPTURE, "## Steps",
+     "If they said nothing of the kind, do not ask about dependencies."),
+    ("capture adds the links", CAPTURE, "## Steps",
+     'Then add the links they agreed to, as "Dependencies" in [rules.md](../../reference/rules.md#dependencies) says.'),
+    ("Briefing suggests a link it finds", BRIEFING, "## 2. Look before asking",
+     "If one is, and there is no link yet, suggest the link as one of the questions in section 3, with the reason."),
+    ("Briefing adds a link only on a yes", BRIEFING, "## 2. Look before asking",
+     'Add it only on a yes, as "Dependencies" in [rules.md](../../../reference/rules.md#dependencies) says.'),
+    ("a split says which parts a waiting task waits for", BRIEFING, SPLIT,
+     "for each task waiting for the original (find them with Search), which parts it will wait for now. If you cannot tell, suggest all of them;"),
+    ("one yes covers the parts and the links", BRIEFING, SPLIT, "Get one yes that covers the parts and these links."),
+    ("a split task is dropped only after the links are in place", BRIEFING, SPLIT,
+     'Only when all the links are in place, comment on the original task listing the parts, then move it to **Dropped** with the reason "split into parts".'),
+    ("what is next shows up to five ready tasks", CONTINUE, "## What is next",
+     "**Ready:** the first five tasks that are not blocked, whatever their stage."),
+    ("what is next shows every blocked task", CONTINUE, "## What is next",
+     "**Blocked:** every blocked task, however many there are."),
+    ("a blocked task is shown with what it waits for", CONTINUE, "## What is next",
+     "Give the same, and each unfinished task it waits for, with that task's priority."),
+    ("a blocked task can be picked for its Briefing", CONTINUE, "## What is next",
+     "They can pick a blocked task for its Briefing."),
+    ("continue stops at a blocked task that would be built", CONTINUE, "## Start",
+     "it is blocked and its stage is Ready to build or later."),
+    ("a drop asks about each waiting task", CONTINUE, "## Dropping a task",
+     "Find the tasks waiting for it with Search. Name them, and ask about each one:"),
+    ("nothing is released before the answers", CONTINUE, "## Dropping a task",
+     "Until every waiting task has an answer and the drop is confirmed, change nothing."),
+    ("a link can be changed at any stage", CONTINUE, "## Changing what a task waits for",
+     "The person can ask for a link to be added or removed at any time, whatever the task's stage."),
+    ("acceptance finds the tasks that were waiting", STAGE_FILES + "acceptance.md", "## 6. Merge and close out",
+     "Find the tasks waiting for this one with Search."),
+]
+
+
+def check_dependencies():
+    for name, path, heading, sentence in DEPENDENCY_SENTENCES:
+        check(has_sentence(section(read(path), heading), sentence), name)
+    answers = re.findall(r"^ +- \*\*(.+?):\*\*", section(read(CONTINUE), "## Dropping a task"), re.M)
+    check(answers == ["Release it", "Drop it too", "Make it wait for something else"],
+          "a waiting task can be released, dropped too, or made to wait for something else")
+    operations = section(read(GITHUB), "## The operations")
+    for name in ("### With labels", "### With a board"):
+        searching = section(operations, name).partition("**Search.**")[2]
+        fetched = re.findall(r"--json (\S+) --jq [^\n]*select\(\.author", searching)
+        check(len(fetched) == 1 and "body" in fetched[0].split(","),
+              f"{name[4:].lower()}, Search fetches what each task waits for")
+    for path in (GITHUB, JIRA):
+        check("**Unlink.**" in section(read(path), "## The operations"), f"{path} says how to remove a link")
+    check("\n## When one task waits for another\n" in read("README.md"), "the README explains dependencies")
+    rows = re.findall(r"^\| `(## [^`]+)` \|", section(read(RULES), "## The ticket is the state store"), re.M)
+    check(rows[-1:] == ["## Blocked by"], "the ticket's sections end with what it waits for")
 
 
 def check_every_skill_is_listed():
@@ -991,6 +1091,7 @@ check_author_filters()
 check_author_words()
 check_cofounder()
 check_session_name()
+check_dependencies()
 check_every_skill_is_listed()
 check_no_choice_is_final()
 check_links()

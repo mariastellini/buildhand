@@ -113,6 +113,7 @@ heading. A section appears once it has content.
 | `## Brief` | The approved Brief |
 | `## Change` | The pull request link, and any later ones |
 | `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date |
+| `## Blocked by` | The tasks this one waits for. Only where the tracker's file asks for it |
 
 To change a section: read the whole description, change only that section, and write the
 whole description back. Never drop a section you did not mean to touch.
@@ -149,12 +150,51 @@ Every task has one, set at capture.
 
 The tracker's file says how a priority is stored.
 
-## Blocked tasks
+## Dependencies
 
-A task that waits on another carries a "is blocked by" link to it. A task with a blocker
-that is not Done or Dropped does not go past Ready to build: name the blocker and stop.
-There is no override. The one thing that can be taken off the list, on the person's yes, is an issue
-that is closed but still blocks because of who closed it, as the GitHub tracker's file describes.
+A **dependency** means that one task cannot be built until another is finished: Done or Dropped. It
+is recorded as a link, "A blocks B", and B waits for A. Deciding the order of the work stays with
+the person: never reorder tasks or change a priority because of a link.
+
+A **blocked task** waits for at least one unfinished task. It can go through Briefing, but not past
+Ready to build: name what it waits for and stop. **There is no override.** Say so if the person asks
+to build it anyway, and never suggest removing a link as a way around it. The one link you may offer
+to remove is to an issue that is closed but still blocks because of who closed it, as the GitHub
+tracker's file describes.
+
+In Jira, a linked ticket that is not a buildhand task blocks too. Name it, and say that it is not a
+buildhand task. Never change, move or comment on it, and never create a link to one.
+
+### Adding a link
+
+Add a link only after the person says yes to it. Before asking, check that it makes no loop: start
+from A and follow what each unfinished task waits for. If that leads to B, or A and B are the same
+task, the link would make tasks wait on each other. When several links are proposed together, check
+each with the others counted as added.
+
+### Loops
+
+If a new link would make a loop, **refuse it**. Show the loop, such as "#3 waits for #5, and #5 would
+wait for #3", and ask which link is wrong. If it is one that already exists, remove it, and then add
+the new one if the person still wants it.
+
+Someone can also make a loop by hand. Whenever you find a task blocked, follow what it waits for. If
+that leads back to a task already passed, show the loop and ask which link is wrong in the same way.
+Until it is removed, none of those tasks can be built.
+
+### Removing a link
+
+The person can have any link of a buildhand task removed whenever they ask. Ask for the reason if they
+gave none. Use the tracker's Unlink operation, then post a `[buildhand]` comment on the task that was
+waiting, saying which link was removed and why.
+
+### Before a task is dropped
+
+Dropping a task releases every task that waits for it. So before the move to Dropped, use Search to
+find the tasks waiting for it, settle with the person what each one waits for instead, and change
+their links. [continue](../skills/continue/SKILL.md#dropping-a-task) says how when a task is dropped
+for good, and [Briefing](../skills/continue/stages/briefing.md#4-split-it-if-it-is-too-big) when it
+is split. If a link cannot be changed, say so and do not drop the task.
 
 ## Rules that hold everywhere
 

@@ -1,6 +1,6 @@
 # The tracker seam
 
-buildhand's skills never call an issue tracker directly. They use the seven operations
+buildhand's skills never call an issue tracker directly. They use the eight operations
 below. Each supported tracker has one file that says how to carry them out.
 
 | Tracker named in `docs/buildhand.md` | File to read |
@@ -11,20 +11,24 @@ below. Each supported tracker has one file that says how to carry them out.
 Read that file before the first operation. If the repository names a tracker with no file
 here, stop and say that buildhand does not support it yet.
 
-## The seven operations
+## The eight operations
 
 | Operation | Given | Returns |
 |---|---|---|
 | **Create** | title, description, priority | the new task's key and link |
-| **Read** | a task key | title, description, status, priority, marker, links, recent comments from people whose words count |
+| **Read** | a task key | title, description, status, priority, marker, what it waits for, recent comments from people whose words count |
 | **Edit description** | a task key, the full new description | nothing |
 | **Move** | a task key, a stage | nothing; the ticket shows the status mapped to that stage |
 | **Comment** | a task key, one line of text | nothing |
 | **Link** | two task keys, "A blocks B" | nothing |
-| **Search** | a filter: open tasks, by stage, by priority | a list of tasks |
+| **Unlink** | two task keys, "A no longer blocks B" | nothing |
+| **Search** | a filter: open tasks, by stage, by priority, waiting for a given task | a list of tasks, each with its stage, its priority and the unfinished tasks it waits for |
 
 Every operation applies only to tickets that carry the task marker. **Create** adds the
-marker; **Search** filters on it; the others refuse a ticket without it.
+marker; **Search** filters on it; the others refuse a ticket without it. **Unlink** needs it only on
+B, the task that was waiting: A is not changed.
+
+Before **Link**, **Unlink** or dropping a task, follow "Dependencies" in [rules.md](rules.md).
 
 On GitHub they also apply only to issues opened by the owner or a collaborator, as "Whose words
 count" in [rules.md](rules.md) says. **Read** finds out who wrote the ticket and each comment before
@@ -43,11 +47,11 @@ Each tracker's file also says how to form the link a person opens to see the who
 tracker: every ticket in the repository or project, not only those with the task marker.
 Setup shows this link. If the tracker's tasks are also displayed on a separate board, the
 file says how to form the link to that too, and setup shows both. Neither is one of the
-seven operations, and neither is the **Link** operation, which joins two tasks.
+eight operations, and neither is the **Link** operation, which joins two tasks.
 
 ## Adding a tracker
 
-Write one file, `tracker-<name>.md`, that explains each of the seven operations for that
+Write one file, `tracker-<name>.md`, that explains each of the eight operations for that
 tracker, including how it shows a stage, how it stores the marker and how it records "blocks".
 Say how it finds out who wrote a ticket or a comment, or that it does not check. Also explain
 how to form the link to the whole tracker. Add a row to the table above. No skill needs to

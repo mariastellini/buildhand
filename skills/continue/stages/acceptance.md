@@ -95,7 +95,8 @@ On **Accept**:
 4. Move the task to **Done**.
 5. Tidy up: update the base branch in the main checkout if it has no uncommitted changes
    (otherwise say it needs updating), and remove the task's working copy and local branch.
-6. For each task this one was blocking, post a `[buildhand]` comment that it is unblocked.
+6. Find the tasks waiting for this one with Search. On each, post a `[buildhand]` comment that this
+   one is finished, and either that it is no longer blocked or what it still waits for.
 7. Tell the person in one or two sentences that it is merged and the task is Done.
 
 If the merge is refused (a conflict, a rule on the repository, missing permission), do not

@@ -5,7 +5,7 @@ Nothing in the repository changes in this stage.
 
 | | |
 |---|---|
-| **Reads** | the ticket · `docs/wordbook.md` · `docs/decisions/` · the code the task touches (through a helper) |
+| **Reads** | the ticket · `docs/wordbook.md` · `docs/decisions/` · the other open tasks · the code the task touches (through a helper) |
 | **Writes** | `## Briefing notes` and `## Brief` on the ticket · new tasks and links when a task is split |
 | **Ends at** | the Brief gate |
 
@@ -26,6 +26,13 @@ start the project (the run command is in `docs/buildhand.md`) and trigger the pr
 the confirmed cause. If you need to add temporary logging, do it in a throwaway working
 copy and remove it afterwards. Stop at the cause: the fix belongs to Building. If you cannot
 make it happen, say so and ask the person how they saw it.
+
+**Look for dependencies.** List the open tasks with Search, and Read any whose title suggests that this
+task cannot be built until it is finished. If one is, and there is no link yet, suggest the link as one
+of the questions in section 3, with the reason. Add it only on a yes, as "Dependencies" in
+[rules.md](../../../reference/rules.md#dependencies) says. Note the answer under **Settled**, and do not
+suggest a link again that the person turned down or had removed. Do the same if an answer in section 3
+brings up a dependency.
 
 ## 3. Ask until nothing is open
 
@@ -66,12 +73,20 @@ One task should be one change that can be tried and accepted on its own. If it i
 split it into **parts**: each part delivers something a person can try by itself. Prefer
 several small parts to a few large ones.
 
-1. Show the parts (a title and one line each, and which must come first) and get a yes.
+1. Show the parts (a title and one line each, and which must come first). Next to them, show:
+   - for each task waiting for the original (find them with Search), which parts it will wait for now.
+     If you cannot tell, suggest all of them;
+   - if the original waits for anything, which parts will wait for it. If that is not a buildhand task,
+     you cannot add the link: ask the person to add it on the tracker once the parts exist.
+
+   Get one yes that covers the parts and these links.
 2. Create each part with the tracker's Create operation, at the same priority, with a body
    that names the original task.
-3. Link parts that depend on each other with the Link operation.
-4. Comment on the original task listing the parts, then move it to **Dropped** with the
-   reason "split into parts".
+3. Link parts that depend on each other with the Link operation, and add the other links that were
+   agreed. Once a waiting task has its new links, remove its link to the original, with the split as the
+   reason.
+4. Only when all the links are in place, comment on the original task listing the parts, then move
+   it to **Dropped** with the reason "split into parts".
 
 Then stop. Each part is continued on its own with `/buildhand:continue`.
 
@@ -96,7 +111,7 @@ you chose, in plain words. Do not ask them to approve those.
 On **Approve**:
 
 1. Move the task to **Ready to build**.
-2. Check its blockers again. If one is open, name it and stop.
+2. Check again what it waits for. If it is blocked, name each task it waits for and stop.
 3. Ask one thing: build now, or later? On "now", read [building.md](building.md) and carry
    on. On "later", post a `[buildhand]` comment that the Brief is approved, and end.
 
