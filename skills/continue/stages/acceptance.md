@@ -71,7 +71,10 @@ acceptance. "Looks good", said before you asked, is not.
 
 On **Accept**:
 
-1. Check the pull request's checks one more time. Merge only if all are green.
+1. Check the pull request's checks one more time. Merge only if all are green. Then read
+   `docs/buildhand.md` again: if it has a section `## Unfinished switch` or a row Board setup, do
+   not merge. Leave the task in Ready to accept, and say that the change to the setup has to be
+   finished first, by running `/buildhand:setup` again, and that this task can be continued after.
 2. Merge the pull request, using the merge method recorded in `docs/buildhand.md`.
 3. Write `## Acceptance` on the ticket:
 

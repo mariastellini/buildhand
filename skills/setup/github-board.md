@@ -2,7 +2,8 @@
 
 How setup prepares a GitHub Project to show each task's stage and priority. Follow this
 only when the person chose the board in this run, or when `docs/buildhand.md` already says
-`board`.
+`board`. Changing from labels to a board, from one board to another, or how a board is matched,
+starts in [`change-choices.md`](change-choices.md), which sends you to the steps here.
 
 A **board** here is a GitHub Project. The tasks themselves are always issues, and the stage
 and priority written on the issue are the truth; the board only shows them. How cards are
@@ -13,8 +14,9 @@ Three rules hold throughout:
 
 - **Nothing is created or changed on GitHub before the person says yes** to a list of
   exactly what will be added. Everything before that yes only reads.
-- **Labels are an alternative only while no board is recorded** in `docs/buildhand.md`. Once
-  one is, never offer labels: setup does not move a repository from one to the other.
+- **A recorded choice is changed only through [`change-choices.md`](change-choices.md),** which
+  brings every open task along. Never replace labels with a board, a board with labels, or one
+  board with another by only editing the settings.
 - **Send each change once.** If a call fails, read what is there before trying again, so
   nothing is created twice.
 
@@ -23,6 +25,10 @@ Values in `<angle brackets>` are for you to fill in.
 The path through this file: check the permission (step 1). If no board is recorded, ask
 where it comes from (step 2), agree what to add (step 3 or 4), then make the changes
 (step 6). If a board is recorded, go from step 1 to step 5.
+
+**When [`change-choices.md`](change-choices.md) sent you here to settle a board or a match,**
+steps 1 to 4 only settle what to do. Do not ask for the yes in step 3 or 4, and do not go on to
+step 6: take the list back there, where one yes covers every change.
 
 ## 1. Check the permission
 
@@ -39,13 +45,20 @@ default, and `read:project` is not enough. Look at the "Token scopes" line of
   ```
 
   Never run it for them. Wait, then check again. Until the permission is there, create
-  nothing: no board, no label. If they would rather not allow it: with no board recorded,
-  offer labels instead; with one recorded, say that buildhand cannot move its cards until
-  this is done, and leave it as theirs to do.
+  nothing: no board, no label. If they would rather not allow it:
+  - with no board recorded, offer labels instead;
+  - when agreeing a change to a board, offer to keep what they have;
+  - when finishing a switch that stopped, follow "If the new choice cannot be used" in
+    [`change-choices.md`](change-choices.md);
+  - with a board recorded, finished or not, say that buildhand cannot move its cards until this is
+    done. They can allow it, or change to labels in section 2 of
+    [`change-choices.md`](change-choices.md), which works with the **Board setup** row still there.
 - **The sign-in comes from a `GH_TOKEN` or `GITHUB_TOKEN` variable:** `gh auth refresh`
   cannot change it. Ask the person to give that token the `project` permission on GitHub,
   or to sign in with `gh auth login` instead. Then check again.
-- **No scopes are shown:** go on. If GitHub later refuses a call for lack of permission,
+- **Not signed in:** no scopes are shown then either. Stop and go back to point 2 of section 2 in
+  [`SKILL.md`](SKILL.md).
+- **Signed in, but no scopes are shown:** go on. If GitHub later refuses a call for lack of permission,
   come back here.
 
 ## 2. Ask where the board comes from
@@ -63,16 +76,23 @@ their team already follows a board.
   gh project list --owner <login> --limit 1000 --format json
   ```
 
+  When changing from one board to another, leave out the board being left behind, and do not
+  accept a link to it.
+
   Go to step 4.
 
 ## 3. Agree a new board
 
-List the owner's boards as in step 2. If one already has the title you would use, ask
-whether to use that one (go to step 4) or to create another.
+List the owner's boards as in step 2. If one already has the title you would use, show its number
+and link, and ask whether to use that one (go to step 4) or to create another. Never offer the
+board being left behind. **A new board's title must be one that none of the owner's boards has,**
+the one being left behind included: if it is taken, add a number, such as
+`<repository name> tasks 2`. That way a board can be told apart if setup stops just after creating
+it.
 
 Say what will be added, and wait for a yes:
 
-- a private board named `<repository name> tasks`, linked to the repository. If the
+- a private board named `<repository name> tasks`, or the title settled above, linked to the repository. If the
   repository is public, add that only people they invite can see the board until they make
   it public in its settings;
 - eight columns, one for each stage: Captured, Briefing, Ready to build, Building, Checking, Ready to accept, Done, Dropped;
@@ -144,13 +164,23 @@ On the yes, go to step 6. Each stage and each priority maps to the option of the
 
 ## 5. Check a board that is already recorded
 
+**If the settings have a section `## Unfinished switch`,** do not use this step: section 5 of
+[`change-choices.md`](change-choices.md) finishes the switch.
+
+**During the first checklist, only read.** Compare the board with the settings as below, mark the
+check as done, missing or needs you, and go back to [`SKILL.md`](SKILL.md). Ask nothing and change
+nothing: what is said below about asking comes after the choices.
+
 Read [the board's details](#reading-the-boards-details).
 
 - **The board is not found, or is closed:** say so. Tasks are safe: they are issues, and
-  each carries its stage and priority. Ask step 2's question again and carry on from there.
-  The board they choose replaces the recorded one.
+  each carries its stage and priority. Go to section 2 of
+  [`change-choices.md`](change-choices.md), where they choose another board, or labels. That works
+  with the **Board setup** row still there.
 - **`viewerCanUpdate` is false:** say that their GitHub account can no longer change this
-  board, and leave it as theirs to do: someone who manages the board has to let them.
+  board: someone who manages the board has to let them, or they can change to another board
+  or to labels in section 2 of [`change-choices.md`](change-choices.md), also with the **Board
+  setup** row still there.
 - **Otherwise,** compare the board and the repository with the settings:
 
   | Look for | If it is not there |
@@ -165,7 +195,8 @@ Read [the board's details](#reading-the-boards-details).
   done. If they would rather match a stage or priority to something already on the board,
   go to step 4 point 3.
 
-  If only the view is missing and there is no **Board setup** line, they may have turned it
+  If there is a **Board view** row, it says what was agreed about the view: follow it, and do not
+  ask again. If only the view is missing and there is no **Board setup** line, they may have turned it
   down before: count the board as ready, and mention the view once.
 
 If everything is there, the board is ready. If stages share a column, mention once that
@@ -173,10 +204,12 @@ columns can be added. If they want that, go to step 4 point 6.
 
 ## 6. Make the changes
 
-Do this only after a yes from step 3, 4 or 5. Go through it in order, and **skip whatever is
+Do this only after a yes from step 3, 4 or 5, or from
+[`change-choices.md`](change-choices.md). Go through it in order, and **skip whatever is
 already there**, so that it can be run again after stopping part-way.
 
-1. **Create the board** (only when a new one was agreed in step 3 of this run). Get the
+1. **Create the board** (only when a new one was agreed in step 3 of this run, or the settings
+   give the board's number as `not created yet`). Get the
    ids of the repository and its owner:
 
    ```
@@ -198,19 +231,27 @@ already there**, so that it can be run again after stopping part-way.
    ```
 
    If GitHub refuses, nothing was created. Say what it said, and ask step 2's question again.
+   During a switch, follow "If the new choice cannot be used" in
+   [`change-choices.md`](change-choices.md) instead.
 
 2. **Record the board at once,** before changing anything on it. In `docs/buildhand.md`
-   (written from [`starter/buildhand.md`](starter/buildhand.md) if it does not exist), put
+   (written from [`starter/buildhand.md`](starter/buildhand.md) if it does not exist), set
+   **Stages and priorities shown with** to `board`, keep only the part for a board, and put
    the board's owner, number, its `url` as the link, the two fields and both maps **as
-   agreed**, replacing any board recorded before. Add this row to the board's settings, with
-   `new board` or `existing board`:
+   agreed**, replacing any board recorded before. Add these two rows to the board's settings:
 
    ```markdown
    | Board setup | unfinished, new board |
+   | Board view | add `Tasks` |
    ```
 
-   While that row is there, every run of setup knows there is more to do. On a board already
-   marked, keep the row as it is.
+   **Board setup** says `new board` or `existing board`. **Board view** says what was agreed: add
+   `Tasks`, or `use` and the address of the view, or of the board, settled in step 4.
+
+   While the **Board setup** row is there, every run of setup knows there is more to do, and no task can be
+   filed or continued. On a board already marked, keep that row as it is, and change **Board view**
+   only if something else was agreed since. During a switch all of
+   this is already recorded: only put in the number and link of a board just created.
 
 3. **The columns.** Add the options in the stage map that the column field lacks, as in
    [Changing a field's options](#changing-a-fields-options).
@@ -229,7 +270,8 @@ already there**, so that it can be run again after stopping part-way.
    If the board has another field of that name, such as one whose `isIssueField` is true,
    call it `buildhand priority`. Record the name used.
 
-5. **The board view,** if it was agreed and no view will do yet, as in
+5. **The board view,** if the **Board view** row says to add it (or, with no such row, if it
+   was agreed in this run) and no view will do yet, as in
    [Adding a board view](#adding-a-board-view). A new project opens as a table, so a new
    board always needs this.
 
@@ -239,15 +281,16 @@ already there**, so that it can be run again after stopping part-way.
    stage and priority on its issue, with the Search and "Setting the card" instructions in
    [`../../reference/tracker-github.md`](../../reference/tracker-github.md). This adds
    cards that are missing and moves those whose column has changed. Leave every other card
-   on the board alone. If a task has no `## Priority`, leave its card's priority empty and
-   name the task to the person.
+   on the board alone, and skip an open issue whose `## Stage` says Done or Dropped. If a task
+   has no `## Priority`, leave its card's priority empty and name the task to the person.
 
 8. **Check.** Read the board's details again, and compare them with the settings, the label
    and the view as step 5 does. Fix what is missing, except what the person turned down.
    Never report a step as done that you did not see.
 
-9. **Finish the record.** Set the link to the address of the view that will do, or the one
-   settled in step 4 point 7. Then, last of all, remove the **Board setup** row.
+9. **Finish the record.** Set the link to the address in the **Board view** row, or, if that row
+   says to add `Tasks`, to the address of the view that was added or found. Then, last of all,
+   remove the **Board setup** and **Board view** rows together, in one save.
 
 ## Reading the board's details
 
@@ -260,10 +303,10 @@ query($owner: String!, $number: Int!) {
     ... on ProjectV2Owner {
       projectV2(number: $number) {
         id number title url closed viewerCanUpdate
-        owner { __typename ... on User { login databaseId } ... on Organization { login } }
+        owner { __typename ... on User { login } ... on Organization { login } }
         fields(first: 100) {
           nodes {
-            ... on ProjectV2FieldCommon { id databaseId name dataType }
+            ... on ProjectV2FieldCommon { id name dataType }
             ... on ProjectV2SingleSelectField {
               isIssueField
               options { id name color description }
@@ -321,29 +364,41 @@ For a stage's description, use its meaning from
 
 ## Adding a board view
 
-The column field and the fields shown on a card are given by their `databaseId`, a plain
-number, from the board's details. Read them again first, since a field added a moment ago is
-not in an earlier answer. Use the ids of `Title`, the column field and the priority
-field. Write this to a temporary file outside the repository, leaving the priority out if
-the priority field is `none`:
+This works the same for a person's board and an organisation's. Read the board's details again
+first, since a field added a moment ago is not in an earlier answer.
 
-```json
-{
-  "name": "Tasks",
-  "layout": "board",
-  "vertical_group_by": [<column field databaseId>],
-  "visible_fields": [<Title databaseId>, <column field databaseId>, <priority field databaseId>]
-}
-```
+1. **Look for one that setup already added.** If there is a view named `Tasks` with layout
+   `BOARD_LAYOUT` that will not do, ask whether it is the one setup added before. If it is, do not
+   add another: go to point 4. If it is the person's own, leave it as it is, and name the new one
+   `buildhand tasks` below.
+2. **Write the request** to a temporary file outside the repository. Use the board's `id`, and the
+   `id` of `Title`, of the column field and of the priority field. Leave the priority out if the
+   priority field is `none`:
 
-Then send it to the address for the kind of owner the board has:
+   ```json
+   {
+     "query": "mutation($projectId: ID!, $name: String!, $fieldIds: [ID!]) { createProjectV2View(input: {projectId: $projectId, name: $name, layout: BOARD_LAYOUT, configuration: {visibleFieldIds: $fieldIds}}) { projectV2View { number name } } }",
+     "variables": {
+       "projectId": "<board id>",
+       "name": "Tasks",
+       "fieldIds": ["<Title id>", "<column field id>", "<priority field id>"]
+     }
+   }
+   ```
 
-| `owner.__typename` | Command |
-|---|---|
-| `Organization` | `gh api --method POST orgs/<login>/projectsV2/<number>/views --input <file>` |
-| `User` | `gh api --method POST users/<owner databaseId>/projectsV2/<number>/views --input <file>` |
+3. **Send it once:** `gh api graphql --input <file>`. The answer gives the view's `number`. Its
+   address is the board's `url` followed by `/views/<number>`.
+4. **Check it.** The request cannot choose the field that makes the columns, so read the board's
+   details again and look at that view: its layout is `BOARD_LAYOUT`, its columns
+   (`verticalGroupByFields`) are the stage field in the settings, and it shows the title and, unless
+   it is `none`, the priority field.
 
-The answer's `html_url` is the view's address. If GitHub refuses, the board still works as a
-table: give the person the steps to do it by hand (open the board, **New view**, **Board**,
-then show the priority under **View**, **Fields**, and save), wait, and read the details
-again.
+   If the columns come from another field, give the person the steps to change it by hand: open the
+   view's address, then **View**, **Column field**, choose the stage field, and save. If a field is not
+   shown, they add it under **View**, **Fields**, and save. Wait, and read the details again. **Do
+   not add a second view.** If they would rather leave it, carry on with this view and say what it
+   does not show.
+
+If GitHub refuses to add the view, the board still works as a table: give the person the steps to
+do it by hand (open the board, **New view**, **Board**, then show the priority under **View**,
+**Fields**, and save), wait, and check it as in point 4.

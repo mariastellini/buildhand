@@ -184,12 +184,209 @@ def check_board_setup():
           and all({"name", "color", "description"} <= set(option) for option in sent),
           "options are sent with their details, and existing ones with their id")
 
-    view = json_block(section(setup, "## Adding a board view"))
-    check(view.get("layout") == "board", "the view that is added is a board")
-    check(view.get("vertical_group_by") == ["column field databaseId"],
-          "the view's columns are the column field")
-    check({"Title databaseId", "priority field databaseId"} <= set(view.get("visible_fields", [])),
-          "the view's cards show the title and the priority")
+    adding = section(setup, "## Adding a board view")
+    view = json_block(adding)
+    query = view.get("query", "")
+    check("createProjectV2View(input: {projectId: $projectId, name: $name, layout: BOARD_LAYOUT, "
+          "configuration: {visibleFieldIds: $fieldIds}})" in query
+          and "projectV2View { number" in query,
+          "the request that adds a view adds a board, and answers with its number")
+    check(view.get("variables", {}).get("fieldIds")
+          == ["<Title id>", "<column field id>", "<priority field id>"],
+          "the view's cards show the title, the stage and the priority")
+    check("projectsV2/" not in setup and "html_url" not in setup and "databaseId" not in setup,
+          "the address that did not work for a personal board is gone")
+
+
+def check_changing_choices():
+    """Every recorded choice can be changed, and a switch is described in a safe order."""
+    text = read("skills/setup/change-choices.md")
+    setup = read("skills/setup/SKILL.md")
+    checklist = section(setup, "## 1. Check everything, then show the checklist")
+    check("(change-choices.md)" in checklist, "setup goes through the choices after the checklist")
+
+    choices = section(text, "## 2. Go through every choice")
+    header = "| Choice | Applies to | Setting in `docs/buildhand.md` | If it changes |"
+    check(header in choices, "the choices that can be changed are listed in a table")
+    rows = [[cell.strip() for cell in line.strip("|").split("|")]
+            for line in choices.partition(header)[2].splitlines() if line.startswith("| ")]
+    covered = {(row[1], name.strip()): row[3] for row in rows for name in row[2].split(",")}
+
+    # Everything the starter records is a choice, unless it is listed here with a reason.
+    not_choices = {
+        "Tracker", "Repository", "GitHub repository",     # where tasks and code are kept
+        "Site", "Site id (`cloudId`)", "Project key",     # where tasks are kept
+        "Automated checks",                               # found by setup, not chosen
+    }
+    starter = read("skills/setup/starter/buildhand.md")
+    github = section(starter, "### GitHub Issues")
+    board = section(github, "#### Shown on a board")
+    parts = {
+        "GitHub Issues": github.partition("#### ")[0],
+        "a board": board,
+        "Jira": section(starter, "### Jira"),
+        "every project": section(starter, "## Repository"),
+    }
+    for where, part in parts.items():
+        names = [row[0] for row in table(part, "Setting", "Value")]
+        names += re.findall(r"^\*\*(Stage map|Priority map)\.\*\*", part, re.M)
+        for name in names:
+            # On GitHub the marker is always the same label.
+            if name in not_choices or (where, name) == ("GitHub Issues", "Task marker"):
+                continue
+            # Anything that says how tasks are shown or found has to bring the open tasks along.
+            effect = "its row only" if where == "every project" else "a switch"
+            if where == "a board" and name in ("Stage field", "Stage map", "Priority field", "Priority map"):
+                effect = "a new match"
+            check(covered.get((where, name)) == effect,
+                  f"the setting {name} ({where}) can be changed, and a change is {effect}")
+
+    switch = section(text, "## 4. Make the switch")
+    steps = re.findall(r"^### (Step [A-Z]\. .+)$", switch, re.M)
+    check(steps == [
+        "Step A. Record the switch",
+        "Step B. Write the stage and the priority on every open task",
+        "Step C. Show every open task the new way",
+        "Step D. Check every open task",
+        "Step E. Remove the old way",
+        "Step F. Clear the record",
+    ], "a switch records, writes, shows, checks, removes and clears, in that order")
+    write, show = (section(switch, f"### {step}") for step in (
+        "Step B. Write the stage and the priority on every open task",
+        "Step C. Show every open task the new way"))
+    check("--remove-label" not in write + show, "no old label comes off before the check")
+
+
+# The sentences a change of choice depends on, each with the file and heading it stands under.
+# They are compared whole, so that one cannot be turned round and still pass.
+CHOICES = "skills/setup/change-choices.md"
+BOARD = "skills/setup/github-board.md"
+SETUP = "skills/setup/SKILL.md"
+KEY_SENTENCES = [
+    ("nothing changes before a yes", CHOICES, "# Changing the choices",
+     "**Nothing is changed before the person says yes** to a list of everything that will change: no file, no task, no board."),
+    ("finished tasks stay, with one exception", CHOICES, "# Changing the choices",
+     "Finished and dropped tasks stay exactly as they are, with one exception: if the person chooses to take buildhand's cards off a board left behind, theirs come off too."),
+    ("the basics are settled before the choices", SETUP, "## 1. Check everything, then show the checklist",
+     "If one of them cannot be settled now, ask no choices and resume no switch: go to [Finish](#3-finish). 2. Follow [`change-choices.md`](change-choices.md)."),
+    ("the first checklist only reads", SETUP, "## 1. Check everything, then show the checklist",
+     "The checks only read: ask no question and change nothing until the checklist has been shown."),
+    ("the first checklist leaves a half-made switch alone", SETUP, "## 1. Check everything, then show the checklist",
+     "If `docs/buildhand.md` has a section `## Unfinished switch`, do not check the labels, the board or the Jira maps for check 5"),
+    ("no link to a half-made board", SETUP, "## Showing the link to the tracker",
+     "While the settings have a section `## Unfinished switch`, or the board link is `not created yet`, show no link to the board."),
+    ("a board that cannot be finished is not a dead end", CHOICES, "## 1. Look for something unfinished",
+     "or the person would rather not, go to section 2 **with the row still in place**"),
+    ("a Jira marker in use elsewhere is refused", CHOICES, "## 2. Go through every choice",
+     "**Refuse the new marker if any of them is open, or has no `## Stage` section:**"),
+    ("keeping every answer changes nothing", CHOICES, "## 3. Say what will change, and get one yes",
+     "**If every answer was kept,** say that nothing changes, change nothing, and go back to setup."),
+    ("changes wait for a yes", CHOICES, "## 3. Say what will change, and get one yes",
+     "Then show one list of everything that will change, and **wait for a yes**:"),
+    ("a no changes nothing", CHOICES, "## 3. Say what will change, and get one yes",
+     "This is the only yes. On a no, change nothing."),
+    ("a stuck ticket can be closed", CHOICES, "## 3. Say what will change, and get one yes",
+     "**offer to finish closing it** as part of the yes below."),
+    ("the steps are done in order", CHOICES, "## 4. Make the switch", "Do steps A to F **in this order**."),
+    ("no step starts early", CHOICES, "## 4. Make the switch",
+     "Do not start a step before the one above it is finished for **every** open task."),
+    ("the next step is recorded as it goes", CHOICES, "## 4. Make the switch",
+     "As soon as B, C, D or E is finished, write the letter of the next one in the **Next step** row."),
+    ("the switch is recorded first", CHOICES, "### Step A. Record the switch",
+     "**In one save, before changing anything else anywhere,** write all of these to `docs/buildhand.md`:"),
+    ("an unfinished board is replaced", CHOICES, "### Step A. Record the switch",
+     "This also replaces any **Board setup** row left by a board that was never finished."),
+    ("the record has its heading", CHOICES, "### Step A. Record the switch", "```markdown ## Unfinished switch"),
+    ("the record has the old stage map", CHOICES, "### Step A. Record the switch", "| Old stage map | <Captured = ..."),
+    ("the record has the old priority map", CHOICES, "### Step A. Record the switch", "| Old priority map | <Urgent = ..."),
+    ("the record starts at step B", CHOICES, "### Step A. Record the switch", "| Next step | B |"),
+    ("the priority comes from the label", CHOICES, "### Step B. Write the stage and the priority on every open task",
+     "**From labels:** the task's priority label decides, even if the section says something else."),
+    ("the priority on a board's task is kept", CHOICES, "### Step B. Write the stage and the priority on every open task",
+     "**From a board:** keep the section. It is already the truth."),
+    ("the priority in Jira comes from the old map", CHOICES, "### Step B. Write the stage and the priority on every open task",
+     "**In Jira, only if the priority map is changing:** the priority the **old** map gives for the ticket's Jira priority."),
+    ("step B changes nothing else", CHOICES, "### Step B. Write the stage and the priority on every open task",
+     "Change no label, card, status or marker yet."),
+    ("open tasks get cards", CHOICES, "### Step C. Show every open task the new way",
+     "- **To a board:** do step 6 of [`github-board.md`](github-board.md)"),
+    ("open tasks get labels", CHOICES, "### Step C. Show every open task the new way",
+     "Then give each open task the label for its stage and the label for its priority"),
+    ("open Jira tickets are updated", CHOICES, "### Step C. Show every open task the new way",
+     "Leave an old label on for now; 2. the status: use Move for the stage in `## Stage`; 3. the priority: the one the new map gives for `## Priority`."),
+    ("nothing is removed before the check", CHOICES, "### Step D. Check every open task",
+     "**Never go on while a task is not shown the new way.**"),
+    ("only stage and priority labels come off", CHOICES, "### Step E. Remove the old way",
+     "- **From labels:** on each open task, take off the stage and priority labels it carries, and only those: `gh issue edit <number> --remove-label \"<label>\"`. Keep `buildhand` and every other label."),
+    ("the priority section goes with labels", CHOICES, "### Step E. Remove the old way",
+     "- **To labels:** remove the `## Priority` section from each open task."),
+    ("cards come off only when chosen", CHOICES, "### Step E. Remove the old way",
+     "- **Cards on the old board is `remove`:** follow [Taking cards off a board](#taking-cards-off-a-board). With `leave`, do nothing."),
+    ("the old Jira marker goes last", CHOICES, "### Step E. Remove the old way",
+     "Then, last, take off each label named in the **Old marker** row"),
+    ("the record is cleared last", CHOICES, "### Step F. Clear the record",
+     "Then, last of all, remove the whole `## Unfinished switch` section."),
+    ("a stopped switch resumes where it stopped", CHOICES, "## 5. Finish a switch that stopped",
+     "In [section 4](#4-make-the-switch), go to the step named in **Next step** and carry on from there to step F, in order."),
+    ("the old board is not taken for the new one", CHOICES, "## 5. Finish a switch that stopped",
+     "List the owner's boards, leaving out the one in the **Old board** row."),
+    ("going back restores the Jira maps", CHOICES, "## If the new choice cannot be used",
+     "In Jira the old marker, stage map and priority map are all in the record: write them back from there"),
+    ("only buildhand's cards come off", CHOICES, "## Taking cards off a board",
+     "This takes off only the cards of issues in this repository that carry the label `buildhand`."),
+    ("the board itself is never deleted", CHOICES, "## Taking cards off a board",
+     "Never use `gh project delete`, and never remove a card that is not in this list."),
+    ("a new board's title is its own", BOARD, "## 3. Agree a new board",
+     "**A new board's title must be one that none of the owner's boards has,**"),
+    ("a switch is not finished as a board check", BOARD, "## 5. Check a board that is already recorded",
+     "**If the settings have a section `## Unfinished switch`,** do not use this step:"),
+    ("the agreed board view is recorded", BOARD, "## 6. Make the changes", "| Board view | add `Tasks` |"),
+    ("an added view is checked", BOARD, "## Adding a board view",
+     "its columns (`verticalGroupByFields`) are the stage field in the settings"),
+    ("no second view is added", BOARD, "## Adding a board view", "**Do not add a second view.**"),
+    ("a view's address is known", BOARD, "## Adding a board view",
+     "Its address is the board's `url` followed by `/views/<number>`."),
+    ("work stops on an unfinished change", "reference/rules.md", "## This repository's settings",
+     "**If the settings have a section `## Unfinished switch` or a row Board setup, stop** before filing or continuing any task."),
+    ("a stage is not rewritten during an unfinished change", "reference/rules.md", "## Moving a task to a new stage",
+     "1. Read `docs/buildhand.md` again. If it now has a section `## Unfinished switch` or a row Board setup, stop here, before changing anything on the ticket,"),
+    ("a stage that is rewritten is carried through", "reference/rules.md", "## Moving a task to a new stage",
+     "Once `## Stage` is rewritten, always carry this through"),
+    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The seven operations",
+     "**Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the person to finish the change by running `/buildhand:setup` again."),
+    ("nothing is merged during an unfinished change", "skills/continue/stages/acceptance.md", "## 6. Merge and close out",
+     "Then read `docs/buildhand.md` again: if it has a section `## Unfinished switch` or a row Board setup, do not merge."),
+    ("capture stops on an unfinished change", "skills/capture/SKILL.md", "## Steps",
+     "If either is there, say that the change to the setup has to be finished first, by running `/buildhand:setup` again, and stop. File nothing, and ask nothing about the idea."),
+    ("continue stops on an unfinished change", "skills/continue/SKILL.md", "## Start",
+     "If either is there, say that the change to the setup has to be finished first, by running `/buildhand:setup` again, and stop. Change nothing on any ticket."),
+]
+
+
+def check_key_sentences():
+    for name, path, heading, sentence in KEY_SENTENCES:
+        check(sentence in " ".join(section(read(path), heading).split()), name)
+
+    steps = section(read("reference/rules.md"), "## Moving a task to a new stage")
+    first = re.findall(r"^\d\. (.+)$", steps, re.M)
+    check([line.split(" ")[0] for line in first] == ["Read", "Rewrite", "Use"],
+          "the settings are read again before the stage is rewritten")
+    merging = section(read("skills/continue/stages/acceptance.md"), "## 6. Merge and close out")
+    check(0 <= merging.find("do\n   not merge") < merging.find("2. Merge the pull request"),
+          "the settings are read again before the merge")
+    for path, heading in (("skills/capture/SKILL.md", "## Steps"), ("skills/continue/SKILL.md", "## Start")):
+        check(section(read(path), heading).strip().startswith(
+            "Before anything else, look in `docs/buildhand.md` for a section `## Unfinished switch`"),
+            f"{path.split('/')[1]} looks for an unfinished change first")
+
+
+def check_no_choice_is_final():
+    banned = ("never offer labels", "does not move a repository from one to the other",
+              "the choice is made", "keeps the display already chosen", "without asking about it")
+    found = [f"{path}: {phrase}" for path in ("skills/setup/SKILL.md", "skills/setup/github-board.md",
+                                               "reference/tracker-github.md", "README.md")
+             for phrase in banned if phrase in " ".join(read(path).split())]
+    check(not found, "nothing says a choice cannot be changed" + "".join(f"\n       {f}" for f in found))
 
 
 def check_links():
@@ -221,6 +418,9 @@ check_github_reference()
 check_close_reasons()
 check_display_question()
 check_board_setup()
+check_changing_choices()
+check_key_sentences()
+check_no_choice_is_final()
 check_links()
 
 if problems:

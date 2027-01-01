@@ -1,13 +1,13 @@
 ---
 name: setup
-description: Prepare a repository and its task tracker (GitHub Issues or Jira) for buildhand - check what is in place, create the local files, and guide the person through anything only they can do. Use when someone says "set up buildhand", "get started with buildhand", "check my buildhand setup", or when another buildhand skill reports that docs/buildhand.md is missing. Safe to run again at any time.
+description: Prepare a repository and its task tracker (GitHub Issues or Jira) for buildhand - check what is in place, create the local files, and guide the person through anything only they can do. Run again, it lets the person change what they chose before. Use when someone says "set up buildhand", "get started with buildhand", "check my buildhand setup", "change my buildhand setup", "switch to a project board", "switch back to labels", or when another buildhand skill reports that docs/buildhand.md is missing. Safe to run again at any time.
 ---
 
 # Setup
 
 Get a repository ready for buildhand, and leave the person with a clear checklist of what
 is done and what remains. Setup can be run any number of times: it checks everything
-again and changes only what is missing.
+again, lets the person keep or change each choice, and changes only what they agree to.
 
 Read [`../../reference/rules.md`](../../reference/rules.md) first, for how to speak to the
 person and what the stages are.
@@ -19,22 +19,33 @@ person and what the stages are.
 | Create a local git repository | Install software on the person's computer |
 | Write the starter files in the repository | Create a repository on GitHub |
 | Write a first automated test workflow | Connect the Atlassian connector |
-| Add `.buildhand/` to `.gitignore` | Create or change anything in Jira |
+| Add `.buildhand/` to `.gitignore` | Change the Jira project: its statuses, work types, priorities or board |
 | Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
 | Create a project board, or add columns, priorities, a view and cards to one, on a yes (GitHub Issues only) | |
+| When a choice changes, update buildhand's own open tasks to match, on a yes: the stage and priority written on the ticket, labels, cards, and in Jira the status, priority and marker | |
+| Take away what the old choice put there, on a yes: stage and priority labels, the `## Priority` section, the old Jira marker, and buildhand's own cards on a board that is left behind | |
+| Finish closing an open task already marked Done or Dropped, on a yes, when tasks are updated for a changed choice | |
+| Update the test command or the base branch in the automated test workflow when that choice changes, on a yes | |
 
-Never install software for the person, never create a repository or change anything in
-Jira for them. Give exact steps, wait, then check again. The only things setup adds to
+Never install software for the person, never create a repository or change the Jira project
+for them. In Jira, setup only ever edits tickets that carry the task marker, and only to follow
+a choice the person changed. Give exact steps, wait, then check again. The only things setup adds to
 their GitHub account are the buildhand labels and, if they choose a project board, either a
 new board or what their own board lacks (columns, priorities, a priority field, a view),
-with cards for their tasks. It adds them only after they say yes.
+with cards for their tasks. It adds them only after they say yes. The only things it takes away
+are its own: from open tasks, the stage and priority labels, the `## Priority` section and the old
+Jira marker; and its cards on a board left behind, those of finished tasks included.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
 cover all the starter files together.
 
 ## 1. Check everything, then show the checklist
 
-Run every check before asking for anything, so the person sees the whole picture once.
+Run every check before asking for anything, so the person sees the whole picture once. The
+checks only read: ask no question and change nothing until the checklist has been shown.
+
+If `docs/buildhand.md` has a section `## Unfinished switch`, do not check the labels, the board or
+the Jira maps for check 5: mark it "unfinished", and say that a switch stopped part-way.
 
 | # | Check | How |
 |---|---|---|
@@ -42,7 +53,7 @@ Run every check before asking for anything, so the person sees the whole picture
 | 2 | The GitHub command-line tool is installed and signed in | `gh auth status` |
 | 3 | The repository exists on GitHub | `gh repo view` |
 | 4 | A tracker is chosen and reachable | see step 4 below |
-| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board checked as in step 5 of [`github-board.md`](github-board.md) |
+| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading |
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
@@ -50,6 +61,17 @@ Run every check before asking for anything, so the person sees the whole picture
 Show the result as a short list with a plain mark for each: done, missing, or needs you.
 If the tracker is already set, show its link with this list, and the board's if there is
 one, as [Showing the link to the tracker](#showing-the-link-to-the-tracker) describes.
+
+**If `docs/buildhand.md` already named a tracker when this run started,** do two things before
+fixing anything else:
+
+1. Settle checks 1 to 4, as in points 1 to 4 of section 2 below. For GitHub Issues that includes
+   issues being switched on; for Jira, the connector being there and the recorded project being
+   readable. If one of them cannot be settled now, ask no choices and resume no switch: go to
+   [Finish](#3-finish).
+2. Follow [`change-choices.md`](change-choices.md). It finishes a switch that stopped part-way, or
+   goes through every choice with its current answer filled in.
+
 Then work through what is not done, top to bottom.
 
 ## 2. Fix what is missing
@@ -86,9 +108,10 @@ where the person wants their tasks to live, and recommend one:
 **5a. GitHub Issues: the display.** First settle how each task's stage and priority are
 shown.
 
-- **`docs/buildhand.md` already names GitHub Issues as the tracker:** the choice is made, so
-  do not ask. Use the setting **Stages and priorities shown with**. If there is no such
-  setting, it is labels: do not mention boards, and do not add the setting.
+- **`docs/buildhand.md` already named GitHub Issues as the tracker when this run started:** the
+  person has just kept or changed this choice in [`change-choices.md`](change-choices.md), so do
+  not ask again. Use the setting **Stages and priorities shown with**. If there is no such
+  setting, it is labels: do not add the setting.
 - **Otherwise, ask.** Say that every task is an issue in the repository either way, and
   recommend one:
 
@@ -109,14 +132,17 @@ stage map to agree: every stage has its own label.
 
 *A project board.* Follow [`github-board.md`](github-board.md). It checks the permission,
 asks whether to create a board or use one they have, agrees the maps, and adds what is
-needed on a yes. If the person changes their mind and prefers labels, before any board has
-been recorded, prepare the labels instead. As soon as the board is ready, show its link
+needed on a yes. If the person changes their mind and prefers labels before any board has
+been recorded, prepare the labels instead; after that, they change it through
+[`change-choices.md`](change-choices.md). As soon as the board is ready, show its link
 together with the tracker's.
 
 **5b. Jira: the project.** Ask for the project's key (the letters before the number in a
 ticket, such as `SHOP` in `SHOP-12`), or offer a list of the projects they can see. Read
 the project's statuses, work types and priorities. Once the project can be read, the
-tracker is set: show its link, if this run has not shown it yet. Then settle three things:
+tracker is set: show its link, if this run has not shown it yet. If the three things below were
+already recorded when this run started, they were kept or changed in
+[`change-choices.md`](change-choices.md): do not ask again. Otherwise settle them:
 
 - **The stage map.** Follow [Mapping stages to statuses](#mapping-stages-to-statuses).
 - **The task marker.** The default is the label `buildhand`, which needs no admin rights.
@@ -129,13 +155,15 @@ tracker is set: show its link, if this run has not shown it yet. Then settle thr
 **6. Automated tests.** If no workflow runs the tests, offer to write one. Adapt
 [`starter/test-workflow.yml`](starter/test-workflow.yml) to the project's language and its
 test command, and explain in one sentence what it does: every proposed change is tested
-before it can be accepted. If the project has no tests at all, say so plainly and write the
+before it can be accepted. Change a workflow that already runs the tests only when the person
+changed the test command or the base branch and said yes to updating it. If the project has no tests at all, say so plainly and write the
 workflow anyway with the test command the project will use; the first task built will add
 the first tests.
 
 **7. Run and test commands.** Work them out from the project (its package file, its
 README, its build files). Try each one. Show what you found and ask the person to confirm,
-or to tell you how they normally start it. If the project is empty, record them as "not
+or to tell you how they normally start it. Do not ask about a command already recorded: it was
+kept or changed with the other choices. If the project is empty, record them as "not
 yet decided" and say the first task will set them.
 
 **8. Starter files.** Write any that are missing, from the files in
@@ -183,7 +211,8 @@ are not buildhand's.
 **With a project board,** show a second link, to the board, wherever you show the link to the
 tracker, and say that it opens the board. Show it from the moment the board is recorded in
 `docs/buildhand.md`, in this run or an earlier one. If the board turns out to be gone or
-closed, show no link to it and say so.
+closed, show no link to it and say so. While the settings have a section `## Unfinished switch`,
+or the board link is `not created yet`, show no link to the board.
 
 Until the tracker is set, show no link to it. A GitHub repository on its own does not mean
 GitHub Issues was chosen.
@@ -221,19 +250,27 @@ Finish this way on every run, including when setup stops early or the person ask
    still needed: a tracker still needs to be chosen, or the chosen one still needs a
    named step, such as switching issues on or adding the Atlassian connector.
 2. If files were written, offer to commit them on a branch and open a pull request, or to
-   leave them for the person to review first. Do not commit without a yes.
+   leave them for the person to review first. Do not commit without a yes. **After a switch,**
+   say that the new settings and the open tasks now belong together: any other copy of the
+   repository, and this one on a branch without the new settings, still looks for tasks the old
+   way until the change is merged. Recommend merging it before filing or continuing a task
+   anywhere else, and do not move this checkout off the new settings before then.
+   If a switch is unfinished, offer no commit: say that running setup again finishes it.
 3. Say what is still theirs to do, if anything, as a numbered list.
 4. When everything is done, tell them the two commands they will use:
    `/buildhand:capture` to file an idea, and `/buildhand:continue <key>` to work on one.
 
 ## Running setup again
 
-On a repository that is already set up, setup checks the same eight things and reports.
-It shows the link to the tracker, and to the board if there is one, both with the first
-checklist and in the final summary, even when nothing needs fixing.
-With Jira it re-reads the project: if statuses were added since last time, it proposes a
-finer stage map and updates `docs/buildhand.md` on a yes. With GitHub Issues it keeps the
-display already chosen, without asking about it: with labels, it checks them again and
-offers to create any that are missing; with a board, it checks the permission and the board
-as [`github-board.md`](github-board.md) says. It never rewrites the wordbook or the
-decisions.
+On a repository that is already set up, setup checks the same eight things and shows the
+link to the tracker, and to the board if there is one, both with the first checklist and in the
+final summary, even when nothing needs fixing.
+
+Then, as [`change-choices.md`](change-choices.md) says, it finishes a switch that stopped
+part-way, or goes through every choice in turn with the current answer filled in. The person
+keeps or changes each one. If they keep them all, no setting and no task changes. If they
+change how tasks are shown or found, every open task follows, with the same stage and priority.
+The one choice that cannot be changed is the tracker, including its repository or Jira project.
+
+After that it offers to add whatever is still missing, such as a label or a column. It never
+rewrites the wordbook or the decisions.

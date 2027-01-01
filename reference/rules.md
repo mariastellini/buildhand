@@ -22,6 +22,11 @@ project, the task marker, the stage map, the base branch and the commands that r
 test the project. If the file is missing, stop and tell the person to run
 `/buildhand:setup`.
 
+**If the settings have a section `## Unfinished switch` or a row Board setup, stop** before
+filing or continuing any task. Say that a change to the setup was not finished, and that running
+`/buildhand:setup` again finishes it. Change nothing on any ticket. Only setup itself works on
+tickets while either is there.
+
 Also read `docs/wordbook.md` (the project's words) and the titles in `docs/decisions/`
 (the project's decisions). Use the wordbook's words in every ticket, Brief and message. A
 task that contradicts a recorded decision either changes shape or replaces that decision
@@ -83,10 +88,15 @@ changed. Never keep state in a comment.
 
 ## Moving a task to a new stage
 
-Always do both, in this order:
+Always do all three, in this order:
 
-1. Rewrite `## Stage` on the ticket.
-2. Use the tracker's Move operation so the board shows the new stage.
+1. Read `docs/buildhand.md` again. If it now has a section `## Unfinished switch` or a row Board
+   setup, stop here, before changing anything on the ticket, and say that the change to the setup
+   has to be finished first, by running `/buildhand:setup` again. Another session may have
+   started it.
+2. Rewrite `## Stage` on the ticket.
+3. Use the tracker's Move operation so the board shows the new stage. Once `## Stage` is
+   rewritten, always carry this through: a ticket that says Done while it is still open is stuck.
 
 If the status, label or column the tracker needs for that stage does not exist, stop and say
 so. Do not pick another one yourself.
