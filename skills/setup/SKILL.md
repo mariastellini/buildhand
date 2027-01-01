@@ -20,11 +20,14 @@ person and what the stages are.
 | Write the starter files in the repository | Create a repository on GitHub |
 | Write a first automated test workflow | Connect the Atlassian connector |
 | Add `.buildhand/` to `.gitignore` | Create or change anything in Jira |
-| Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | |
+| Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
+| Create a project board, or add columns, priorities, a view and cards to one, on a yes (GitHub Issues only) | |
 
 Never install software for the person, never create a repository or change anything in
-Jira for them. Give exact steps, wait, then check again. The one thing setup creates in
-their GitHub account is the set of buildhand labels, and only after they say yes.
+Jira for them. Give exact steps, wait, then check again. The only things setup adds to
+their GitHub account are the buildhand labels and, if they choose a project board, either a
+new board or what their own board lacks (columns, priorities, a priority field, a view),
+with cards for their tasks. It adds them only after they say yes.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
 cover all the starter files together.
@@ -39,14 +42,14 @@ Run every check before asking for anything, so the person sees the whole picture
 | 2 | The GitHub command-line tool is installed and signed in | `gh auth status` |
 | 3 | The repository exists on GitHub | `gh repo view` |
 | 4 | A tracker is chosen and reachable | see step 4 below |
-| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, labels present |
+| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board checked as in step 5 of [`github-board.md`](github-board.md) |
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
 
 Show the result as a short list with a plain mark for each: done, missing, or needs you.
-If the tracker is already set, show its link with this list, as
-[Showing the link to the tracker](#showing-the-link-to-the-tracker) describes.
+If the tracker is already set, show its link with this list, and the board's if there is
+one, as [Showing the link to the tracker](#showing-the-link-to-the-tracker) describes.
 Then work through what is not done, top to bottom.
 
 ## 2. Fix what is missing
@@ -74,18 +77,41 @@ where the person wants their tasks to live, and recommend one:
   repository (`gh repo view --json hasIssuesEnabled`); if not, give the steps to switch
   them on in the repository's settings, wait, then check again. Once issues are on, the
   tracker is set: show its link, if this run has not shown it yet, before going on to the
-  labels.
+  display.
 - **Jira** needs the Atlassian connector. If no Jira tool is available in this session,
   tell the person to add the Atlassian connector in Claude Code's connector settings and
   sign in, then start a new session and run `/buildhand:setup` again. The remaining
   Jira steps need it, so stop here and go to [Finish](#3-finish).
 
-**5a. GitHub Issues: the labels.** buildhand needs eleven labels in the repository: the
-marker `buildhand`, six stage labels and four priority labels, as listed in
-[`../../reference/tracker-github.md`](../../reference/tracker-github.md). List the ones
-that are missing, explain in one sentence that labels are how the issue list shows each
+**5a. GitHub Issues: the display.** First settle how each task's stage and priority are
+shown.
+
+- **`docs/buildhand.md` already names GitHub Issues as the tracker:** the choice is made, so
+  do not ask. Use the setting **Stages and priorities shown with**. If there is no such
+  setting, it is labels: do not mention boards, and do not add the setting.
+- **Otherwise, ask.** Say that every task is an issue in the repository either way, and
+  recommend one:
+
+  | Display | What it is | Recommend it when |
+  |---|---|---|
+  | Labels | Each issue in the repository's list carries a label for its stage and one for its priority. Nothing else to set up. | They work alone, or want the quickest start. |
+  | A project board | Each issue is also a card on a GitHub Project, in a column for its stage, showing its priority. Needs one more permission. | They want to see at a glance where everything stands, or share progress with others. |
+
+Then prepare the one they chose, and only that one. Record the choice in
+`docs/buildhand.md` when it is written.
+
+*Labels.* buildhand needs eleven labels in the repository: the marker `buildhand`, six
+stage labels and four priority labels, as listed in
+[`../../reference/tracker-github.md`](../../reference/tracker-github.md). Read the ones
+there with `gh label list --limit 1000`. List the ones that are missing, explain in one sentence that labels are how the issue list shows each
 task's stage and priority, and create them with `gh label create` on a yes. There is no
 stage map to agree: every stage has its own label.
+
+*A project board.* Follow [`github-board.md`](github-board.md). It checks the permission,
+asks whether to create a board or use one they have, agrees the maps, and adds what is
+needed on a yes. If the person changes their mind and prefers labels, before any board has
+been recorded, prepare the labels instead. As soon as the board is ready, show its link
+together with the tracker's.
 
 **5b. Jira: the project.** Ask for the project's key (the letters before the number in a
 ticket, such as `SHOP` in `SHOP-12`), or offer a list of the projects they can see. Read
@@ -113,7 +139,10 @@ or to tell you how they normally start it. If the project is empty, record them 
 yet decided" and say the first task will set them.
 
 **8. Starter files.** Write any that are missing, from the files in
-[`starter/`](starter/), filling in what you learned above. Never overwrite a file that
+[`starter/`](starter/), filling in what you learned above. In `docs/buildhand.md`, keep only
+the tracker in use and, for GitHub Issues, only the display in use. Step 5a may have
+written that file already, in this run or an earlier one, to record a board: if so, fill in
+what is still in angle brackets. Never overwrite a file that
 exists: for an existing `CLAUDE.md`, add the buildhand section from
 [`starter/project-index.md`](starter/project-index.md) at the end if it is not there. Also add
 `.buildhand/` to `.gitignore`.
@@ -143,13 +172,18 @@ The tracker is **set** when the person has chosen it, in this run or an earlier 
 this run has confirmed it can be used:
 
 - **GitHub Issues:** the repository can be reached and issues are switched on. The labels
-  can still be missing.
+  or the board can still be missing.
 - **Jira:** the project is known and can be read. The maps can still be unsettled.
 
 Form the link as the tracker's file, listed in
 [`../../reference/tracker.md`](../../reference/tracker.md), describes. Write the address out
 in full, and say in a few words that it opens the whole tracker, including tickets that
 are not buildhand's.
+
+**With a project board,** show a second link, to the board, wherever you show the link to the
+tracker, and say that it opens the board. Show it from the moment the board is recorded in
+`docs/buildhand.md`, in this run or an earlier one. If the board turns out to be gone or
+closed, show no link to it and say so.
 
 Until the tracker is set, show no link to it. A GitHub repository on its own does not mean
 GitHub Issues was chosen.
@@ -183,9 +217,9 @@ already has. Several stages may share one status: the exact stage is always writ
 Finish this way on every run, including when setup stops early or the person asks to stop.
 
 1. Show the checklist again with its final marks. If the tracker is set, show its link
-   again. If it is not, show no link and say what is still needed: a tracker still needs to
-   be chosen, or the chosen one still needs a named step, such as switching issues on or
-   adding the Atlassian connector.
+   again, and the board's if there is one. If it is not, show no link and say what is
+   still needed: a tracker still needs to be chosen, or the chosen one still needs a
+   named step, such as switching issues on or adding the Atlassian connector.
 2. If files were written, offer to commit them on a branch and open a pull request, or to
    leave them for the person to review first. Do not commit without a yes.
 3. Say what is still theirs to do, if anything, as a numbered list.
@@ -195,9 +229,11 @@ Finish this way on every run, including when setup stops early or the person ask
 ## Running setup again
 
 On a repository that is already set up, setup checks the same eight things and reports.
-It shows the link to the tracker both with the first checklist and in the final summary,
-even when nothing needs fixing.
+It shows the link to the tracker, and to the board if there is one, both with the first
+checklist and in the final summary, even when nothing needs fixing.
 With Jira it re-reads the project: if statuses were added since last time, it proposes a
-finer stage map and updates `docs/buildhand.md` on a yes. With GitHub Issues it checks the
-labels again and offers to create any that are missing. It never rewrites the wordbook or the
+finer stage map and updates `docs/buildhand.md` on a yes. With GitHub Issues it keeps the
+display already chosen, without asking about it: with labels, it checks them again and
+offers to create any that are missing; with a board, it checks the permission and the board
+as [`github-board.md`](github-board.md) says. It never rewrites the wordbook or the
 decisions.

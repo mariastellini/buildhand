@@ -45,12 +45,17 @@ new session with `/buildhand:continue`.
 
 | Tracker | Choose it when | Also needs |
 |---|---|---|
-| GitHub Issues | You have no tracker yet, or the project is open source | Nothing more |
+| GitHub Issues | You have no tracker yet, or the project is open source | Nothing more, or one extra permission if you want a project board |
 | Jira | Your team already plans its work in Jira | The Atlassian connector in Claude Code |
 
 With Jira you do not need admin rights. buildhand works on a standard board (To Do, In
 Progress, Done) and will suggest extra statuses that make the board clearer. With GitHub
-Issues, setup adds a small set of labels that show each task's stage and priority.
+Issues, every task is an issue, and you choose how its stage and priority are shown:
+
+- **Labels** on the issue. Nothing else to set up.
+- **A project board**, with a column for each stage and the priority on each card. Setup can
+  create one, or use a GitHub Project you already have. It needs one more permission on your
+  GitHub sign-in, and setup gives you the step to allow it.
 
 `/buildhand:setup` checks each of these and gives you step-by-step instructions for
 anything missing.
@@ -81,7 +86,9 @@ Then, inside the repository you want to work in:
 
 - Merge without your explicit acceptance, or while a check is failing.
 - Create a repository, or change anything in Jira, during setup. Those steps stay with
-  you. The only thing setup adds to your GitHub account is its labels, after you say yes.
+  you. The only things setup adds to your GitHub account are its labels and, if you choose
+  a project board, either a new board or the columns, priorities and view your own board
+  lacks, with cards for your tasks. It adds them after you say yes.
 - Pick up a ticket that does not carry the buildhand marker.
 - Ask you to judge code.
 

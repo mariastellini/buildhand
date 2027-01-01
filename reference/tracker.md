@@ -30,8 +30,9 @@ marker; **Search** filters on it; the others refuse a ticket without it.
 
 Each tracker's file also says how to form the link a person opens to see the whole
 tracker: every ticket in the repository or project, not only those with the task marker.
-Setup shows this link. It is not one of the seven operations, and it is not the **Link**
-operation, which joins two tasks.
+Setup shows this link. If the tracker's tasks are also displayed on a separate board, the
+file says how to form the link to that too, and setup shows both. Neither is one of the
+seven operations, and neither is the **Link** operation, which joins two tasks.
 
 ## Adding a tracker
 

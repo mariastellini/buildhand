@@ -51,9 +51,10 @@ Between the gates you keep going without asking, unless you are blocked. A block
 something only the person can resolve. State it plainly, record it on the ticket, and stop.
 
 Each tracker shows a stage in its own way: a status in Jira (following the stage map in
-`docs/buildhand.md`), a label in GitHub Issues. Some trackers show several stages the same
-way, so **the stage written on the ticket is the truth**, and what the board shows is only
-a display of it.
+`docs/buildhand.md`), and in GitHub Issues a label or a column on a project board,
+whichever `docs/buildhand.md` names. Some trackers show several stages the same way, so
+**the stage written on the ticket is the truth**, and what the board shows is only a
+display of it.
 
 ## The ticket is the state store
 
@@ -67,6 +68,7 @@ heading. A section appears once it has content.
 |---|---|
 | (top, no heading) | The task: what was captured, as behaviour, in the person's words |
 | `## Stage` | One line: the current stage, and the date it was entered |
+| `## Priority` | One line: the priority. Only where the tracker's file asks for it |
 | `## Briefing notes` | Two lists: **Settled** and **Still open** |
 | `## Brief` | The approved Brief |
 | `## Change` | The pull request link, and any later ones |
@@ -86,8 +88,8 @@ Always do both, in this order:
 1. Rewrite `## Stage` on the ticket.
 2. Use the tracker's Move operation so the board shows the new stage.
 
-If the status or label the tracker needs for that stage does not exist, stop and say so.
-Do not pick another one yourself.
+If the status, label or column the tracker needs for that stage does not exist, stop and say
+so. Do not pick another one yourself.
 
 ## Priority
 

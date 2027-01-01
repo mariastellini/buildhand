@@ -14,10 +14,6 @@ jobs:
       - uses: actions/checkout@v4
 
       # The project is a plugin made of text files, so there is nothing to install.
-      # For now the tests confirm that the plugin's manifest files are well-formed.
+      # The tests confirm that the files are well-formed and agree with each other.
       - name: Run the tests
-        run: |
-          for f in .claude-plugin/*.json; do
-            python3 -m json.tool "$f" > /dev/null || { echo "Not valid JSON: $f"; exit 1; }
-            echo "ok $f"
-          done
+        run: python3 tests/run.py

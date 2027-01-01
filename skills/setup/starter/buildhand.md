@@ -14,8 +14,51 @@ Setup keeps the block for the tracker in use and removes the other.
 | Tracker | `github` |
 | Repository | `<owner>/<name>` |
 | Task marker | label `buildhand` |
+| Stages and priorities shown with | `labels` or `board` |
+
+Setup keeps the part below for the display in use and removes the other. With no display
+setting, buildhand uses labels.
+
+#### Shown with labels
 
 Each stage and each priority is shown by a label of its own, so there is nothing to map.
+
+#### Shown on a board
+
+The board is a GitHub Project. Tasks are still issues in the repository; the board only
+shows them. Changing a card by hand, its column or its priority, does not change the task.
+
+| Setting | Value |
+|---|---|
+| Board owner | `<login>` |
+| Board number | `<number>` |
+| Board link | `<link to the board view>` |
+| Stage field | `Status` |
+| Priority field | `Priority` |
+
+**Stage map.** Which column of the board shows each stage. Several stages may share a
+column; the exact stage is always written on the ticket under `## Stage`.
+
+| Stage | Column |
+|---|---|
+| Captured | `Captured` |
+| Briefing | `Briefing` |
+| Ready to build | `Ready to build` |
+| Building | `Building` |
+| Checking | `Checking` |
+| Ready to accept | `Ready to accept` |
+| Done | `Done` |
+| Dropped | `Dropped` |
+
+**Priority map.** Which option of the priority field shows each priority. The priority
+itself is always written on the ticket under `## Priority`.
+
+| buildhand | Board priority |
+|---|---|
+| Urgent | `Urgent` |
+| Next | `Next` |
+| Soon | `Soon` |
+| Someday | `Someday` |
 
 ### Jira
 
