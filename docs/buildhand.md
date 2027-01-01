@@ -72,4 +72,11 @@ itself is always written on the ticket under `## Priority`.
   `tests/run.py`.
 - This repository is the buildhand plugin itself. The copy of buildhand that runs in a
   session is the installed one, not the files in this checkout, so a change here takes
-  effect only after the plugin is updated.
+  effect only after a new version is released and the plugin is updated.
+- **Releasing a version** is a task of its own and needs the owner's explicit word; accepting
+  another task is not enough. Until
+  then, leave the version number alone and list a change people would notice in `CHANGELOG.md`,
+  under `## Unreleased`. To release, raise the number in `.claude-plugin/plugin.json` and in the
+  README's Status, and rename `## Unreleased` to the new number.
+- This repository's tasks and pull requests are written to be read by anyone. Keep private
+  information out of them.

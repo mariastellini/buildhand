@@ -757,7 +757,124 @@ def check_links():
     check(not broken, "every link between files works" + "".join(f"\n       {b}" for b in broken))
 
 
+def check_version():
+    version = json.loads(read(".claude-plugin/plugin.json")).get("version", "")
+    number = r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)"
+    check(bool(re.fullmatch(number, version)), "the plugin has a version made of three numbers")
+    marketplace = json.loads(read(".claude-plugin/marketplace.json"))
+    check(all("version" not in plugin for plugin in marketplace["plugins"]),
+          "the version is set only in plugin.json")
+    stated = re.findall(r"\bVersion (\d[\d.]*\d)", section(read("README.md"), "## Status"))
+    check(stated == [version], "the README's status gives the same version")
+    changes = read("CHANGELOG.md") if (ROOT / "CHANGELOG.md").exists() else ""
+    listed = [heading for heading in re.findall(r"^## (.+)$", changes, re.M) if heading != "Unreleased"]
+    check(bool(listed) and listed[0] == version, "the newest entry in the list of changes is the same version")
+    check(all(re.search(r"^- ", section(changes, f"## {heading}"), re.M) for heading in listed),
+          "every version in the list says what changed")
+
+
+VISITOR_SENTENCES = [
+    ("CONTRIBUTING.md", "Problems and ideas are welcome."),
+    ("CONTRIBUTING.md", "One problem or idea per issue."),
+    ("CONTRIBUTING.md", "The owner decides what gets built."),
+    ("CONTRIBUTING.md", "Only collaborators can open pull requests."),
+    ("CONTRIBUTING.md", "Do not report a security problem in an issue, because anyone can read it."),
+    ("SECURITY.md", "Report a security problem privately, not in an issue."),
+]
+
+
+def check_visitor_pages():
+    for path, sentence in VISITOR_SENTENCES:
+        text = read(path) if (ROOT / path).exists() else ""
+        plain = " ".join(text.replace("**", "").split())
+        check(sentence in plain, f"{path} says: {sentence}")
+    for path, target in (("README.md", "CONTRIBUTING.md"), ("README.md", "CHANGELOG.md"),
+                         ("README.md", "SECURITY.md"), ("CONTRIBUTING.md", "SECURITY.md")):
+        text = read(path) if (ROOT / path).exists() else ""
+        check(f"]({target})" in text, f"{path} links to {target}")
+
+    report = section(read("SECURITY.md") if (ROOT / "SECURITY.md").exists() else "", "## How to report")
+    check("**Report a vulnerability**" in report, "SECURITY.md names the button that reports a problem privately")
+    check("Cofounder does not yet check who wrote what it reads on GitHub."
+          in " ".join(section(read("README.md"), "## Status").split()),
+          "the README says cofounder does not check who wrote what it reads")
+
+
+FIELD_TYPES = {"markdown", "input", "textarea", "dropdown", "checkboxes", "upload"}
+
+
+def unquoted_colons(text):
+    """Single-line values that YAML would misread, because they hold a colon and are not quoted."""
+    found, block_indent = [], None
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip())
+        if block_indent is not None and indent > block_indent:
+            continue
+        block_indent = None
+        value = re.sub(r"^(?:- )?(?:[\w-]+:(?: +|$))?", "", line.strip())
+        if re.fullmatch(r"[|>][+-]?", value):
+            block_indent = indent
+        elif value[:1] not in ("'", '"', "#") and re.search(r":(?: |$)", value):
+            found.append(line.strip())
+    return found
+
+
+def form_problems(text):
+    """What would make GitHub refuse an issue form, as far as its text shows."""
+    found = [f"a colon needs quotes: {line}" for line in unquoted_colons(text)]
+    if re.findall(r"^([a-z]+):", text, re.M) != ["name", "description", "body"]:
+        found.append("it should have a name, a description and a body, and nothing else")
+    fields = re.split(r"^  - ", text.partition("\nbody:\n")[2], flags=re.M)[1:]
+    ids, labels = [], []
+    for number, field in enumerate(fields, 1):
+        kind = re.match(r"type: (\S+)$", field, re.M)
+        kind = kind.group(1) if kind else "missing"
+        if kind not in FIELD_TYPES:
+            found.append(f"field {number} has the type {kind}")
+        ids += re.findall(r"^    id: (.+)$", field, re.M)
+        label = re.findall(r"^      label: (.+)$", field, re.M)
+        labels += label
+        if kind == "markdown":
+            if not re.search(r"^      value: \|\n {8}\S", field, re.M):
+                found.append(f"field {number} has no text")
+        elif len(label) != 1:
+            found.append(f"field {number} needs one label")
+        if kind in ("dropdown", "checkboxes") and not re.search(r"^      options:\n        - \S", field, re.M):
+            found.append(f"field {number} has no options")
+    if not labels:
+        found.append("it has no field to fill in")
+    for name, values in (("id", ids), ("label", labels)):
+        if len(set(values)) != len(values):
+            found.append(f"two fields have the same {name}")
+    return found
+
+
+def check_issue_forms():
+    folder = ROOT / ".github/ISSUE_TEMPLATE"
+    forms = sorted(path for path in folder.glob("*.yml") if path.name != "config.yml")
+    check([path.stem for path in forms] == ["idea", "problem"], "there is an issue form for a problem and for an idea")
+    for path in forms:
+        found = form_problems(path.read_text(encoding="utf-8"))
+        check(not found, f"the form {path.name} is one GitHub accepts" + "".join(f"\n       {f}" for f in found))
+    config = (folder / "config.yml").read_text(encoding="utf-8") if (folder / "config.yml").exists() else ""
+    check("    url: https://github.com/mariastellini/buildhand/security/policy\n" in config
+          and not unquoted_colons(config), "opening an issue offers the link for security problems")
+
+
+def check_workflow_permissions():
+    workflow = read(".github/workflows/tests.yml")
+    check(re.findall(r"^permissions:\n((?: +.+\n)+)", workflow, re.M) == ["  contents: read\n"]
+          and len(re.findall(r"\bpermissions[\"']?\s*:", workflow)) == 1,
+          "the Tests workflow can only read the repository")
+
+
 check_manifests()
+check_version()
+check_visitor_pages()
+check_issue_forms()
+check_workflow_permissions()
 check_settings_starter()
 check_github_reference()
 check_close_reasons()

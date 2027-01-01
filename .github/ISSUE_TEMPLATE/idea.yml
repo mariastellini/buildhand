@@ -1,0 +1,21 @@
+name: Suggest an idea
+description: Something you would like buildhand to do.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One idea per issue. Everyone can read this, so leave out anything private.
+        The owner decides what gets built.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What are you trying to do, and what makes it hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: false
