@@ -394,7 +394,7 @@ first, since a field added a moment ago is not in an earlier answer.
    it is `none`, the priority field.
 
    If the columns come from another field, give the person the steps to change it by hand: open the
-   view's address, then **View**, **Column by**, choose the stage field, and save. If a field is not
+   view's address, then **View**, **Column field**, choose the stage field, and save. If a field is not
    shown, they add it under **View**, **Fields**, and save. Wait, and read the details again. **Do
    not add a second view.** If they would rather leave it, carry on with this view and say what it
    does not show.
