@@ -13,8 +13,44 @@ here: setup also updates the open tasks. The rest can be edited by hand or throu
 | Tracker | `github` |
 | Repository | `mariastellini/buildhand` |
 | Task marker | label `buildhand` |
+| Stages and priorities shown with | `board` |
 
-Each stage and each priority is shown by a label of its own, so there is nothing to map.
+#### Shown on a board
+
+The board is a GitHub Project. Tasks are still issues in the repository; the board only
+shows them. Changing a card by hand, its column or its priority, does not change the task.
+
+| Setting | Value |
+|---|---|
+| Board owner | `mariastellini` |
+| Board number | `4` |
+| Board link | `https://github.com/users/mariastellini/projects/4/views/2` |
+| Stage field | `Status` |
+| Priority field | `Priority` |
+
+**Stage map.** Which column of the board shows each stage. Several stages may share a
+column; the exact stage is always written on the ticket under `## Stage`.
+
+| Stage | Column |
+|---|---|
+| Captured | `Captured` |
+| Briefing | `Briefing` |
+| Ready to build | `Ready to build` |
+| Building | `Building` |
+| Checking | `Checking` |
+| Ready to accept | `Ready to accept` |
+| Done | `Done` |
+| Dropped | `Dropped` |
+
+**Priority map.** Which option of the priority field shows each priority. The priority
+itself is always written on the ticket under `## Priority`.
+
+| buildhand | Board priority |
+|---|---|
+| Urgent | `Urgent` |
+| Next | `Next` |
+| Soon | `Soon` |
+| Someday | `Someday` |
 
 ## Repository
 
