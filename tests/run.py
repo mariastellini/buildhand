@@ -120,6 +120,78 @@ def check_github_reference():
                   f"{operation} is described for GitHub, {name[4:].lower()}")
 
 
+def code_blocks(text, language):
+    """The fenced code blocks of one language, without the indent they have inside a list."""
+    found = re.findall(rf"^( *)```{language}\n(.*?)^\1```", text, re.M | re.S)
+    return [re.sub(rf"^{indent}", "", block, flags=re.M) for indent, block in found]
+
+
+def json_block(text):
+    """The first JSON example in the text, with unquoted <placeholders> turned into text."""
+    blocks = code_blocks(text, "json")
+    if not blocks:
+        return {}
+    filled = re.sub(r'(?<=[\[ ])<([^<>]+)>(?=[,\]])', r'"\1"', blocks[0])
+    try:
+        return json.loads(filled)
+    except ValueError:
+        return {}
+
+
+def check_close_reasons():
+    operations = section(read("reference/tracker-github.md"), "## The operations")
+    for name in ("### With labels", "### With a board"):
+        text = section(operations, name)
+        for stage, reason in (("Done", "completed"), ("Dropped", '"not planned"')):
+            lines = [line for line in text.splitlines()
+                     if re.match(rf" *- (To )?{stage}:", line) and "gh issue close" in line]
+            check(len(lines) == 1 and f"--reason {reason}`" in lines[0],
+                  f"{name[4:].lower()}, a task moved to {stage} is closed as {reason}")
+
+
+def check_display_question():
+    setup = read("skills/setup/SKILL.md")
+    step = setup.partition("**5a.")[2].partition("**5b.")[0]
+    rows = re.findall(r"^ *\| ([^|]+?) \|", step, re.M)
+    check(rows == ["Display", "Labels", "A project board"],
+          "setup asks about labels and a project board")
+    check("(github-board.md)" in step, "setup follows the board instructions")
+
+
+def check_board_setup():
+    setup = read("skills/setup/github-board.md")
+    new_board = section(setup, "## 3. Agree a new board")
+    for intro, names in (("- eight columns, one for each stage: ", STAGES),
+                         ("- a priority on each card: ", PRIORITIES)):
+        lines = [line for line in new_board.splitlines() if line.startswith(intro)]
+        check(len(lines) == 1 and lines[0][len(intro):].rstrip(";").split(", ") == names,
+              f"a new board is agreed with: {', '.join(names)}")
+    check("- a board view named" in new_board, "a new board's view is part of what is agreed")
+
+    changes = section(setup, "## 6. Make the changes")
+    options = re.findall(r'--single-select-options "([^"]*)"', changes)
+    check(options == [",".join(PRIORITIES)], "the priority field is created with every priority")
+    check("| Board setup | unfinished, new board |" in changes,
+          "an unfinished board setup is recorded")
+
+    request = json_block(section(setup, "## Changing a field's options"))
+    query = request.get("query", "")
+    check("$options: [ProjectV2SingleSelectFieldOptionInput!]" in query
+          and "updateProjectV2Field(input: {fieldId: $fieldId, singleSelectOptions: $options})" in query,
+          "the request that changes a field's options sends them")
+    sent = request.get("variables", {}).get("options", [])
+    check(bool(sent) and "id" in sent[0]
+          and all({"name", "color", "description"} <= set(option) for option in sent),
+          "options are sent with their details, and existing ones with their id")
+
+    view = json_block(section(setup, "## Adding a board view"))
+    check(view.get("layout") == "board", "the view that is added is a board")
+    check(view.get("vertical_group_by") == ["column field databaseId"],
+          "the view's columns are the column field")
+    check({"Title databaseId", "priority field databaseId"} <= set(view.get("visible_fields", [])),
+          "the view's cards show the title and the priority")
+
+
 def check_links():
     """Every relative link in a Markdown file leads to a file, and to a heading if it names one."""
     def anchors(path):
@@ -146,6 +218,9 @@ def check_links():
 check_manifests()
 check_settings_starter()
 check_github_reference()
+check_close_reasons()
+check_display_question()
+check_board_setup()
 check_links()
 
 if problems:
