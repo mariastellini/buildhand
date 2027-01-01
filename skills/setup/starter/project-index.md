@@ -7,6 +7,7 @@
 Changes to this repository go through buildhand: a task on the tracker, a Brief the owner
 approves, a pull request, and the owner's acceptance before anything is merged.
 
+- `/buildhand:cofounder` debates a direction with the owner until they commit to a decision.
 - `/buildhand:capture` files an idea or a problem as a task.
 - `/buildhand:continue <key>` takes a task forward to the owner's next decision.
 - `/buildhand:setup` checks this repository's setup.
