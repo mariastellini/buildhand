@@ -32,7 +32,9 @@ welcome, so they can open issues and comment as before.
 - buildhand looks up who wrote something before it reads the text. If it cannot find out, it treats
   the writer as a stranger and says so.
 - A task whose author loses write access stops being a task. It can be filed again as a new one.
-- A pull request from a fork is not used, whoever opened it, because people without write access
+- A collaborator's comment is taken into account but is never an approval. If it would change an
+  approved Brief, buildhand stops and asks the person. This is a blocker, not a third gate.
+- A pull request from a fork, someone's separate copy of the repository, is not used, whoever opened it, because people without write access
   to this repository can add to a fork.
 - Any new place that reads from GitHub has to make the same check.
 - Jira tickets are not checked, because a Jira project is normally limited to people who were given

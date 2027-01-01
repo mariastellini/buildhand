@@ -40,15 +40,20 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    task is Captured. If the stage and the board's status disagree with the stage map, trust
    the stage, fix the status, and mention it.
 
-5. **Check the pull request.** If `## Change` holds a link, look up
+5. **Take collaborators' comments into account.** Do what "Whose words count" in
+   [rules.md](../../reference/rules.md) says with each trusted comment that is not yet reflected on
+   the ticket.
+
+6. **Check the pull request.** If `## Change` holds a link, look up
    [whose it is](../../reference/github-authors.md#pull-requests) before anything else is done with
    it, whichever tracker is in use. If it is a stranger's or comes from a fork, refuse it as
-   described there, and stop unless the person wants the change built afresh.
+   described there, which also says what comes next. In Captured or Briefing that is only to take the
+   link out and carry on with the stage: the Brief still has to be approved.
 
-6. **Check the repository.** Fetch the base branch. If the main checkout has uncommitted
+7. **Check the repository.** Fetch the base branch. If the main checkout has uncommitted
    changes, say so and carry on: building never touches it.
 
-7. **Say where things stand** in two or three plain sentences: what the task is, which
+8. **Say where things stand** in two or three plain sentences: what the task is, which
    stage it is in, and what happens next. Then go to the stage's file.
 
 ## Where each stage goes

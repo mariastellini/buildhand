@@ -125,6 +125,10 @@ close it themselves: it stays open as a blocker unless someone trusted closed it
 (`gh api "repos/<owner/name>/issues/<A>" --jq '[.state, .closed_by.login // "-", .closed_by.type // "-"] | @tsv'`).
 Name it by its number and link only.
 
+If A is closed and still blocks for that reason, say why: neither the person who opened it nor the one
+who closed it has write access now, so buildhand cannot tell whether it is really finished. **Offer to
+take its line out of `## Blocked by`,** and do it only on the person's yes.
+
 ### With labels
 
 **Create.** `gh issue create` with the title, the description from a file
@@ -138,8 +142,8 @@ Return the issue number and its link.
 2. `gh issue view <number> --json number,title,body,state,stateReason,labels,url`.
    The stage label gives the status, the priority label the priority. Read the blockers from
    `## Blocked by` in the body, and look up who opened each one and its state.
-3. [The comments](github-authors.md#comments): the latest few from trusted people, and one line
-   about any that were ignored.
+3. [The comments](github-authors.md#comments): those from trusted people, and one line about any
+   that were ignored.
 
 **Move.** Change the labels and the state together:
 
@@ -160,7 +164,8 @@ issues of the trusted ones only. Without `--limit` only the first 30 are returne
 - by priority: `--label "priority: urgent"`
 - what is next: list open tasks and order them urgent, next, soon, someday, oldest first
 
-The second time, use `--json number,title,labels,createdAt,author`.
+The second time, use
+`--json number,title,labels,createdAt,author --jq '[.[] | select(.author.login | IN("<trusted login>", "<trusted login>"))]'`.
 
 ### With a board
 
@@ -186,8 +191,8 @@ adds the card.
    stage and the priority are in `## Stage` and `## Priority` in the body. Read the blockers from
    `## Blocked by` in the body, and look up who opened each one and its state. If the card is
    missing, say so and carry on: the next Move adds it.
-3. [The comments](github-authors.md#comments): the latest few from trusted people, and one line
-   about any that were ignored.
+3. [The comments](github-authors.md#comments): those from trusted people, and one line about any
+   that were ignored.
 
 **Move.** `## Stage` has already been rewritten when a Move starts. Then:
 

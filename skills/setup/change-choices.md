@@ -103,7 +103,9 @@ and then what should happen to the old one. Nothing is filled in for this questi
 
 - **Leave it as it is.** Its cards stay, and buildhand no longer updates them.
 - **Take buildhand's cards off it.** This covers the cards of every buildhand task in this
-  repository, finished and dropped ones included. Say how many there are of each.
+  repository, finished and dropped ones included. Say how many there are of each: first look up who
+  opened them, as [Taking cards off a board](#taking-cards-off-a-board) says, and count only those of
+  the owner and collaborators. If a lookup fails, say so and stop here. Nothing has changed yet.
   Other cards, and the board itself, always stay. The tasks are not affected.
 
 Do not offer to take cards off a board that is gone, closed or cannot be changed by this
@@ -371,7 +373,9 @@ query($owner: String!, $name: String!, $endCursor: String) {
 
 Leave out the issues of strangers, as [Is this person
 trusted?](../../reference/github-authors.md#is-this-person-trusted) says, with `__typename` as
-the type, and say how many cards stay for that reason. Of the rest, keep only the cards whose
+the type, and say how many cards stay for that reason. **If a lookup fails,** do not count that
+person as a stranger here: stop, take off no cards, and leave the `## Unfinished switch` section in
+place. Running setup again carries on from there. Of the rest, keep only the cards whose
 `project` has both the owner and the number in the **Old board** row, and make sure that is not
 the board now in use. Take each off:
 

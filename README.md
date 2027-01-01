@@ -75,7 +75,9 @@ including automated accounts.
 - Strangers' comments are ignored, and buildhand tells you how many there were, with a link.
 - A stranger's issue is never a task, even with buildhand's label. Point `/buildhand:continue` at it,
   and buildhand offers to file the idea as a new task of your own, and shows you the draft first.
-- buildhand never builds on, tries out or merges a stranger's pull request, or one from a fork.
+- buildhand never builds on, tries out or merges a stranger's pull request, or one from
+  a fork: someone's separate copy of the repository, which people without write access to yours can
+  change.
 
 This is checked on GitHub only. In Jira, buildhand trusts everyone who can write in the project.
 
