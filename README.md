@@ -70,10 +70,9 @@ anything missing.
 
 ## On a public repository
 
-Anyone can open issues and comment on a public repository. Setup, capture and continue act only on
-what you and your collaborators write: the people you have given write access. Everyone else is a
-stranger to them, including automated accounts. Cofounder does not check this yet: see
-[Status](#status).
+Anyone can open issues and comment on a public repository. buildhand acts only on what you and your
+collaborators write: the people you have given write access. Everyone else is a stranger, including
+automated accounts.
 
 - Strangers' comments are ignored, and continue tells you how many there were, with a link.
 - A stranger's issue is never a task, even with buildhand's label. Point `/buildhand:continue` at it,
@@ -81,6 +80,10 @@ stranger to them, including automated accounts. Cofounder does not check this ye
 - buildhand never builds on, tries out or merges a stranger's pull request, or one from
   a fork: someone's separate copy of the repository, which people without write access to yours can
   change.
+- In a debate, cofounder ignores what strangers wrote and tells you how much it ignored. If you ask it
+  to debate something a stranger wrote, it says so, and treats the text as a claim to challenge. In a
+  repository you cannot write to, it goes by who GitHub shows as the owner, a member or a
+  collaborator, and tells you that this check is weaker.
 
 This is checked on GitHub only. In Jira, buildhand trusts everyone who can write in the project.
 
@@ -146,8 +149,9 @@ that the instructions fit together, not that they work when followed. What to kn
 
 - buildhand is built with buildhand, on GitHub Issues with a project board. Do not assume that every
   other combination, Jira in particular, has been tried from start to finish.
-- Cofounder does not yet check who wrote what it reads on GitHub. Do not point it at a stranger's
-  issue, comment or pull request.
+- In a repository you cannot write to, cofounder cannot see who has write access. It relies on
+  GitHub's own note of who is a member, which is a weaker check. Someone who keeps their membership of
+  an organisation private counts as a stranger there.
 - Ignoring strangers on a public repository has not been tried with a real stranger's account.
 
 ## Problems, ideas and security
