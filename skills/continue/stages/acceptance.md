@@ -95,7 +95,7 @@ On **Accept**:
 4. Move the task to **Done**.
 5. Tidy up: update the base branch in the main checkout if it has no uncommitted changes
    (otherwise say it needs updating), and remove the task's working copy and local branch. If
-   `## Change` names them, the task has moved: use those names, not its key.
+   `## Change` names them, use those names, not the task's key.
 6. For each task this one was blocking, post a `[buildhand]` comment that it is unblocked.
 7. Tell the person in one or two sentences that it is merged and the task is Done.
 

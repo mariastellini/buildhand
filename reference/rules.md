@@ -114,7 +114,7 @@ heading. A section appears once it has content.
 | `## Priority` | One line: the priority. Only where the tracker's file asks for it |
 | `## Briefing notes` | Two lists: **Settled** and **Still open** |
 | `## Brief` | The approved Brief |
-| `## Change` | The pull request link, and any later ones. After a move, also the branch and the working copy, which keep their old names |
+| `## Change` | The pull request link, and any later ones. When the task has moved, or a pull request was refused, also the branch and the working copy to use |
 | `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date |
 | `## Moved from` | Only after a move: the link to the original |
 | `## Moved to` | Only on an original: the link to the task's new ticket |
@@ -161,9 +161,9 @@ that is not Done or Dropped does not go past Ready to build: name the blocker an
 There is no override. The one thing that can be taken off the list, on the person's yes, is an issue
 that is closed but still blocks because of who closed it, as the GitHub tracker's file describes.
 
-After a move, `## Blocked by` can hold a full link to a ticket that is not a task and stayed on another
-tracker. It blocks like any other. Look up whether it is finished, without reading the rest of it; for a
-GitHub issue, the rule under Link in [tracker-github.md](tracker-github.md) decides. If you cannot, ask the person, and take the line out on their word that it is finished.
+After a move, `## Blocked by` can hold a full link to a ticket that stayed in the old place. It blocks like any other. Look up whether it is finished, without reading the rest of it; for a
+GitHub issue, the rule under Link in [tracker-github.md](tracker-github.md) decides. If you
+cannot, ask the person, and take the line out on their word that it is finished.
 
 ## Tasks that have moved
 

@@ -32,9 +32,9 @@ Start one general-purpose helper agent in the foreground. Give it:
 - the pull request link from `## Change`, once you have checked
   [whose it is](../../../reference/github-authors.md#pull-requests), or "none". Never hand over a
   stranger's pull request, or one from a fork;
-- the branch and the working copy named in `## Change`, if it names them: the task has moved, and they
-  keep the names they had before. Hand them over only if there is no pull request, or the one there passed
-  that check;
+- the branch and the working copy named in `## Change`, if it names them: the task has moved, or a
+  pull request was refused. Hand them over only if there is no pull request, or the one there passed that
+  check;
 - how the pull request should refer to the task, if the tracker's file says (for GitHub
   Issues, `Refs #<number>` and never "Closes");
 - the instruction: "Do not call the issue tracker. Report back; I update the ticket."
@@ -42,7 +42,8 @@ Start one general-purpose helper agent in the foreground. Give it:
 Keep the builder's id. Checking sends it fixes.
 
 Check whose pull request it is for any link the builder reports that you have not checked yet,
-before writing it into `## Change`.
+before writing it into `## Change`. If the builder reports another branch and working copy than those you
+gave it, write them there too, in place of any named before.
 
 ## 3. When the builder reports
 

@@ -282,12 +282,14 @@ exactly the original's link under `## Moved from`, is not an original itself, an
 
 Only now does every task have a new key. For each row:
 
-1. **What it waits on.** For each old key in **Waits on**, use Link with the two new keys. For a full
-   link, or a key left behind: between two projects on the same Jira site, link the new ticket to that
-   ticket. Otherwise add `- <full link>` under `## Blocked by`. Skip what is already there.
+1. **What it waits on.** For each old key in **Waits on**, use Link with the two new keys. For a key
+   left behind whose row says Done or Dropped, do nothing. For any other key left behind, or a full link, add
+   `- <full link>` under `## Blocked by`. Only between two projects on the same Jira site, and never with
+   `leave behind`, link the new ticket to that ticket instead; if Jira refuses, add the full link after all.
+   Skip what is already there.
 2. **Keys in the text.** In the description, replace the key or the link of every original in the record
-   with the new ticket's. Match whole keys only: `SHOP-1` is not part of `SHOP-12`. Leave `## Moved from`,
-   branch names, working copies, and links to pull requests and comments as they are. If the two Jira
+   with the new ticket's. Match whole keys only: `SHOP-1` is not part of `SHOP-12`. Leave the key of a row
+   left behind, `## Moved from`, branch names, working copies, and links to pull requests and comments as they are. If the two Jira
    projects have the same key, on two sites, write the new tickets' full links, and change no key that
    is inside a link.
 
@@ -301,7 +303,8 @@ with the record alone.) Compare:
 - the comments. Add any that is not reflected in the new ticket yet, such as one written since it was made,
   as in step 3;
 - the stage, in `## Stage` and as the new place shows it, and the priority;
-- everything it waits on, and the link under `## Moved from`;
+- everything it waits on, in either form step 4 allows: a link between the tickets, or the full link under
+  `## Blocked by`. Then the link under `## Moved from`;
 - the marker, and that the ticket is open or closed as its stage says.
 
 Put right what is not. Then check the whole:
@@ -434,11 +437,24 @@ setup again. If that is not possible:
 On the yes, and before closing anything, write `call off` under **Old tasks**. From then on, only finish
 calling off, even if the cause has been put right. Change nothing in the old place.
 
+**If the new place cannot be reached or searched,** now or at any point below, keep the record and stop. Say
+why, and that running setup again finishes calling off. Until then no task can be filed or continued.
+**Only if the person says that the new place is gone for good,** or that they cannot get back into it, offer
+to finish without it:
+
+- Name every row that may have left a ticket there, by its old key: those that say `creating`, and those with
+  a new key whose ticket is not closed yet, with that key.
+- Say that these tickets cannot be closed, and that if the new place ever comes back, they have to be closed
+  there by hand before any task is moved to it, or those tasks would be there twice.
+- **On a clear yes to exactly this,** remove the whole `## Unfinished switch` section. Without one, keep it.
+
+Otherwise:
+
 1. For each row that says `creating`, [look for its ticket](#looking-for-a-ticket-made-just-before-a-stop).
    If there is one, write its key. If not, put `-` back.
 2. For each row with a new key that does not say `called off` yet: close the new ticket as dropped, then take
-   the marker off it, skipping what is already done. Then add `, called off` after the key. If it cannot be
-   closed, add `, called off, still open` instead.
+   the marker off it, skipping what is already done. Then add `, called off` after the key. If the new
+   place refuses to close it, add `, called off, still open` instead.
 3. Look once more, in the same way, for a ticket with the link of any original in the record. Close any you
    find like the others.
 4. Leave alone the labels, the board and the tasks that were already there. Name the tickets that are still

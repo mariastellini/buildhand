@@ -105,7 +105,18 @@ look at its changes, start it or merge it. What comes next depends on the task's
   the person approves it, and they still have to.
 - **Ready to build or later:** the Brief is approved, so offer to make the change from it instead. On
   a yes, take the same out of `## Change`, move the task to Building and build with no existing pull
-  request, on a new branch. Otherwise stop, with the stage as it is.
+  request. Otherwise stop, with the stage as it is.
+
+**Whenever the link is taken out, write new names in the same edit,** so that the refused work is never
+picked up again, and a later session finds the new work. Put these two lines in `## Change`:
+
+```markdown
+Branch: `<the task's key and a few words from its title, such as 12-export-orders-2>`
+Working copy: `<the same name>`
+```
+
+Fetch first, then choose a name that no branch has, on this computer or in the repository, and no folder in
+`.buildhand/work/`: add a number until that is so. The branch is made when building starts.
 
 ## The visible text of a stranger's issue
 
