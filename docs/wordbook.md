@@ -1,0 +1,25 @@
+# Wordbook
+
+The words this project uses, and what each one means here. When a word is in this book,
+use it the same way in tasks, Briefs, code and conversation.
+
+Add a word when people use it to mean different things, or when the project needs a word
+it does not have. Keep entries short. buildhand proposes new entries during Briefing.
+
+## How to write an entry
+
+| Column | What goes in it |
+|---|---|
+| Word | The term, as people should write it |
+| Means | One or two sentences. What it is, in this project |
+| Not to be confused with | Nearby words that mean something else here, or words people wrongly use for it |
+
+## Words
+
+| Word | Means | Not to be confused with |
+|---|---|---|
+| Task | One idea or problem, filed on the tracker with a priority, that buildhand carries from Captured to Done or Dropped. It is always in exactly one stage. | Ticket: the tracker's record that holds a task. Issue: what GitHub calls that record. |
+| Stage | Where a task is in its life. There are eight: Captured, Briefing, Ready to build, Building, Checking, Ready to accept, Done and Dropped. The stage written on the ticket is the truth. | Status or label: how a tracker displays a stage, which may be less exact. |
+| Brief | The written agreement of what will be built and what will not, which the person approves before anything is built. | Briefing: the stage in which the questions are asked and the Brief is written. Briefing notes: the running list of what is settled and still open. |
+| Gate | A point where buildhand stops and waits for the person's decision. There are only two: the Brief gate and the Acceptance gate. | Blocker: something only the person can resolve, which stops work at any point. |
+| Tracker | The place where tasks are kept: GitHub Issues or Jira. The ticket on the tracker holds everything about a task. | Board: one view of the tracker. Task marker: the label that shows a ticket belongs to buildhand. |
