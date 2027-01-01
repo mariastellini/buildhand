@@ -95,6 +95,19 @@ Then, inside the repository you want to work in:
 /buildhand:setup
 ```
 
+## Updates
+
+You keep the version you installed until a new one is released and you update:
+
+```
+claude plugin update buildhand@buildhand
+```
+
+Then restart Claude Code. To get new versions without asking, run `/plugin` in Claude Code, choose
+buildhand under **Marketplaces**, and turn on auto-update. [CHANGELOG.md](CHANGELOG.md) lists what
+changed in each version. A first install can also include changes that are merged but not yet in a
+numbered version.
+
 ## What setup adds to your repository
 
 | File | Purpose |
@@ -123,8 +136,21 @@ Then, inside the repository you want to work in:
 
 ## Status
 
-Version 0.1. GitHub Issues and Jira are the supported trackers. Task types, hosted
+Version 0.1.0. GitHub Issues and Jira are the supported trackers. Task types, hosted
 previews and other trackers are not included yet.
+
+buildhand is early, and made of written instructions that Claude follows. Its automated tests check
+that the instructions fit together, not that they work when followed. What to know before relying on it:
+
+- buildhand is built with buildhand, on GitHub Issues with a project board. Do not assume that every
+  other combination, Jira in particular, has been tried from start to finish.
+- Ignoring strangers on a public repository has not been tried with a real stranger's account.
+
+## Problems, ideas and security
+
+Anyone can report a problem or suggest an idea by opening an issue. Only collaborators can open pull
+requests. [CONTRIBUTING.md](CONTRIBUTING.md) says how it works. Report a security problem privately,
+as [SECURITY.md](SECURITY.md) describes.
 
 ## Licence
 

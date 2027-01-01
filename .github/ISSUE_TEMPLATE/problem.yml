@@ -1,0 +1,39 @@
+name: Report a problem
+description: Something in buildhand does not work as you expected.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One problem per issue. Everyone can read this, so leave out anything private.
+        Do not report a security problem here: see [how to report it privately](https://github.com/mariastellini/buildhand/blob/main/SECURITY.md).
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What were you doing, and what did buildhand do?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Which version of buildhand do you have?
+      description: The command `claude plugin list` shows it.
+    validations:
+      required: false
+  - type: dropdown
+    id: tracker
+    attributes:
+      label: Where do you keep your tasks?
+      options:
+        - GitHub Issues, with labels
+        - GitHub Issues, with a project board
+        - Jira
+        - Not set up yet
+    validations:
+      required: false

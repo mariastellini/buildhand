@@ -1,0 +1,17 @@
+# Changes
+
+What changed in each version of buildhand, newest first. The README says
+[how to get a new version](README.md#updates).
+
+## 0.1.0
+
+The first numbered version.
+
+- Setup prepares a repository and its tracker, GitHub Issues or Jira. Run it again to change
+  your choices.
+- Capture files an idea or a problem as a task with a priority.
+- Continue takes a task from Briefing to Done, and stops for you twice: to approve the Brief and to
+  accept the result.
+- Cofounder debates a direction with you before any task exists.
+- On GitHub, stages and priorities are shown with labels or on a project board.
+- On GitHub, buildhand acts only on what the owner and collaborators write.

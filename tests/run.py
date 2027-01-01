@@ -706,7 +706,61 @@ def check_links():
     check(not broken, "every link between files works" + "".join(f"\n       {b}" for b in broken))
 
 
+def check_version():
+    version = json.loads(read(".claude-plugin/plugin.json")).get("version", "")
+    number = r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)"
+    check(bool(re.fullmatch(number, version)), "the plugin has a version made of three numbers")
+    marketplace = json.loads(read(".claude-plugin/marketplace.json"))
+    check(all("version" not in plugin for plugin in marketplace["plugins"]),
+          "the version is set only in plugin.json")
+    stated = re.findall(r"\bVersion (\d[\d.]*\d)", section(read("README.md"), "## Status"))
+    check(stated == [version], "the README's status gives the same version")
+    changes = read("CHANGELOG.md") if (ROOT / "CHANGELOG.md").exists() else ""
+    listed = [heading for heading in re.findall(r"^## (.+)$", changes, re.M) if heading != "Unreleased"]
+    check(bool(listed) and listed[0] == version, "the newest entry in the list of changes is the same version")
+    check(all(re.search(r"^- ", section(changes, f"## {heading}"), re.M) for heading in listed),
+          "every version in the list says what changed")
+
+
+VISITOR_SENTENCES = [
+    ("CONTRIBUTING.md", "Problems and ideas are welcome."),
+    ("CONTRIBUTING.md", "One problem or idea per issue."),
+    ("CONTRIBUTING.md", "The owner decides what gets built."),
+    ("CONTRIBUTING.md", "Only collaborators can open pull requests."),
+    ("CONTRIBUTING.md", "Do not report a security problem in an issue, because anyone can read it."),
+    ("SECURITY.md", "Report a security problem privately, not in an issue."),
+]
+
+
+def check_visitor_pages():
+    for path, sentence in VISITOR_SENTENCES:
+        text = read(path) if (ROOT / path).exists() else ""
+        plain = " ".join(text.replace("**", "").split())
+        check(sentence in plain, f"{path} says: {sentence}")
+    for path, target in (("README.md", "CONTRIBUTING.md"), ("README.md", "CHANGELOG.md"),
+                         ("README.md", "SECURITY.md"), ("CONTRIBUTING.md", "SECURITY.md")):
+        text = read(path) if (ROOT / path).exists() else ""
+        check(f"]({target})" in text, f"{path} links to {target}")
+
+    forms = sorted(path for path in (ROOT / ".github/ISSUE_TEMPLATE").glob("*.yml")
+                   if path.name != "config.yml")
+    check([path.stem for path in forms] == ["idea", "problem"], "there is an issue form for a problem and for an idea")
+    for path in forms:
+        keys = re.findall(r"^([a-z]+):", path.read_text(encoding="utf-8"), re.M)
+        check(keys == ["name", "description", "body"],
+              f"the form {path.name} has what GitHub needs, and adds no label")
+
+
+def check_workflow_permissions():
+    workflow = read(".github/workflows/tests.yml")
+    check(re.findall(r"^permissions:\n((?: +.+\n)+)", workflow, re.M) == ["  contents: read\n"],
+          "the Tests workflow can only read the repository")
+
+
 check_manifests()
+check_version()
+check_visitor_pages()
+check_workflow_permissions()
 check_settings_starter()
 check_github_reference()
 check_close_reasons()
