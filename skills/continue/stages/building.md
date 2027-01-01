@@ -12,9 +12,10 @@ The person is not needed in this stage.
 ## 1. Enter
 
 1. Move the task to **Building** (nothing to do if it is already there).
-2. **Read the ticket again.** Always, even if this session wrote the Brief: an edit made in
-   the tracker wins over anything in the conversation. If there is no `## Brief`, move the
-   task back to Briefing and follow [briefing.md](briefing.md).
+2. **Read the ticket again** with the tracker's Read operation, which checks who wrote it.
+   Always, even if this session wrote the Brief: an edit made in the tracker wins over anything
+   in the conversation. If there is no `## Brief`, move the task back to Briefing and follow
+   [briefing.md](briefing.md).
 3. Tell the person once, in one sentence, that you are building and will come back when
    there is something for them to try.
 
@@ -28,12 +29,17 @@ Start one general-purpose helper agent in the foreground. Give it:
 - the task's key, title and link;
 - the repository's root as an absolute path, the base branch, and the run and test
   commands from `docs/buildhand.md`;
-- the pull request link from `## Change`, or "none";
+- the pull request link from `## Change`, once you have checked
+  [whose it is](../../../reference/github-authors.md#pull-requests), or "none". Never hand over a
+  stranger's pull request, or one from a fork;
 - how the pull request should refer to the task, if the tracker's file says (for GitHub
   Issues, `Refs #<number>` and never "Closes");
 - the instruction: "Do not call the issue tracker. Report back; I update the ticket."
 
 Keep the builder's id. Checking sends it fixes.
+
+Check whose pull request it is for any link the builder reports that you have not checked yet,
+before writing it into `## Change`.
 
 ## 3. When the builder reports
 

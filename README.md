@@ -66,6 +66,19 @@ does not change is where tasks are kept.
 `/buildhand:setup` checks each of these and gives you step-by-step instructions for
 anything missing.
 
+## On a public repository
+
+Anyone can open issues and comment on a public repository. buildhand acts only on what you and your
+collaborators write: the people you have given write access. Everyone else is a stranger to it,
+including automated accounts.
+
+- Strangers' comments are ignored, and buildhand tells you how many there were, with a link.
+- A stranger's issue is never a task, even with buildhand's label. Point `/buildhand:continue` at it,
+  and buildhand offers to file the idea as a new task of your own, and shows you the draft first.
+- buildhand never builds on, tries out or merges a stranger's pull request, or one from a fork.
+
+This is checked on GitHub only. In Jira, buildhand trusts everyone who can write in the project.
+
 ## Install
 
 ```

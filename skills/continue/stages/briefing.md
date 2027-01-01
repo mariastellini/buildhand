@@ -16,10 +16,10 @@ If the stage is Captured, move the task to **Briefing**. If it is already Briefi
 
 ## 2. Look before asking
 
-Start a read-only helper agent to find out how the relevant part of the project works
-today: where the behaviour lives, what tests cover it, and which recorded decisions apply.
-Ask it for conclusions, not file contents. This keeps you from asking the person anything
-the project can already answer.
+Start a read-only helper agent to find out how the relevant part of the project works today:
+where the behaviour lives, what tests cover it, and which recorded decisions apply. Ask it for
+conclusions, not file contents, and tell it to read no issues, comments or pull requests on
+GitHub. This keeps you from asking the person anything the project can already answer.
 
 **If the task describes something broken, make it happen first.** Run the relevant test or
 start the project (the run command is in `docs/buildhand.md`) and trigger the problem. Find
