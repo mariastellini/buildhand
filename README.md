@@ -59,8 +59,9 @@ Issues, every task is an issue, and you choose how its stage and priority are sh
 
 You can change your mind later. Run `/buildhand:setup` again and it goes through every choice
 with your current answer filled in: labels or a board, which board, how stages and priorities
-match, how the project is run and tested, and how changes are merged. Your open tasks follow,
-with the same stage and priority. The one thing it does not change is where tasks are kept.
+match, the task marker (with Jira), how the project is run and tested, the base branch, and how
+changes are merged. Your open tasks follow, with the same stage and priority. The one thing it
+does not change is where tasks are kept.
 
 `/buildhand:setup` checks each of these and gives you step-by-step instructions for
 anything missing.
@@ -95,9 +96,12 @@ Then, inside the repository you want to work in:
   a project board, either a new board or the columns, priorities and view your own board
   lacks, with cards for your tasks. It adds them after you say yes.
 - Change a task or a board when you change your setup, before you say yes. Then it updates only
-  its own open tasks, in GitHub or Jira, and takes only its own labels off them. If you leave a
-  board behind, it asks whether to take its own cards off. It never removes other cards or the
-  board.
+  its own open tasks: it writes their stage and priority on them, shows them the new way, and
+  takes off only what it put there (its labels, the priority it wrote, its old marker in Jira).
+  If you leave a board behind, it asks whether to take its own cards off, finished tasks'
+  included. It never removes other cards or the board.
+- Change your automated test workflow without a yes, when you change the test command or the base
+  branch.
 - Pick up a ticket that does not carry the buildhand marker.
 - Ask you to judge code.
 

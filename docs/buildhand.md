@@ -1,7 +1,8 @@
 # buildhand settings
 
 This file tells buildhand how this repository works. Every buildhand command reads it
-first. Edit it by hand, or run `/buildhand:setup` again.
+first. To change anything under Tracker, run `/buildhand:setup` again rather than editing it
+here: setup also updates the open tasks. The rest can be edited by hand or through setup.
 
 ## Tracker
 

@@ -26,10 +26,12 @@ here, stop and say that buildhand does not support it yet.
 Every operation applies only to tickets that carry the task marker. **Create** adds the
 marker; **Search** filters on it; the others refuse a ticket without it.
 
-**Before Create and before Move, read `docs/buildhand.md` again.** If it has a section
-`## Unfinished switch` or a row Board setup, stop without changing anything and tell the person
-to finish the change by running `/buildhand:setup` again. Another session may have started it
-since this one began. Setup itself is not held up by this.
+**Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a
+section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the
+person to finish the change by running `/buildhand:setup` again. Another session may have started
+it since this one began. For a change of stage, do this before `## Stage` is rewritten, as
+"Moving a task to a new stage" in [rules.md](rules.md) says, and not between that and Move. Setup
+itself is not held up by this.
 
 ## The link to the tracker
 

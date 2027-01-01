@@ -22,8 +22,10 @@ person and what the stages are.
 | Add `.buildhand/` to `.gitignore` | Change the Jira project: its statuses, work types, priorities or board |
 | Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
 | Create a project board, or add columns, priorities, a view and cards to one, on a yes (GitHub Issues only) | |
-| When a choice changes, update buildhand's own open tasks to match, on a yes: text on the ticket, labels, cards, and in Jira the status, priority and marker | |
-| Take buildhand's own cards off a board that is left behind, on a yes (GitHub Issues only) | |
+| When a choice changes, update buildhand's own open tasks to match, on a yes: the stage and priority written on the ticket, labels, cards, and in Jira the status, priority and marker | |
+| Take away what the old choice put there, on a yes: stage and priority labels, the `## Priority` section, the old Jira marker, and buildhand's own cards on a board that is left behind | |
+| Finish closing an open task already marked Done or Dropped, on a yes, when tasks are updated for a changed choice | |
+| Update the test command or the base branch in the automated test workflow when that choice changes, on a yes | |
 
 Never install software for the person, never create a repository or change the Jira project
 for them. In Jira, setup only ever edits tickets that carry the task marker, and only to follow
@@ -31,14 +33,19 @@ a choice the person changed. Give exact steps, wait, then check again. The only 
 their GitHub account are the buildhand labels and, if they choose a project board, either a
 new board or what their own board lacks (columns, priorities, a priority field, a view),
 with cards for their tasks. It adds them only after they say yes. The only things it takes away
-are its own: stage and priority labels on open tasks, and its cards on a board left behind.
+are its own: from open tasks, the stage and priority labels, the `## Priority` section and the old
+Jira marker; and its cards on a board left behind, those of finished tasks included.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
 cover all the starter files together.
 
 ## 1. Check everything, then show the checklist
 
-Run every check before asking for anything, so the person sees the whole picture once.
+Run every check before asking for anything, so the person sees the whole picture once. The
+checks only read: ask no question and change nothing until the checklist has been shown.
+
+If `docs/buildhand.md` has a section `## Unfinished switch`, do not check the labels, the board or
+the Jira maps for check 5: mark it "unfinished", and say that a switch stopped part-way.
 
 | # | Check | How |
 |---|---|---|
@@ -46,7 +53,7 @@ Run every check before asking for anything, so the person sees the whole picture
 | 2 | The GitHub command-line tool is installed and signed in | `gh auth status` |
 | 3 | The repository exists on GitHub | `gh repo view` |
 | 4 | A tracker is chosen and reachable | see step 4 below |
-| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board checked as in step 5 of [`github-board.md`](github-board.md) |
+| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading |
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
@@ -55,9 +62,15 @@ Show the result as a short list with a plain mark for each: done, missing, or ne
 If the tracker is already set, show its link with this list, and the board's if there is
 one, as [Showing the link to the tracker](#showing-the-link-to-the-tracker) describes.
 
-**If `docs/buildhand.md` already named a tracker when this run started,** follow
-[`change-choices.md`](change-choices.md) now, before fixing anything. It finishes a switch that
-stopped part-way, or goes through every choice with its current answer filled in.
+**If `docs/buildhand.md` already named a tracker when this run started,** do two things before
+fixing anything else:
+
+1. Settle checks 1 to 4, as in points 1 to 4 of section 2 below. For GitHub Issues that includes
+   issues being switched on; for Jira, the connector being there and the recorded project being
+   readable. If one of them cannot be settled now, ask no choices and resume no switch: go to
+   [Finish](#3-finish).
+2. Follow [`change-choices.md`](change-choices.md). It finishes a switch that stopped part-way, or
+   goes through every choice with its current answer filled in.
 
 Then work through what is not done, top to bottom.
 
@@ -142,7 +155,8 @@ already recorded when this run started, they were kept or changed in
 **6. Automated tests.** If no workflow runs the tests, offer to write one. Adapt
 [`starter/test-workflow.yml`](starter/test-workflow.yml) to the project's language and its
 test command, and explain in one sentence what it does: every proposed change is tested
-before it can be accepted. If the project has no tests at all, say so plainly and write the
+before it can be accepted. Change a workflow that already runs the tests only when the person
+changed the test command or the base branch and said yes to updating it. If the project has no tests at all, say so plainly and write the
 workflow anyway with the test command the project will use; the first task built will add
 the first tests.
 
@@ -197,7 +211,8 @@ are not buildhand's.
 **With a project board,** show a second link, to the board, wherever you show the link to the
 tracker, and say that it opens the board. Show it from the moment the board is recorded in
 `docs/buildhand.md`, in this run or an earlier one. If the board turns out to be gone or
-closed, show no link to it and say so.
+closed, show no link to it and say so. While the settings have a section `## Unfinished switch`,
+or the board link is `not created yet`, show no link to the board.
 
 Until the tracker is set, show no link to it. A GitHub repository on its own does not mean
 GitHub Issues was chosen.

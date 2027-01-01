@@ -34,7 +34,7 @@ without losing anything.
   change is finished.
 - A change that stops part-way is recorded in the settings. Until setup is run again and finishes
   it, no task can be filed or continued.
-- Finished and dropped tasks keep the labels, card or marker they had.
-- When a board is left behind, the person decides whether buildhand's cards come off it. Other
-  cards and the board itself are never removed.
+- Finished and dropped tasks keep the labels, card or marker they had, with one exception: when a
+  board is left behind, the person decides whether buildhand's cards come off it, and those of
+  finished and dropped tasks are included. Other cards and the board itself are never removed.
 - A new choice in setup must also be added to the choices that can be changed.

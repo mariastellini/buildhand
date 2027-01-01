@@ -33,8 +33,9 @@ the project the person chose. Add no filter to the link: it opens the whole proj
 
 ## Changing the marker or a map
 
-The person changes these by running `/buildhand:setup` again, which updates every open ticket.
-While it does, a ticket can briefly hold a `## Priority` section; setup removes it at the end.
+The person changes these by running `/buildhand:setup` again, which updates every open
+task that carries the marker. While it does, a ticket can briefly hold a `## Priority` section;
+setup removes it at the end.
 The ticket's Jira priority is otherwise the only place its priority is kept.
 
 ## The operations
