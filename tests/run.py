@@ -381,31 +381,73 @@ def check_key_sentences():
 
 
 COFOUNDER = "skills/cofounder/SKILL.md"
+# Whole sentences, each matched from where it starts, so that a "never" in front fails.
 COFOUNDER_SENTENCES = [
-    ("cofounder agrees the decision and the stakes before arguing", "## Steps",
-     "Ask whether that is right, and wait for the answer. Argue nothing yet."),
-    ("cofounder gives its position before the person's lean", "## Steps",
-     "Say what you would do, why, and how confident you are, **before** asking which way the person leans."),
-    ("cofounder says early when a topic does not fit", "## Steps",
-     "If the topic does not fit the project, say so now, before going further."),
-    ("cofounder names a past decision it goes against", "## Steps",
-     "name that decision and argue for replacing it. If the person proposes something that goes against one, name it too."),
-    ("cofounder debates one disagreement at a time", "## Steps", "**Debate one disagreement at a time,** the most important first"),
-    ("cofounder gives way only to arguments", "## Steps", "**Give way only to an argument, never to a preference.**"),
-    ("cofounder says what changed its mind", "## Steps", "When an argument changes your mind, say which one and what it changed."),
-    ("cofounder notes an overrule", "## Steps",
-     "Do not pretend to be persuaded. Note it as *chosen against advice, because...*"),
-    ("cofounder ends with a yes", "## Steps",
-     "Restate the decision and the reasons in two or three sentences, with the assumptions it rests on and anything chosen against your advice. Ask the person for a yes."),
-    ("cofounder looks up missing facts", "## When something is not known", "look it up during the debate"),
-    ("cofounder names missing expertise", "## When something is not known",
-     "say what kind of expertise is needed and who or what to consult, and list the question as open."),
-    ("cofounder decides now unless it is costly", "## When something is not known",
-     "**Decide now, with the assumptions stated, unless choosing wrong would be costly and too much is unknown.**"),
-    ("cofounder files and writes nothing", "## Never", "File a task, or create or change any file."),
     ("cofounder works without setup", "# Cofounder",
      "If `docs/buildhand.md` is missing, or records a change to the setup that is not finished, carry on as usual: do not stop, and do not ask the person to run setup."),
+    ("cofounder reads the project's documents", "## Steps",
+     "Read whatever exists of `CLAUDE.md`, the README, `docs/buildhand.md`, `docs/wordbook.md` and the past decisions in `docs/decisions/`, or wherever else the project keeps them."),
+    ("cofounder opens the decisions that matter", "## Steps", "Open every decision that bears on the topic."),
+    ("cofounder states the decision and the stakes", "## Steps",
+     "State, in one sentence each, the decision to be made and what is at stake: what gets harder or more expensive if the choice is wrong."),
+    ("cofounder checks them before arguing", "## Steps", "Ask whether that is right, and wait for the answer."),
+    ("cofounder says early when a topic does not fit", "## Steps",
+     "If the topic does not fit the project, say so first, in one sentence, and say that the debate carries on if they still want it."),
+    ("cofounder opens with nothing else", "## Steps",
+     "Send nothing else yet: no case for either side, and no other questions."),
+    ("cofounder gives its position before the person's lean", "## Steps",
+     "Say what you would do, why, and how confident you are, **before** asking which way the person leans."),
+    ("cofounder names a past decision its position goes against", "## Steps",
+     "If your position, or what they have asked for, goes against a past decision, name that decision."),
+    ("cofounder argues for replacing a past decision", "## Steps", "Argue for replacing it if that is your position."),
+    ("cofounder debates one disagreement at a time", "## Steps",
+     "**Debate one disagreement at a time,** the most important first: the one that would change the decision if it went the other way."),
+    ("cofounder gives way only to arguments", "## Steps", "**Give way only to an argument, never to a preference.**"),
+    ("cofounder says what changed its mind", "## Steps",
+     "When an argument changes your mind, say which one and what it changed."),
+    ("cofounder names a past decision a proposal goes against", "## Steps",
+     "**Name any past decision the person's proposals go against.**"),
+    ("the person can overrule cofounder", "## Steps", "**The person can overrule you at any time.**"),
+    ("cofounder does not pretend to be persuaded", "## Steps", "Do not pretend to be persuaded."),
+    ("cofounder notes an overrule", "## Steps",
+     "Note it as *chosen against advice, because...*, with your reason for advising otherwise and theirs if they gave one."),
+    ("cofounder moves on after an overrule", "## Steps", "Then move on, and do not argue it again."),
+    ("cofounder can end with questions to answer first", "## Steps",
+     "**With questions to answer first,** if choosing wrong would be costly and too much is unknown."),
+    ("cofounder asks for no yes when questions come first", "## Steps", "Do not ask for a yes to a decision."),
+    ("cofounder says what the answers would change", "## Steps",
+     "List the questions, and say what each answer would change."),
+    ("cofounder restates the decision", "## Steps",
+     "Restate the decision and the reasons in two or three sentences."),
+    ("cofounder lists open questions before the yes", "## Steps",
+     "Add the assumptions it rests on, anything chosen against your advice, and any questions still open. Then ask the person for a yes."),
+    ("cofounder stops when the person wants to", "## Steps",
+     "**Early,** as soon as the person wants to stop before deciding. Say in two or three sentences where the debate stands, that no decision was made, and what is still open."),
+    ("cofounder does not press for a yes", "## Steps", "Do not press for a yes."),
+    ("cofounder mentions capture", "## Steps",
+     "If work follows from the decision, say that `/buildhand:capture` files it as a task."),
+    ("cofounder does not run capture", "## Steps", "Do not run it yourself."),
+    ("cofounder looks up missing facts", "## When something is not known",
+     "**A missing fact** (a number, a price, what a tool can do): look it up during the debate, say what you found and where, and carry on."),
+    ("cofounder names missing expertise", "## When something is not known",
+     "**Missing expertise** (a legal question, how to price, how an unfamiliar industry works): say what kind of expertise is needed and who or what to consult, and list the question as open."),
+    ("cofounder decides now when it can", "## When something is not known",
+     "**Decide now, with the assumptions stated, whenever you can.**"),
+    ("cofounder files and writes nothing", "## Never", "File a task, or create or change any file."),
+    ("cofounder does not test a plan's details", "## Never", "Test the details of a plan."),
+    ("cofounder does not start the work", "## Never", "Scope or start the work."),
 ]
+
+
+def has_sentence(text, sentence):
+    """Whether the text has these whole sentences, starting where a sentence, a list item or a
+    paragraph starts."""
+    blocks = re.split(r"\n\s*\n|\n(?= *(?:-|\d+\.) )", "\n" + text)
+    for block in blocks:
+        words = re.sub(r"^(?:-|\d+\.) ", "", " ".join(block.split()))
+        if re.search(r"(?:^|[.?!]\*{0,2} )" + re.escape(sentence) + r"(?= |$)", words):
+            return True
+    return False
 
 
 def check_cofounder():
@@ -413,8 +455,12 @@ def check_cofounder():
     check(exists, "there is a cofounder skill")
     text = read(COFOUNDER) if exists else ""
     for name, heading, sentence in COFOUNDER_SENTENCES:
-        check(sentence in " ".join(section(text, heading).split()), name)
+        check(has_sentence(section(text, heading), sentence), name)
     check("reference/rules.md" not in text, "cofounder does not follow the rules for tasks, which need setup")
+    description = re.search(r"^description: (.+)$", text, re.M)
+    starts = re.search(r"(?:^|\. )Use when someone says ([^.]+)", description.group(1) if description else "")
+    for phrase in ("cofounder mode", "let's decide direction on X"):
+        check(bool(starts) and f'"{phrase}"' in starts.group(1), f'cofounder starts on "{phrase}"')
 
 
 def check_every_skill_is_listed():
