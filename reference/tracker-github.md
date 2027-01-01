@@ -65,24 +65,31 @@ From `docs/buildhand.md` you also need the board's owner and number, the stage f
 priority field, the stage map and the priority map. The marker is the only label buildhand
 uses: never add a stage or priority label.
 
-- **The stage** is shown by the card's option in the stage field. Several stages may share
-  a column, so never work out the stage from the card: read `## Stage`.
-- **The priority** is shown by the card's option in the priority field. It is also written
-  on the issue, so that it survives a card being removed:
+**The issue is the truth, for the stage and for the priority.** buildhand writes both to the
+card and never takes either from it: several stages or priorities may share an option, and a
+card can be moved by hand, by GitHub's automation, or removed. Changing a card by hand does
+not change the task.
+
+- **The stage** is in `## Stage`. The card's option in the stage field shows it.
+- **The priority** is in its own section, straight after `## Stage`. The card's option in the
+  priority field shows it.
 
   ```markdown
   ## Priority
   Next
   ```
 
-  The section comes straight after `## Stage`. To work out a task's priority:
-  1. If the card's option is the one the priority map gives for the priority on the issue,
-     the issue is right.
-  2. If the card has a different option that is in the map, someone changed it on the
-     board. Take the priority that option stands for (the first in the map, if several
-     share it), and correct `## Priority` the next time you write the description.
-  3. Otherwise (no card, no option set, an option not in the map, or a priority field
-     recorded as `none`), take the one on the issue.
+  To change a task's priority, rewrite this section with Edit description, then
+  [set the card](#setting-the-card).
+
+**If the settings give the priority field as `none`,** the priority is only on the issue, and
+the priority map says `none` for each priority. Nothing is missing. Everywhere below, leave
+out whatever concerns the priority on the board: the check for its option, the `priority:`
+line and `$priorityField` in the queries, setting it on the card, and reading it back.
+
+**If the settings have a row Board setup,** setting up the board was not finished. Stop
+before creating or moving a task, and suggest running `/buildhand:setup` again. (Setup
+itself sets cards while that row is there.)
 
 ## The link to the tracker
 
@@ -155,8 +162,8 @@ its card is missing from the board and why. Do not create the issue again. The n
 adds the card.
 
 **Read.** `gh issue view <number> --json number,title,body,state,stateReason,labels,comments,url`,
-then [look up the card](#looking-up-the-card). The card's column is the status. Work out
-the priority as described under [the display](#with-a-board). Read the blockers from
+then [look up the card](#looking-up-the-card). The card's column is the status. The
+stage and the priority are in `## Stage` and `## Priority` in the body. Read the blockers from
 `## Blocked by` in the body, and look up each one's state. If the card is missing, say so
 and carry on: the next Move adds it.
 
@@ -179,43 +186,20 @@ and carry on: the next Move adds it.
 4. [Set the card](#setting-the-card) to the column for the new stage and to the priority.
    That adds the card back if it was missing.
 
-**Search.** This returns every open task with its description and its card's column and
-priority. `--paginate` fetches every page, so nothing is cut off:
+**Search.** The issues hold everything, so the board is not needed:
 
 ```
-gh api graphql --paginate -f owner='<repository owner>' -f name='<repository name>' -f stageField='<stage field>' -f priorityField='<priority field>' -f query='
-query($owner: String!, $name: String!, $stageField: String!, $priorityField: String!, $endCursor: String) {
-  repository(owner: $owner, name: $name) {
-    issues(first: 50, after: $endCursor, labels: ["buildhand"], states: [OPEN], orderBy: {field: CREATED_AT, direction: ASC}) {
-      pageInfo { hasNextPage endCursor }
-      nodes {
-        number title url state stateReason createdAt body
-        projectItems(first: 50, includeArchived: true) {
-          nodes {
-            project { id number url }
-            stage: fieldValueByName(name: $stageField) { ... on ProjectV2ItemFieldSingleSelectValue { name } }
-            priority: fieldValueByName(name: $priorityField) { ... on ProjectV2ItemFieldSingleSelectValue { name } }
-          }
-        }
-      }
-    }
-  }
-}'
+gh issue list --label buildhand --state open --limit 1000 --json number,title,body,createdAt,url
 ```
 
-Among an issue's `projectItems`, use only the one whose `project.id` is this board's. Then
-filter the results yourself:
+Without `--limit` only the first 30 are returned. If exactly 1000 come back, raise it and
+search again. Then filter the results yourself:
 
 - **open tasks:** all of them
-- **by stage:** read `## Stage` in each `body`. Never filter by column: several stages may
-  share one, and a card can be out of date. A task with no `## Stage` is Captured. For Done
-  or Dropped, write `states: [CLOSED]` in the query instead
-- **by priority:** work it out for each task as described under
-  [the display](#with-a-board)
+- **by stage:** read `## Stage` in each `body`. A task without that section is Captured. For
+  Done or Dropped, search with `--state closed`
+- **by priority:** read `## Priority` in each `body`
 - **what is next:** order open tasks Urgent, Next, Soon, Someday, oldest first
-
-A task whose card is missing is still in the results, because the search starts from the
-issues.
 
 ## Working with cards
 
@@ -265,9 +249,6 @@ query($owner: String!, $name: String!, $number: Int!, $stageField: String!, $pri
 The card is the entry whose `project.id` is the board's `id`. Ignore cards on other boards.
 No such entry means the card is missing.
 
-When the priority field is recorded as `none`, leave the `priority:` line and
-`$priorityField` out of these queries, and do not set a priority on the card.
-
 ### Setting the card
 
 1. **Find it or add it.** If the card is missing:
@@ -289,7 +270,16 @@ When the priority field is recorded as `none`, leave the `priority:` line and
 4. **If something is different,** correct it (the issue's state first, as in Move, then the
    card) and read it back again. After three corrections, stop and tell the person what
    does not hold. The likely cause is the board's own automation, under **Workflows** in
-   the board's menu: **Item closed**, or **Sync with issue status**.
+   the board's menu:
+
+   | Automation | What it does |
+   |---|---|
+   | **Item closed** | moves the card when its issue is closed |
+   | **Auto-close issue** | closes the issue when its card reaches a certain column |
+   | **Sync with issue status** | does both, by matching column names to issue statuses |
+
+   Name the one that fits. Turning it off, or pointing it at another column, is theirs to
+   do.
 
 Never report a card as moved that you did not see in its column.
 

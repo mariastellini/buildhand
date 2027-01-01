@@ -26,7 +26,7 @@ Each stage and each priority is shown by a label of its own, so there is nothing
 #### Shown on a board
 
 The board is a GitHub Project. Tasks are still issues in the repository; the board only
-shows them.
+shows them. Changing a card by hand, its column or its priority, does not change the task.
 
 | Setting | Value |
 |---|---|
@@ -50,8 +50,8 @@ column; the exact stage is always written on the ticket under `## Stage`.
 | Done | `Done` |
 | Dropped | `Dropped` |
 
-**Priority map.** Which option of the priority field shows each priority. The priority is
-also written on the ticket under `## Priority`.
+**Priority map.** Which option of the priority field shows each priority. The priority
+itself is always written on the ticket under `## Priority`.
 
 | buildhand | Board priority |
 |---|---|

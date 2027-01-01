@@ -87,7 +87,8 @@ Then, inside the repository you want to work in:
 - Merge without your explicit acceptance, or while a check is failing.
 - Create a repository, or change anything in Jira, during setup. Those steps stay with
   you. The only things setup adds to your GitHub account are its labels and, if you choose
-  one, the project board, after you say yes.
+  a project board, either a new board or the columns, priorities and view your own board
+  lacks, with cards for your tasks. It adds them after you say yes.
 - Pick up a ticket that does not carry the buildhand marker.
 - Ask you to judge code.
 

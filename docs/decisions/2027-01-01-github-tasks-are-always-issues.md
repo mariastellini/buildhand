@@ -24,7 +24,8 @@ session can resume any task from its issue alone, even if the board is deleted.
 
 ## What follows from it
 
-- The stage written on the issue is the truth. Moving a card by hand does not change it.
-- With a board, the priority is also written on the issue, so a lost card loses nothing.
+- With a board, the stage and the priority written on the issue are the truth. buildhand
+  copies them to the card and never the other way round, so a lost card loses nothing, and
+  changing a card by hand does not change the task.
 - A repository with no display setting uses labels, so those set up earlier keep working.
 - Changing from one display to the other is not something setup does yet.

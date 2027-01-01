@@ -21,12 +21,13 @@ person and what the stages are.
 | Write a first automated test workflow | Connect the Atlassian connector |
 | Add `.buildhand/` to `.gitignore` | Create or change anything in Jira |
 | Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
-| Create a project board, or add columns, priorities and a view to one, on a yes (GitHub Issues only) | |
+| Create a project board, or add columns, priorities, a view and cards to one, on a yes (GitHub Issues only) | |
 
 Never install software for the person, never create a repository or change anything in
-Jira for them. Give exact steps, wait, then check again. The only things setup creates in
-their GitHub account are the buildhand labels and, if they choose one, the project board,
-and only after they say yes.
+Jira for them. Give exact steps, wait, then check again. The only things setup adds to
+their GitHub account are the buildhand labels and, if they choose a project board, either a
+new board or what their own board lacks (columns, priorities, a priority field, a view),
+with cards for their tasks. It adds them only after they say yes.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
 cover all the starter files together.
@@ -41,7 +42,7 @@ Run every check before asking for anything, so the person sees the whole picture
 | 2 | The GitHub command-line tool is installed and signed in | `gh auth status` |
 | 3 | The repository exists on GitHub | `gh repo view` |
 | 4 | A tracker is chosen and reachable | see step 4 below |
-| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels or its board in place |
+| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board checked as in step 5 of [`github-board.md`](github-board.md) |
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
@@ -139,8 +140,9 @@ yet decided" and say the first task will set them.
 
 **8. Starter files.** Write any that are missing, from the files in
 [`starter/`](starter/), filling in what you learned above. In `docs/buildhand.md`, keep only
-the tracker in use and, for GitHub Issues, only the display in use. If step 5a already wrote
-that file to record a board, fill in what it still lacks. Never overwrite a file that
+the tracker in use and, for GitHub Issues, only the display in use. Step 5a may have
+written that file already, in this run or an earlier one, to record a board: if so, fill in
+what is still in angle brackets. Never overwrite a file that
 exists: for an existing `CLAUDE.md`, add the buildhand section from
 [`starter/project-index.md`](starter/project-index.md) at the end if it is not there. Also add
 `.buildhand/` to `.gitignore`.
