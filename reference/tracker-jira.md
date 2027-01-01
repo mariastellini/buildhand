@@ -24,6 +24,13 @@ How to carry out the seven tracker operations in Jira, through the Atlassian con
 Refuse to edit, move, comment on or link a ticket that does not carry the marker. Say which
 ticket and why.
 
+## The link to the tracker
+
+`https://<site>/browse/<KEY>`, with the site's address (such as `acme.atlassian.net`) and
+the project key. Take both from `docs/buildhand.md`. During a first setup, before that file
+exists, take the site's address from `getAccessibleAtlassianResources` and the key from
+the project the person chose. Add no filter to the link: it opens the whole project.
+
 ## The operations
 
 **Create.** `createJiraIssue` with the project key, the title as summary, the description,

@@ -40,6 +40,13 @@ disagree.
 Refuse to edit, move, comment on or link an issue that does not carry the `buildhand`
 label. Say which issue and why.
 
+## The link to the tracker
+
+The repository's address followed by `/issues`, such as
+`https://github.com/<owner>/<name>/issues`. Take the address from
+`gh repo view <owner/name> --json url`. Add no label or search to the link: it opens the
+whole issue list, which shows open issues first.
+
 ## The operations
 
 **Create.** `gh issue create` with the title, the description from a file
