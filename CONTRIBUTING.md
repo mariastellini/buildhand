@@ -17,8 +17,11 @@ says how to report it privately.
 ## What happens next
 
 **The owner decides what gets built.** An issue is a suggestion: it may be taken up, changed or left.
-If it is taken up, the owner files it as a new task, and the work follows that task. Until
-then, buildhand does not act on what people without write access post here.
+If it is taken up, the owner files it as a new task of their own, and the work follows that task.
+
+Setup, capture and continue, the parts of buildhand that work with tasks, do not act on what people
+without write access post here. That stays so after an idea is taken up: what you add to your issue
+later does not change the task, unless the owner decides to change it.
 
 ## Pull requests
 

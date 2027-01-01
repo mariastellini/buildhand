@@ -17,7 +17,8 @@ report a security problem. Leave out every detail.
 ## What counts
 
 For example: a way for a stranger to get buildhand to follow their instructions, approve or merge
-something, or reveal private information. For any other problem, see
+something, or reveal private information. The README's [Status](README.md#status) lists a limit that
+is already known: cofounder does not check who wrote what it reads. For any other problem, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Which version is fixed

@@ -69,11 +69,12 @@ anything missing.
 
 ## On a public repository
 
-Anyone can open issues and comment on a public repository. buildhand acts only on what you and your
-collaborators write: the people you have given write access. Everyone else is a stranger to it,
-including automated accounts.
+Anyone can open issues and comment on a public repository. Setup, capture and continue act only on
+what you and your collaborators write: the people you have given write access. Everyone else is a
+stranger to them, including automated accounts. Cofounder does not check this yet: see
+[Status](#status).
 
-- Strangers' comments are ignored, and buildhand tells you how many there were, with a link.
+- Strangers' comments are ignored, and continue tells you how many there were, with a link.
 - A stranger's issue is never a task, even with buildhand's label. Point `/buildhand:continue` at it,
   and buildhand offers to file the idea as a new task of your own, and shows you the draft first.
 - buildhand never builds on, tries out or merges a stranger's pull request, or one from
@@ -144,6 +145,8 @@ that the instructions fit together, not that they work when followed. What to kn
 
 - buildhand is built with buildhand, on GitHub Issues with a project board. Do not assume that every
   other combination, Jira in particular, has been tried from start to finish.
+- Cofounder does not yet check who wrote what it reads on GitHub. Do not point it at a stranger's
+  issue, comment or pull request.
 - Ignoring strangers on a public repository has not been tried with a real stranger's account.
 
 ## Problems, ideas and security

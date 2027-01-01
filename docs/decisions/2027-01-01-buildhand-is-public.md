@@ -20,7 +20,8 @@ to start from a Brief the owner approved.
 - **Publishing the code and keeping the tasks private:** the tasks would have to move, and the
   reasons for each change would be lost to readers.
 - **Rewriting the history to remove personal details:** the owner accepts that it is read as it is.
-- **Pull requests from anyone:** buildhand does not use them, so people would do work for nothing.
+- **Pull requests from anyone:** buildhand never builds on or merges a stranger's pull request, so people
+  would do work for nothing.
 - **A discussion area, or detailed rules for which ideas are accepted:** issues are enough for now.
 
 ## What follows from it

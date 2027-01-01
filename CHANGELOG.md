@@ -14,4 +14,5 @@ The first numbered version.
   accept the result.
 - Cofounder debates a direction with you before any task exists.
 - On GitHub, stages and priorities are shown with labels or on a project board.
-- On GitHub, buildhand acts only on what the owner and collaborators write.
+- On GitHub, setup, capture and continue act only on what the owner and collaborators write.
+  Cofounder does not check this yet.
