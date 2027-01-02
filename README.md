@@ -13,9 +13,10 @@ running the engineering process themselves. It carries one task at a time from a
 Everything in between (building, testing, checking its own work) runs without you. You are
 never asked to approve a technical decision. Only a
 [change in an outside tool](#when-the-change-is-in-another-tool) also needs your yes each time, because
-it is live at once.
+it is live at once. Getting accepted changes to the people who use your project is
+[a separate step](#getting-changes-to-people), which starts only when you ask for it.
 
-## The four commands
+## The five commands
 
 | Command | What it does |
 |---|---|
@@ -23,6 +24,7 @@ it is live at once.
 | `/buildhand:cofounder` | Debates a direction with you until you commit to a decision, before any task exists. Works even before setup. |
 | `/buildhand:capture` | Files a bug or an idea as a task with a priority. |
 | `/buildhand:continue 12` | Takes a task forward to the next decision that is yours. |
+| `/buildhand:release` | Releases everything you accepted to the people who use the project, on one yes. |
 
 ## How a task moves
 
@@ -120,6 +122,27 @@ A task that needs both files and outside settings is split in two. No task chang
 on, such as its board columns and labels. `/buildhand:setup` changes which ones buildhand uses. To rename a
 column or change your Jira project, do it in the tool, then run setup so that the settings match.
 
+## Getting changes to people
+
+Accepting a change adds it to your project. Whether people have it yet depends on the project, so buildhand keeps
+an answer to that in its settings.
+
+- **Setup asks how your changes reach people.** It works out what it can from the project, says it in plain words,
+  and you confirm or correct it. You can skip this: the first release then asks.
+- **Before you accept a change,** buildhand says whether merging puts it live, or that it does not know. After a
+  merge that is not live yet, one line says how many accepted changes are waiting.
+- **`/buildhand:release` shows what goes out,** how and to whom. That is everything accepted since the last
+  release, and anything else that was merged. You say yes once. buildhand makes the release and checks that it
+  arrived. It guides you through any step that needs a password or an account only you can use.
+- **If a release fails part-way,** buildhand stops, and says what reached people and what did not. You choose: try
+  again, file it as a bug, or leave it for now. The next release then starts by saying that the last one was not
+  finished.
+- **If there is no way to release yet,** buildhand suggests one, with the reason and what it costs, and files
+  setting it up as a task if you agree.
+
+To remember an unfinished release, buildhand keeps a short note in your repository on GitHub, outside your files
+and branches. It is removed once the release is finished.
+
 ## When one task waits for another
 
 Some tasks cannot be built until another is finished. buildhand calls this a dependency, and records it
@@ -171,10 +194,10 @@ Issues, every task is an issue, and you choose how its stage and priority are sh
   create one, or use a GitHub Project you already have. It needs one more permission on your
   GitHub sign-in, and setup gives you the step to allow it.
 
-You can change your mind later. Run `/buildhand:setup` again and it goes through every choice
-with your current answer filled in: where tasks are kept, labels or a board, which board,
-how stages and priorities match, the task marker (with Jira), how the project is run and tested, the
-base branch, how changes are merged, and the description of your project. Your open tasks follow, with the same stage and priority.
+You can change your mind later. Run `/buildhand:setup` again and it goes through every choice with your current
+answer filled in: where tasks are kept, labels or a board, which board, how stages and priorities match, the task
+marker (with Jira), how the project is run and tested, the base branch, how changes are merged, how they reach
+people, and the description of your project. Your open tasks follow, with the same stage and priority.
 
 ### Moving to another tracker
 
@@ -249,14 +272,17 @@ numbered version.
 | File | Purpose |
 |---|---|
 | `CLAUDE.md` | A short index that every session reads first |
-| `docs/buildhand.md` | This repository's settings: the tracker, how stages are shown, how to run and test |
+| `docs/buildhand.md` | This repository's settings: the tracker, how stages are shown, how to run, test and release |
 | `docs/project-description.md` | What your project is, once you have confirmed it |
 | `docs/wordbook.md` | The words your project uses, so they mean one thing everywhere |
 | `docs/decisions/` | One dated file per decision, so later work respects it |
 
 ## What buildhand will not do
 
-- Merge without your explicit acceptance, or while a check is failing.
+- Merge without your explicit acceptance, or while a check is failing. For a release's own change, such as a new
+  version number, your yes to the release takes the place of the acceptance. Its checks must still pass.
+- Release anything without your yes, by itself, or while the project's checks are failing. It releases all
+  accepted changes or none, and does not undo a release.
 - Change or undo a setting in an outside tool for a task without your yes to that one change, or enter a
   password, key or token for you.
 - Create a repository, or change your Jira project, during setup. Those steps stay with
@@ -291,6 +317,7 @@ that the instructions fit together, not that they work when followed. What to kn
   project.
 - The project description is new, and has not been tried yet in a real project.
 - Tasks that change settings in an outside tool are new, and have not been tried yet with any tool.
+- Releasing with buildhand is new, and has not been tried yet in a real project.
 - Moving tasks to another tracker is new, and has not been tried with a real Jira project.
 - In a repository you cannot write to, cofounder cannot see who has write access. It relies on
   GitHub's own note of who is a member, which is a weaker check. Someone who keeps their membership of

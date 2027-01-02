@@ -108,6 +108,22 @@ status; the exact stage is always written on the ticket under `## Stage`.
 | Test command | `<how to run the tests>` |
 | Automated checks | `<workflow name>`, on every pull request |
 
+## Releasing
+
+How accepted changes reach the people who use the project. `/buildhand:release` follows this. Setup keeps only the
+rows that apply.
+
+| Setting | Value |
+|---|---|
+| Merging puts changes live | `yes`, `no` or `not yet decided` |
+| How changes reach people | <one or two plain sentences, or `no way yet`> |
+| Who gets them | <which people, as a group, without names> |
+| Version number | <where it is kept and how it goes up, or `none`> |
+| Steps to release | <1. the first step; 2. the next step, done by the person> |
+| Last release found by | <where to see what was really released last, and which commit that was> |
+| Arrival checked by | <how to see that people have it> |
+| Confirmed | <YYYY-MM-DD HH:MM> UTC |
+
 ## Notes for buildhand
 
 <Anything particular to this project that a builder should know: a slow test to skip

@@ -24,6 +24,16 @@ What changed in each version of buildhand, newest first. The README says
 - In the Claude desktop app, a session's name now starts with the repository's name on GitHub, such as
   "buildhand | 12: Debate a direction with a cofounder". A session that buildhand named before gets the new
   format the next time you continue a task in it. A name you chose yourself stays as it is.
+- There is a new command, `/buildhand:release`. It shows everything accepted since the last release, and anything
+  else that was merged, with how it goes out and who gets it. You say yes once. buildhand makes the release and
+  checks that it arrived. Nothing is released while the project's automated checks are failing.
+- If a release fails part-way, buildhand stops, says what reached people and what did not, and lets you try again,
+  file it as a bug or leave it for now. The next release starts by saying that the last one was not finished.
+- If a project has no way to release yet, buildhand suggests one and files setting it up as a task if you agree.
+- Setup asks how accepted changes reach people. You can skip it, and the first release then asks. In a project that
+  already uses buildhand, run `/buildhand:setup` again to answer it.
+- Before you accept a change, buildhand says whether merging puts it live. After a merge that does not, it says
+  how many accepted changes are waiting.
 
 ## 0.3.0
 
