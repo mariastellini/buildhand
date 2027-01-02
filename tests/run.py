@@ -5,10 +5,12 @@ files fit together, not that an instruction works when it is followed.
 """
 
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -223,6 +225,7 @@ def check_changing_choices():
         "Repository", "GitHub repository",                # tasks on GitHub stay with the code
         "Automated checks", "Blocked flag",               # found by setup, not chosen
         "Bugs marked with",                               # worked out by setup, not chosen
+        "Confirmed",                                      # when the way of releasing was confirmed
     }
     starter = read("skills/setup/starter/buildhand.md")
     github = section(starter, "### GitHub Issues")
@@ -231,7 +234,7 @@ def check_changing_choices():
         "GitHub Issues": github.partition("#### ")[0],
         "a board": board,
         "Jira": section(starter, "### Jira"),
-        "every project": section(starter, "## Repository"),
+        "every project": section(starter, "## Repository") + "\n\n" + section(starter, "## Releasing"),
     }
     for where, part in parts.items():
         names = [row[0] for row in table(part, "Setting", "Value")]
@@ -1178,6 +1181,12 @@ DESCRIPTIONS = {
         'next task, such as "work on the next task", or to drop a task, change what it waits for, list '
         'only the bugs, or mark it as a bug or an idea. Not for "what is next" about anything else.'
     ),
+    "release": (
+        'Release what was accepted to the people who use the project. Only where docs/buildhand.md exists, '
+        'or when they name buildhand. Unless you have seen it, check first, even for "release it". Use when '
+        'someone asks to release, such as "release this", "release the accepted changes" or "release a new '
+        'version". Not when someone only talks about releases.'
+    ),
     "setup": (
         'Set up buildhand in a repository, or check or change its setup. Use for "set up buildhand", '
         '"get started with buildhand", "check my buildhand setup" or "change my buildhand setup". Only '
@@ -1186,8 +1195,8 @@ DESCRIPTIONS = {
         'or "move to another Jira project".'
     ),
 }
-# The four descriptions are part of every conversation, so their total length is limited.
-MOST_DESCRIPTION_WORDS = 260
+# The five descriptions are part of every conversation, so their total length is limited.
+MOST_DESCRIPTION_WORDS = 320
 
 
 def check_what_starts_a_skill():
@@ -2459,7 +2468,7 @@ def check_project_description():
     check(f"the same {words[len(numbers) - 1]} things" in section(read(SETUP), "## Running setup again"),
           "setup names the right number of checks")
     fixing = section(read(SETUP), FIX)
-    check(0 <= fixing.find("**8. The project description.**") < fixing.find("**9. Starter files.**"),
+    check(0 <= fixing.find("**8. The project description.**") < fixing.find("**10. Starter files.**"),
           "setup settles the description before it writes the starter files")
     check("| The project description | every project |" in read(CHOICES), "the description is among the choices")
     check("project description" not in read("skills/capture/SKILL.md").lower(), "capture never mentions the description")
@@ -2490,6 +2499,136 @@ def check_project_description():
         issues = [{"number": n, "body": body} for n, body in enumerate(bodies)]
         check(json.loads(run_jq("[.[] " + added + " | .number]", issues)) == [0],
               "the filter finds the section, and not a mention of it")
+
+
+# Whole sentences, as for cofounder, about releasing what was accepted.
+RELEASE = "skills/release/SKILL.md"
+RELEASING = "reference/releasing.md"
+ACCEPTANCE = STAGE_FILES + "acceptance.md"
+RELEASE_RULES = "## Rules that hold throughout"
+RELEASE_START = "## 1. Look where things stand"
+RELEASE_LOOK = "## 3. Check that it can go out"
+RELEASE_ASK = "## 4. Show it and ask once"
+RELEASE_MAKE = "## 5. Make the release"
+RELEASE_FAILED = "## When it fails part-way"
+RELEASE_NO_WAY = "## No way to release yet"
+RELEASE_SENTENCES = [
+    ("nothing goes out before the yes", RELEASE, RELEASE_RULES,
+     "**Nothing goes out before the yes** in [section 4](#4-show-it-and-ask-once), given in this session."),
+    ("one yes covers the release that was shown, and nothing else", RELEASE, RELEASE_RULES,
+     "**One yes covers the release that was shown:** every step of it, in outside tools too, and its own file change. It covers nothing else."),
+    ("no password is entered for the person in a release", RELEASE, RELEASE_RULES,
+     "**Never enter a password, a key, a token or a code for the person,** and never show one."),
+    ("a skipped question is asked at the first release", RELEASE, RELEASE_START,
+     "If none is settled, say that this has to be known first, follow [Asking for it](../../reference/releasing.md#asking-for-it), and carry on with the answer."),
+    ("a release starts with one that was not finished", RELEASE, RELEASE_START,
+     "If there is one, **start by saying that the last release was not finished,** and follow [After an unfinished release](#after-an-unfinished-release) first."),
+    ("with nothing new, it says when the last release was", RELEASE, "## 2. Work out what goes out",
+     "**If nothing is waiting,** say so, say when the last release was and its number if it has one, and stop."),
+    ("failing checks stop a release", RELEASE, RELEASE_LOOK, "**There is no override.**"),
+    ("only a clear yes counts", RELEASE, RELEASE_ASK, "**Only a clear yes to this question counts.**"),
+    ("a list that changed is shown again", RELEASE, RELEASE_MAKE,
+     "If its newest commit is no longer the one that was shown, go back to section 2, and ask again with the new list."),
+    ("a release is recorded before its first step", RELEASE, RELEASE_MAKE,
+     "If it cannot be written, stop: nothing has gone out."),
+    ("only what is seen counts", RELEASE, RELEASE_MAKE, "Only what you see counts, not what the command answered."),
+    ("nothing unseen is merged with the release's own change", RELEASE, "### The release's own file change",
+     "If it has moved on since the commit that was shown, do not merge: something the person has not seen would go out too."),
+    ("a failed release is not tried again unasked", RELEASE, RELEASE_FAILED,
+     "**Stop. Take no other step, and do not try again by yourself.**"),
+    ("a step that worked is never repeated", RELEASE, RELEASE_FAILED, "Never repeat a step that worked."),
+    ("one way is suggested, with its reason and cost", RELEASE, RELEASE_NO_WAY,
+     "Give the reason, and any cost or account it needs."),
+    ("nothing is released without a way", RELEASE, RELEASE_NO_WAY, "**Release nothing.**"),
+    ("the newest confirmed answer counts", RELEASING, "## Which answer counts",
+     "**Of the settled ones, the one with the newest Confirmed row counts.**"),
+    ("what is waiting comes from what was really released", RELEASING, "## What is waiting",
+     "Work this out from what was really released, never from a count or a list kept by hand."),
+    ("a failed lookup is no first release", RELEASING, "## What is waiting",
+     "Never treat that as a first release, and never guess."),
+    ("a stranger's text is not read for the list", RELEASING, "## What is waiting",
+     "**A stranger, or you could not find out:** never read its title or text."),
+    ("accepting never offers a release", RELEASING, "## Around accepting a change", "**Ask nothing, and never offer to release.**"),
+    ("the record holds nothing private", RELEASING, "## An unfinished release",
+     "**Anyone who can read the repository can read it: put nothing private in it.**"),
+    ("acceptance says whether merging puts it live", ACCEPTANCE, "## 5. The Acceptance gate",
+     "First say in one sentence whether merging puts this live, or that you do not know, as [Around accepting a change](../../../reference/releasing.md#around-accepting-a-change) says."),
+    ("acceptance says what is waiting after the merge", ACCEPTANCE, "## 6. Merge and close out",
+     "If it is not live yet, end with the one line in [Around accepting a change](../../../reference/releasing.md#around-accepting-a-change): how many accepted changes are waiting, and how to release them."),
+    ("a release's own change needs no acceptance", "reference/rules.md", "## Rules that hold everywhere",
+     "For [a release's own file change](#releases), the yes to the release takes the place of the acceptance."),
+    ("one yes covers a release's outside steps", "reference/rules.md", "## Outside changes",
+     "**The one exception is a [release](#releases),** where one yes covers all the steps that were shown."),
+    ("setup can be told to skip it", SETUP, FIX,
+     'If the person skips it, go on: it stays "not settled", and the next run or the first release offers it again.'),
+]
+
+
+def check_releasing():
+    for name, path, heading, sentence in RELEASE_SENTENCES:
+        check(has_sentence(section(read(path), heading), sentence), name)
+
+    reference = read(RELEASING)
+    rows = [row[0] for row in table(reference, "Row", "Holds")]
+    starter = section(read("skills/setup/starter/buildhand.md"), "## Releasing")
+    check(bool(rows) and [row[0] for row in table(starter, "Setting", "Value")] == rows,
+          "the settings starter has each row about releasing, in the same order")
+    own = dict(table(section(read("docs/buildhand.md"), "## Releasing"), "Setting", "Value"))
+    check(own.get("Merging puts changes live") == "`no`" and set(rows) - set(own) <= {"Confirmed"},
+          "this project's settings say how it is released")
+    fixing = section(read(SETUP), FIX)
+    check(0 <= fixing.find("**9. How changes reach people.**") < fixing.find("**10. Starter files.**"),
+          "setup asks how changes reach people before it writes the starter files")
+    failed = section(read(RELEASE), RELEASE_FAILED)
+    check(re.findall(r"^ +- \*\*(.+?):\*\*", failed, re.M) == ["Try again", "File it as a bug", "Leave it for now"],
+          "a release that fails part-way offers three choices")
+    words = section(read("docs/wordbook.md"), "## Words")
+    check("\n| Release | " in words and "\n| Live | " in words, "the wordbook explains release and live")
+    for path in (RELEASE, RELEASING):
+        check("gh pr view" not in read(path) and "--format='%H %cs %s" not in read(path),
+              f"{path} lists what was merged without its text")
+
+    if shutil.which("jq"):
+        program = re.search(r"/pulls\" --jq '(.+?)'", reference).group(1).replace("<base branch>", "main")
+        pulls = [{"number": n, "merged_at": merged, "base": {"ref": base}, "head": {"ref": "b"},
+                  "user": None if n == 1 else {"login": "a", "type": "User"}, "html_url": "u"}
+                 for n, merged, base in ((1, "t", "main"), (2, None, "main"), (3, "t", "other"), (4, "t", "main"))]
+        check(run_jq(program, pulls).splitlines() == ["1\t-\t-\tb\tu", "4\ta\tUser\tb\tu"],
+              "only merged pull requests to the base branch are listed, without their text")
+    check_release_record(section(reference, "## An unfinished release"))
+
+
+def check_release_record(text):
+    """Runs the commands for the record of an unfinished release against a repository made for this."""
+    look, fetch, show = (re.search(rf"`({start}[^`]+)`", text).group(1)
+                         for start in ("git ls-remote", "git fetch", "git log"))
+    write, remove = (line.strip() for line in text.splitlines() if line.strip().startswith("git push --force"))
+    with tempfile.TemporaryDirectory() as folder:
+        note = Path(folder) / "note"
+
+        def run(command, record=""):
+            command = command.replace("<remote>", "origin").replace("<file>", str(note)).replace("<id>", record)
+            who = {f"GIT_{role}_{part}": "t" for role in ("AUTHOR", "COMMITTER") for part in ("NAME", "EMAIL")}
+            return subprocess.run(command, shell=True, cwd=Path(folder) / "copy", env={**os.environ, **who},
+                                  capture_output=True, text=True)
+
+        subprocess.run(["git", "init", "-q", "--bare", f"{folder}/origin"], check=True)
+        subprocess.run(["git", "init", "-q", f"{folder}/copy"], check=True)
+        run(f"git remote add origin '{folder}/origin'")
+        empty = run(look)
+        check(empty.returncode == 0 and not empty.stdout, "with no record, looking for one finds nothing")
+        note.write_text("Version: 1\n\n1. a step: being done\n", encoding="utf-8")
+        check(run(write).returncode == 0, "a release can be recorded")
+        note.write_text("Version: 2\n\n1. a step: being done\n", encoding="utf-8")
+        check(run(write).returncode != 0, "a second session cannot record another release over it")
+        first = run(look).stdout.split("\t")[0]
+        note.write_text("Version: 1\n\n1. a step: failed\n", encoding="utf-8")
+        check(run(write, first).returncode == 0, "the record can be brought up to date")
+        run(fetch)
+        shown = run(show).stdout
+        check("1. a step: failed" in shown, "another session can read the record")
+        check(run(remove, first).returncode != 0, "a record that changed since is not removed")
+        check(run(remove, shown.splitlines()[0]).returncode == 0 and not run(look).stdout, "the record can be removed")
 
 
 def check_every_skill_is_listed():
@@ -2674,6 +2813,7 @@ check_bugs()
 check_parents()
 check_outside_changes()
 check_project_description()
+check_releasing()
 check_every_skill_is_listed()
 check_no_choice_is_final()
 check_links()
