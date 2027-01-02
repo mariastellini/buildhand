@@ -333,7 +333,7 @@ it still carries the task marker**. Do not change, continue or count it: the tas
 
 - Only ever touch tickets that carry the task marker named in `docs/buildhand.md` and, on GitHub,
   were opened by the owner or a collaborator. Setup finishing a move may also finish an original whose
-  marker is already off.
+  marker is already off, and Jira's file names [one exception](tracker-jira.md#the-marker).
 - All building happens in a separate working copy on its own branch. Never build in the
   person's main checkout.
 - Merge only after the person's explicit acceptance in the current session, and only when

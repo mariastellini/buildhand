@@ -29,7 +29,8 @@ here, stop and say that buildhand does not support it yet.
 | **Search** | a filter: open tasks, by stage, by priority, by kind, waiting for a given task, parts of a given parent | a list of tasks, each with its stage, its priority, its kind, its parent or its parts, and the unfinished tasks it waits for |
 
 Every operation applies only to tickets that carry the task marker. **Create** adds the
-marker; **Search** filters on it; the others refuse a ticket without it. None applies to an original,
+marker; **Search** filters on it; the others refuse a ticket without it, with one
+exception in [Jira's file](tracker-jira.md#the-marker). None applies to an original,
 the ticket a moved task had before, as "Tasks that have moved" in [rules.md](rules.md) says:
 **Search** leaves out every ticket with a section `## Moved to`. Only setup, finishing a move, works on one.
 

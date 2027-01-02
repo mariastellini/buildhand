@@ -5,7 +5,7 @@ Nothing in the repository changes in this stage.
 
 | | |
 |---|---|
-| **Reads** | the ticket · `docs/wordbook.md` · `docs/decisions/` · the other open tasks · the code the task touches (through a helper) |
+| **Reads** | the ticket · for a part, its parent's Brief and **Settled** · `docs/wordbook.md` · `docs/decisions/` · the other open tasks · the code the task touches (through a helper) |
 | **Writes** | `## Briefing notes` and `## Brief` on the ticket · links the person agreed to · new tasks when a task is split · `## Parts` on a task kept as their parent |
 | **Ends at** | the Brief gate, or the end of a split |
 
@@ -16,6 +16,10 @@ If the stage is Captured, move the task to **Briefing**. Read `## Briefing notes
 **If an agreed split is recorded under Settled, finish it first.** Do not ask about it again. Follow
 steps 3 to 6 of [section 4](#4-split-it-if-it-is-too-big), adding only the parts and links that are
 missing.
+
+**If the task is a part, read `## Brief` and Settled on its parent before asking anything.** Do not ask again about
+what is settled there. If the part conflicts with it, say so and ask which is right: the plan for the whole changes
+only with the person's yes.
 
 **If the task is a bug, or describes something broken, and Settled has neither its cause nor a best guess
 the person chose, go to section 2 before asking anything.** Do the same if **Still open** says that the
@@ -110,8 +114,9 @@ several small parts to a few large ones.
        itself when no part is open. Recommend this when the parts serve one goal and only the whole shows that
        it works. In Jira, first check what
        [Parents as Epics](../../../reference/tracker-jira.md#parents-as-epics) asks for, only by reading. Say
-       whether the ticket will become an Epic, or stay an ordinary ticket and why. If it is a bug marked with the
-       work type `Bug`, say that an Epic loses that type, and that the ticket still says it is a bug.
+       that the ticket will become an Epic if Jira allows the change and keeps its details, or that it stays an
+       ordinary ticket, and why. If it is a bug marked with the work type `Bug`, say that an Epic loses that
+       type, and that the ticket still says it is a bug.
      - **Drop it:** only the parts remain. Recommend this when each part is useful whether or not the others
        are built.
 
@@ -131,8 +136,9 @@ several small parts to a few large ones.
 3. **If the split task is kept, have the Brief for the whole approved.** Skip this if **Settled** says that it
    is. Write `## Brief` as "The Brief for a parent" in
    [brief-layout.md](../../../reference/brief-layout.md#the-brief-for-a-parent) says, show it, and ask for
-   **Approve**, **Change something** or **Stop for now**, as in [section 6](#6-the-brief-gate). If a change
-   touches the parts or the links, correct the record too. Create no part before the approval. On **Approve**:
+   **Approve**, **Change something** or **Stop for now**, as in [section 6](#6-the-brief-gate). Leave out
+   the sentence about notes for the build: this Brief has none. If a change touches the parts or the links,
+   correct the record too. Create no part before the approval. On **Approve**:
    - in one edit, note the approval and its date under **Settled**, and add `## Parts` with the single line
      `Not all parts are made yet.`;
    - move the split task to **Building**, and use Mark parent. If it cannot be shown as a parent, say why.
@@ -146,7 +152,8 @@ several small parts to a few large ones.
 
    **After a stop, before creating a part that has no key in the record, search all tasks for it,** open and
    closed: it may have been created just before. It has the part's title and names the split task or, if it gets
-   a parent, has that parent under `## Part of`. If you find it, write down its key and add only what is missing below.
+   a parent, has that parent under `## Part of`. If you find it, write down its key and add only what is missing
+   below.
 
    **If the part gets a parent,** the split task or the one that task was a part of, its description has
    `## Part of` with the parent's key from the start. Once the part is made, add its line to the parent's
@@ -168,7 +175,8 @@ several small parts to a few large ones.
    Building. Then look whether it can [close](../parents.md#closing-a-parent) already: this matters only if
    the split was finished late.
 
-Then stop. Each part is continued on its own with `/buildhand:continue`.
+Then stop, unless [parents.md](../parents.md) or [Start](../SKILL.md#start) sent you here to finish the split: then
+go back there. Each part is continued on its own with `/buildhand:continue`.
 
 ## 5. Write the Brief
 

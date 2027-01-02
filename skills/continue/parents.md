@@ -4,19 +4,30 @@ What to do with a parent, and when one of its parts is added, made a separate ta
 "Parents and parts" in [rules.md](../../reference/rules.md#parents-and-parts) says what they are, and holds
 throughout. A parent is made only by [a split](stages/briefing.md#4-split-it-if-it-is-too-big).
 
-Before anything else here, finish what a stop left half done, as in point 1 of
-[Continuing a parent](#continuing-a-parent). "Closing" below always means [Closing a parent](#closing-a-parent).
+Before anything else here, finish [what a stop left half done](#what-a-stop-left-half-done). "Closing" below
+always means [Closing a parent](#closing-a-parent).
+
+## What a stop left half done
+
+Finish it without asking again:
+
+- **A parent's split:** `## Parts` says `Not all parts are made yet.`. Move the parent to Building and use Mark
+  parent, if that is still to be done, then follow steps 4 to 6 of
+  [the split](stages/briefing.md#4-split-it-if-it-is-too-big), adding only what is missing.
+- **Any other split:** a task in Briefing has an agreed split under **Settled**, and a part of it exists already.
+  Finish it as [Briefing](stages/briefing.md#1-enter) says.
+- **A parent's drop:** **Settled** on an open parent says that it is being dropped. Carry on from step 5 of
+  [Dropping a parent](#dropping-a-parent), with the answers noted there.
+
+**It also covers other tasks:** the parts that exist, and every waiting task that the drop says to drop. Until it
+is finished, never list or continue one of them: its links or its stage may still be wrong.
 
 ## Continuing a parent
 
 Never follow a stage's file for a parent: it has nothing to build, check or accept.
 
-1. **Finish what a stop left half done,** without asking again:
-   - `## Parts` says `Not all parts are made yet.`: move the parent to Building and use Mark parent, if that is
-     still to be done, then follow steps 4 to 6 of
-     [the split](stages/briefing.md#4-split-it-if-it-is-too-big), adding only what is missing.
-   - **Settled** says that the parent is being dropped: carry on from step 5 of
-     [Dropping a parent](#dropping-a-parent), with the answers noted there.
+1. Finish [what a stop left half done](#what-a-stop-left-half-done). After a drop, stop. After a split, carry on
+   with point 2.
 2. **Look up every part,** as "Parents and parts" in
    [rules.md](../../reference/rules.md#parents-and-parts) says, and correct the list if it does not match.
 3. If no part is open, follow Closing, and stop.
@@ -36,7 +47,8 @@ to file a task of its own instead.
    If something should wait for the part, or the part for something, check for
    [loops](../../reference/rules.md#loops), through the parent too.
 2. Show the draft, the parent's name, any links, and the line that will be added to the list of parts in the
-   Brief for the whole. **Change nothing before a yes to all of it.**
+   Brief for the whole. [Compare it with the plan for the whole](#the-plan-for-the-whole) too.
+   **Change nothing before a yes to all of it.**
 3. Create the part with the tracker's Create operation, as in step 6 of capture, with `## Part of` and the
    parent's key in its description from the start.
 4. Add its line to `## Parts` and to the list in the Brief, then use Set parent.
@@ -45,7 +57,9 @@ to file a task of its own instead.
 ## Making a part a separate task
 
 1. Say what will change: the part carries on by itself, with its stage, priority and links, and leaves the
-   parent's list. If tasks wait for the parent, name them and say that they will no longer wait for this one.
+   parent's list. If tasks wait for the parent, name them and say that they will no longer wait for this one, or, if
+   another open part waits for it, that they still do, through that part.
+   [Compare it with the plan for the whole](#the-plan-for-the-whole) too.
    **If no other part is open, say that this also closes the parent, and whether as Done or as Dropped.** If
    as Dropped, settle the tasks that wait for the parent, as in
    [Dropping a task](SKILL.md#dropping-a-task). **Change nothing before a yes.**
@@ -56,6 +70,12 @@ to file a task of its own instead.
 
 In this order, so that a stop leaves nothing unclear: take `## Part of` off the part, use Set parent with no
 parent, and take the part's line out of `## Parts` and out of the list in the Brief for the whole.
+
+### The plan for the whole
+
+When a part is added or made a separate task, compare that with the goal, "Left out on purpose" and the checks in
+the Brief for the whole. **If something there no longer fits, propose the new wording under the same yes,** and
+write it together with the change to the list of parts.
 
 ## Dropping a parent
 
@@ -94,6 +114,6 @@ Nobody accepts the whole: the parent closes by itself.
 5. On each task that was waiting for the parent, update the [blocked mark](../../reference/rules.md#the-blocked-mark),
    and post a `[buildhand]` comment that the parent is closed, and either that the task is no longer blocked or
    what it still waits for.
-6. Tell the person that the parent is closed, which parts were dropped, and the checks for the whole, so that
-   they can try them. Say that this is only a reminder: nothing waits for them. If a check fails, offer to
-   capture it as a new task, because a closed parent is not reopened.
+6. Tell the person that the parent is closed, and which parts were dropped. **Only if it closed as Done,** also
+   give the checks for the whole, so that they can try them. Say that this is only a reminder: nothing waits for
+   them. If a check fails, offer to capture it as a new task, because a closed parent is not reopened.

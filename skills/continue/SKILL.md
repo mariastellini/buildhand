@@ -51,6 +51,12 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    [`../capture/SKILL.md`](../capture/SKILL.md#from-a-strangers-issue), and then stop. If comments
    were ignored, say so in one line, with how many and a link.
 
+   **If Settled says `Changing to an Epic`,** finish
+   [Mark parent](../../reference/tracker-jira.md#the-operations) before any check below, and read the ticket again.
+
+   **If the task is covered by something [half done](parents.md#what-a-stop-left-half-done),** say so and finish that
+   first. Look for it among the open tasks. Then read this task again, and carry on if it is still open.
+
 3. **Stop if any of these is true**, and say why in one sentence:
    - it is an original: it has a section `## Moved to`. Give the link to the task's new ticket, and
      offer to continue that one instead. If that ticket has moved on as well, follow its own
@@ -112,13 +118,11 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
 
 ## What is next
 
-**Leave out every parent:** it has nothing to take. Look at each one all the same:
+**Leave out every parent:** it has nothing to take. If none of its parts is among the open tasks, first see
+whether it can [close](parents.md#closing-a-parent).
 
-- **If something was left half done,** because `## Parts` says `Not all parts are made yet.` or **Settled** says
-  that it is being dropped: name it apart from the two lists below, say what is not finished, and offer to
-  [continue](parents.md#continuing-a-parent) it.
-- **Otherwise, if none of its parts is among the open tasks,** first see whether it can
-  [close](parents.md#closing-a-parent).
+**If a stop left something [half done](parents.md#what-a-stop-left-half-done),** leave it and every task it covers
+out of both lists. Name it apart from them, say what is not finished, and offer to finish it.
 
 Search the open tasks for "what is next", and show two lists, both in priority order:
 
