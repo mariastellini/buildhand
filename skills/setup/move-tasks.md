@@ -444,8 +444,9 @@ to try again or to follow [If the move cannot go on](#if-the-move-cannot-go-on).
 1. If the tasks go from Jira to GitHub and **Next step** is 8 or lower, look up again who can read the
    repository. If it says `PUBLIC` or the lookup fails, and **Public copy agreed** is not `yes`, give the
    warning in section 3, say that the tickets already made can be read too, and wait for a clear yes before
-   copying anything more.
-2. On that yes, write `yes` in that row. **Without it, copy nothing more from Jira:**
+   copying anything more. If it is not public and that row says `no`, write `not needed` there: step 8 then
+   copies as usual.
+2. If you had to ask: on that yes, write `yes` in that row. **Without it, copy nothing more from Jira:**
    - **Next step is 5 or lower:** stop here. Offer to go on once the repository is no longer public, or to
      call the move off.
    - **Next step is 6, 7 or 8:** write `no` in that row and go on. Step 8 then closes the originals without

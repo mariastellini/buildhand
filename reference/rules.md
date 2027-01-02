@@ -164,9 +164,10 @@ priority because of a link.
 
 A **blocked task** waits for at least one unfinished task or ticket. It can go through Briefing, but
 not past Ready to build: name what it waits for and stop. **There is no override.** Say so if the
-person asks to build it anyway, and never suggest removing a link as a way around it. The one link
-you may offer to remove is to an issue that is closed but still blocks because of who closed it, as
-the GitHub tracker's file describes.
+person asks to build it anyway, and never suggest removing a link as a way around it. You may
+offer to remove a link in two cases only: to an issue that is closed but still blocks because of who
+closed it, as the GitHub tracker's file describes, and to a ticket that cannot be looked up, once the
+person says it is finished, as [After a move](#after-a-move) describes.
 
 A linked ticket that is not a buildhand task blocks too. The tracker's file says when it counts as
 finished. Name it, and say that it is not a buildhand task. Never change, move or comment on it, and
@@ -223,7 +224,8 @@ and note it as in [Removing a link](#removing-a-link).
 **A closed original is not finished work.** Another project's task can still wait for one. Before counting a
 closed ticket as finished, look whether its description has a section `## Moved to`; on GitHub, only if a
 trusted person opened it. If it has, what counts is the ticket it links to, and so on. If you cannot look that
-up, it still blocks: ask the person.
+up, it still blocks: ask the person. On their word that the work is finished, take the line out and note it in
+the same way.
 
 ## Tasks that have moved
 

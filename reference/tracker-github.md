@@ -131,7 +131,8 @@ opened it nor the one who closed it has write access now, so buildhand cannot te
 finished. **Offer to take its line out of `## Blocked by`,** and do it only on the person's yes.
 
 If A is closed because its task moved, it still blocks, as "After a move" in
-[rules.md](rules.md#after-a-move) says. **Never offer to take out the line of an original.**
+[rules.md](rules.md#after-a-move) says. **Never offer to take out the line of an original,** unless its new
+ticket cannot be looked up and the person says the work is finished.
 
 **Unlink.** To record that A no longer blocks B, take the line `- #A` out of `## Blocked by` in B's
 description, using Edit description. Take out a line with a full link, left by a move, in the same way. If it

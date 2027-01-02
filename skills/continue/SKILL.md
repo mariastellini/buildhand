@@ -30,10 +30,11 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    **The key may be from before a move.** Look for a ticket with that key in the tracker in use. Also search
    the tasks, open and closed, for one with any link under `## Moved from` that has that key as its whole
    last part: a link ending in `/112` does not match `12`.
-   - **Only a ticket with that key,** or the link leads to that same ticket: go on with step 2, whoever
-     opened it. Step 3 leads from an original to its new ticket.
-   - **Only a task with such a link:** say its new key, and carry on with it.
-   - **Both, or more than one such task:** ask which, and give the link to each.
+   - **Only a ticket with that key:** go on with step 2, whoever opened it. Step 3 leads from an original to
+     its new ticket.
+   - **Only one task with such a link,** and no ticket with that key except the one the link leads to: say the
+     task's new key, and carry on with that task.
+   - **Two different tickets, or more than one such task:** ask which, and give the link to each.
    - **Neither:** say so and stop. No task here has or had that key. If it was finished or dropped before a
      move, it stayed in the old tracker. Never pick another task instead.
 
