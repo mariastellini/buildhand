@@ -119,7 +119,8 @@ several small parts to a few large ones.
    same three parts as a [captured bug](../../capture/SKILL.md#steps).
    Copy the cause, or the chosen best guess marked as unconfirmed, and how to make the problem happen to
    **Settled** in the `## Briefing notes` of each part it applies to, as part of creating it.
-   Add its key to the record as soon as it is created.
+   Add its key to the record as soon as it is created. A part that
+   already has a key or a link there exists: never make it again.
 4. Link parts that depend on each other with the Link operation, and add the other links that were
    agreed. Once a waiting task has its new links, remove its link to the original, with the split as the
    reason.

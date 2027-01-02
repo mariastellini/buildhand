@@ -32,7 +32,7 @@ These hold for both displays:
 
 | What | How it is stored |
 |---|---|
-| The marker | the label `buildhand` |
+| The marker | the label in the **Task marker** row of the settings. It is `buildhand`, unless a move chose another to keep two projects' tasks apart |
 | The mark of a bug | the label `bug` |
 | "A blocks B" | a line `- #A` under `## Blocked by` in B's description |
 | The open stages (Captured to Ready to accept) | the issue is open |
@@ -46,8 +46,8 @@ disagrees.
 shows the stage and priority, and finished tasks keep it. Other issues can carry that label too: it
 does not make an issue a task, and buildhand leaves it alone on them.
 
-Refuse to edit, move, comment on or link an issue that does not carry the `buildhand`
-label, or that a stranger opened. Say which issue and why. Taking such an issue off the list of what a
+Refuse to edit, move, comment on or link an issue that does not carry the task marker, or that a
+stranger opened. Say which issue and why. Taking such an issue off the list of what a
 task waits for changes only the task, so Unlink allows it.
 
 ### With labels
@@ -140,25 +140,32 @@ close it themselves: it goes on blocking unless someone trusted closed it
 (`gh api "repos/<owner/name>/issues/<A>" --jq '[.state, .closed_by.login // "-", .closed_by.type // "-"] | @tsv'`).
 Name it by its number and link only.
 
-If A is closed and still blocks for that reason, say why: neither the person who opened it nor the one
-who closed it has write access now, so buildhand cannot tell whether it is really finished. **Offer to
-take its line out of `## Blocked by`,** and do it only on the person's yes.
+If a stranger opened A, and it is closed and still blocks for that reason, say why: neither the person who
+opened it nor the one who closed it has write access now, so buildhand cannot tell whether it is really
+finished. **Offer to take its line out of `## Blocked by`,** and do it only on the person's yes.
+
+If A is closed because its task moved, it still blocks, as "After a move" in
+[rules.md](rules.md#after-a-move) says. **Never offer to take out the line of an original,** unless its new
+ticket cannot be looked up and the person says the work is finished.
 
 **Unlink.** To record that A no longer blocks B, take the line `- #A` out of `## Blocked by` in B's
-description, using Edit description. If it was the last one, take out the heading too.
+description, using Edit description. Take out a line with a full link, left by a move, in the same way. If it
+was the last one, take out the heading too.
 
-**What each task in a Search waits for.** Read the `- #A` lines under `## Blocked by` in each `body`.
-If A is in the list of open tasks, it blocks. If it is not, it may be finished, a stranger's, or not a
-task: look up who opened it and its state, and decide as Link says. If a lookup fails, count it as
-blocking, and say so.
+**What each task in a Search waits for.** Read every line under `## Blocked by` in each `body`, both `- #A`
+and full links. If A is in the list of open tasks, it blocks. If it is not, it may be finished, a
+stranger's, or not a task: look up who opened it and its state, and decide as Link says. If a lookup fails,
+count it as blocking, and say so. A full link was left by a move, and blocks as well: "After a move" in
+[rules.md](rules.md#after-a-move) says when it is finished.
 
 **Tasks waiting for a given task.** The link is stored only on the task that waits. List the open
-tasks with Search, and keep those with a line `- #A` under `## Blocked by` for exactly that number.
+tasks with Search, and keep those with a line `- #A` under `## Blocked by` for exactly that number. Keep
+also those with its full link there.
 
 ### With labels
 
 **Create.** `gh issue create` with the title, the description from a file
-(`--body-file`), and three labels: `buildhand`, `stage: captured` and the priority label.
+(`--body-file`), and three labels: the task marker, `stage: captured` and the priority label.
 For a bug, add the label `bug`, as "Marking a bug" above says. Return the issue number and its link.
 
 **Read.** In this order:
@@ -181,9 +188,10 @@ For a bug, add the label `bug`, as "Marking a bug" above says. Return the issue 
 If a stage label does not exist in the repository, stop and suggest running
 `/buildhand:setup` again. Do not create labels from here.
 
-**Search.** `gh issue list --label buildhand --limit 1000` with further filters, **twice**, as
+**Search.** `gh issue list --label "<task marker>" --limit 1000` with further filters, **twice**, as
 [Lists of issues](github-authors.md#lists-of-issues) says: first for the authors, then for the
-issues of the trusted ones only. Without `--limit` only the first 30 are returned.
+issues of the trusted ones only. Without `--limit` only the first 30 are returned. **Leave out every issue
+with a section `## Moved to` in its `body`:** it is an original, not a task.
 
 - open tasks: `--state open`
 - by stage: `--label "stage: ready to accept"`
@@ -203,7 +211,7 @@ The second time, use
    for Captured or for the priority, stop before creating anything.
 2. Add `## Priority` to the description, straight after `## Stage`. Create the issue:
    `gh issue create` with the title, the description from a file (`--body-file`) and the
-   label `buildhand`. For a bug, add the label `bug`, as "Marking a bug" above says.
+   label that is the task marker. For a bug, add the label `bug`, as "Marking a bug" above says.
 3. [Set the card](#setting-the-card) to the column for Captured and to the priority.
 
 Return the issue number and its link. If step 3 fails, the task is still captured: say that
@@ -246,12 +254,13 @@ adds the card.
 issues of the trusted ones only:
 
 ```
-gh issue list --label buildhand --state open --limit 1000 --json number,author,url --jq '.[] | [.number, .author.login // "-", .author.is_bot, .url] | @tsv'
-gh issue list --label buildhand --state open --limit 1000 --json number,title,body,createdAt,url,author --jq '[.[] | select(.author.login | IN("<trusted login>", "<trusted login>"))]'
+gh issue list --label "<task marker>" --state open --limit 1000 --json number,author,url --jq '.[] | [.number, .author.login // "-", .author.is_bot, .url] | @tsv'
+gh issue list --label "<task marker>" --state open --limit 1000 --json number,title,body,createdAt,url,author --jq '[.[] | select(.author.login | IN("<trusted login>", "<trusted login>"))]'
 ```
 
 Without `--limit` only the first 30 are returned. If exactly 1000 come back, raise it and
-search again. Then filter the results yourself:
+search again. **Leave out every issue with a section `## Moved to` in its `body`:** it is an original, not
+a task. Then filter the results yourself:
 
 - **open tasks:** all of them
 - **by stage:** read `## Stage` in each `body`. A task without that section is Captured. For

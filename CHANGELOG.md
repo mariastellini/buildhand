@@ -14,6 +14,9 @@ What changed in each version of buildhand, newest first. The README says
   you choose: wait for more detail, drop it, or go ahead on a best guess.
 - Ask what is next, and bugs are marked. You can also ask for only the bugs. Priority alone still sets the
   order, and tasks filed before this count as ideas until you say that one is a bug.
+- Setup can move your open tasks from GitHub Issues to Jira, from Jira to GitHub Issues, or from one
+  Jira project to another. Each gets a new ticket with the same stage, priority and pull request, a bug
+  stays a bug, and the original is closed with a link. Finished and dropped tasks stay in the old tracker.
 
 ## 0.2.0
 

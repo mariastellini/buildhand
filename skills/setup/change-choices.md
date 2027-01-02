@@ -6,41 +6,50 @@ before fixing anything else that is missing.
 
 **Checks 1 to 4 of the checklist come first.** git, the GitHub sign-in and the repository have to
 work, with issues switched on, or the Jira connector there and the recorded project readable. If
-not, ask no choices and resume no switch: go back to [`SKILL.md`](SKILL.md).
+only the recorded tracker cannot be reached, follow [When the old tracker cannot be
+reached](move-tasks.md#when-the-old-tracker-cannot-be-reached), unless a move is unfinished: then go to
+section 1, which sends you on to finish it. If anything else does not work, ask no
+choices and resume no switch: go back to [`SKILL.md`](SKILL.md).
 
 Most choices are only a line in `docs/buildhand.md`. A few decide how tasks are shown or
-found, so changing one also means updating every open task. That is a **switch**.
+found, so changing one also means updating every open task. That is a **switch**. Changing where
+tasks are kept gives each one a new ticket in the new place. That is a **move**, and
+[`move-tasks.md`](move-tasks.md) has its steps.
 
-These rules hold throughout:
+These rules hold throughout. A move has its own beside them:
 
 - **Nothing is changed before the person says yes** to a list of everything that will
   change: no file, no task, no board.
 - **Only open tasks that carry the task marker are updated.** On GitHub, an issue a stranger
-  opened is not a task, even with the label `buildhand`: leave it as it is, and say how many
+  opened is not a task, even with buildhand's label: leave it as it is, and say how many
   there are. Finished and dropped tasks stay exactly as they are, with one exception: if the
   person chooses to take buildhand's cards off a board left behind, theirs come off too. Every
   ticket that is not buildhand's stays as it is.
-- **A switch that has started is finished before anything else.** Until then no task can be
+- **A switch or a move that has started is finished before anything else.** Until then no task can be
   filed or continued.
-- **The tracker cannot be changed here:** not from GitHub Issues to Jira or back, and not to
-  another repository or Jira project. If the person asks, say so.
+- **Tasks on GitHub stay in the repository that holds the code.** Moving them to another repository
+  is not possible. If the person asks, say so.
 
 ## 1. Look for something unfinished
 
 Look in `docs/buildhand.md`, in this order:
 
-1. **A section `## Unfinished switch`:** say that an earlier switch stopped part-way, from
+1. **A section `## Unfinished switch` with a row Kind that says `move`:** a move stopped part-way. Ask
+   no choices. Finish it with section 5 of [`move-tasks.md`](move-tasks.md#5-finish-a-move-that-stopped).
+2. **Any other section `## Unfinished switch`:** say that an earlier switch stopped part-way, from
    what to what, and that it has to be finished first. Ask no choices. Go to
    [section 5](#5-finish-a-switch-that-stopped).
-2. **No such section, but a row Board setup:** setting up the board stopped part-way. Finish
+3. **No such section, but a row Board setup:** setting up the board stopped part-way. Finish
    it with steps 1 and 5 of [`github-board.md`](github-board.md). If it cannot be finished (the
    permission is not given, or the board is gone, closed or cannot be changed), or the person
    would rather not, go to section 2 **with the row still in place**, and say that no task can be
-   filed or continued until the board is finished or they change to another board or to labels.
-3. **Neither:** go to section 2.
+   filed or continued until the board is finished, they change to another board or to labels, or the
+   tasks move to Jira.
+4. **Neither:** go to section 2.
 
-After finishing something, say so, and ask whether they also want to go through the choices
-now. On a yes go to section 2. Otherwise go back to setup.
+After finishing a move, follow [After a move](SKILL.md#after-a-move) instead of what comes next here. After
+finishing anything else, say so, and ask whether they also want to go through the choices now. On a yes go to
+section 2. Otherwise go back to setup.
 
 ## 2. Go through every choice
 
@@ -51,6 +60,8 @@ the display in use. Write nothing yet.
 
 | Choice | Applies to | Setting in `docs/buildhand.md` | If it changes |
 |---|---|---|---|
+| Where tasks are kept: GitHub Issues or Jira | every project | Tracker | a move |
+| Which Jira project | Jira | Site, Site id (`cloudId`), Project key | a move |
 | Labels or a project board | GitHub Issues | Stages and priorities shown with | a switch |
 | Which board | a board | Board owner, Board number, Board link | a switch |
 | How the board's columns match the stages | a board | Stage field, Stage map | a new match |
@@ -72,6 +83,10 @@ Notes on single choices:
 
 - **An answer that was never given** (still in angle brackets, or "not yet decided"): show it as
   not decided, and offer to settle it now or leave it.
+- **Where tasks are kept, and which Jira project.** Describe the two trackers as in step 4 of
+  [`SKILL.md`](SKILL.md). If either answer changes, settle the new place and what moves with sections 1
+  and 2 of [`move-tasks.md`](move-tasks.md) now. Then skip the other choices about the display, the
+  board, the maps and the marker, which were settled there, and go on with how the project is run.
 - **Labels or a project board.** With no such setting, the current answer is labels. Describe
   the two as in step 5a of [`SKILL.md`](SKILL.md). If they change to a board, go through
   steps 1 to 4 of [`github-board.md`](github-board.md) now, which settle which board and both
@@ -119,6 +134,9 @@ Do not offer to take cards off a board that is gone, closed or cannot be changed
 person: it is left as it is.
 
 ## 3. Say what will change, and get one yes
+
+**If the tasks move,** use section 3 of [`move-tasks.md`](move-tasks.md#3-say-what-will-move-and-get-one-yes)
+instead of this one. It sends you back here for single points.
 
 **If every answer was kept,** say that nothing changes, change nothing, and go back to setup. If
 the **Board setup** row is there, say again that tasks stay blocked until the board is finished.
@@ -182,9 +200,9 @@ open task. As soon as B, C, D or E is finished, write the letter of the next one
 step** row.
 
 At the start of each step, search for the open tasks again. On GitHub that is every open issue
-with the label `buildhand` that the owner or a collaborator opened, whatever the display, found
-as [Lists of issues](../../reference/github-authors.md#lists-of-issues) says, except one whose
-`## Stage` says Done or Dropped. In Jira, leave out the same ones, and search by the **Find
+with the task marker that the owner or a collaborator opened, whatever the display, found
+as [Lists of issues](../../reference/github-authors.md#lists-of-issues) says, except an original and one
+whose `## Stage` says Done or Dropped. In Jira, leave out the same ones, and search by the **Find
 tickets by** row if the record has one, otherwise by the marker. Never include a ticket without
 `## Stage` that carries only a new marker: it is not buildhand's. On GitHub, if the lookup of an
 author fails, stop and leave the section in place: running setup again carries on from there.
@@ -291,7 +309,7 @@ right. If one cannot be made right, stop, say which and why, and leave the secti
 Check each item before removing it, and skip what is already gone.
 
 - **From labels:** on each open task, take off the stage and priority labels it carries, and
-  only those: `gh issue edit <number> --remove-label "<label>"`. Keep `buildhand` and every other
+  only those: `gh issue edit <number> --remove-label "<label>"`. Keep the task marker and every other
   label. That includes `bug`. Do not delete the labels from the repository: finished tasks still carry them.
 - **To labels:** remove the `## Priority` section from each open task. The label holds the
   priority from now on, and the section would go out of date.
@@ -334,7 +352,8 @@ choices again.
 
 ## If the new choice cannot be used
 
-This is for a switch that stops for a reason that running it again will not change:
+This is for a switch that stops for a reason that running it again will not change. For a move, follow
+[If the move cannot go on](move-tasks.md#if-the-move-cannot-go-on) instead.
 
 - GitHub refuses to create the board, the new board is gone, closed or cannot be changed, or the
   person does not give the permission for boards;
@@ -364,7 +383,7 @@ cards, say so, do the rest of step E, and go on to step F.
 
 ## Taking cards off a board
 
-This takes off only the cards of issues in this repository that carry the label `buildhand` and
+This takes off only the cards of issues in this repository that carry the task marker and
 that the owner or a collaborator opened. It changes no issue. List those issues, open and
 closed, with their cards:
 
@@ -372,7 +391,7 @@ closed, with their cards:
 gh api graphql --paginate -f owner='<repository owner>' -f name='<repository name>' -f query='
 query($owner: String!, $name: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
-    issues(first: 50, after: $endCursor, labels: ["buildhand"]) {
+    issues(first: 50, after: $endCursor, labels: ["<task marker>"]) {
       pageInfo { hasNextPage endCursor }
       nodes {
         number state author { login __typename }
@@ -390,7 +409,7 @@ trusted?](../../reference/github-authors.md#is-this-person-trusted) says, with `
 the type, and say how many cards stay for that reason. **If a lookup fails,** do not count that
 person as a stranger here: stop, take off no cards, and leave the `## Unfinished switch` section in
 place. Running setup again carries on from there. Of the rest, keep only the cards whose
-`project` has both the owner and the number in the **Old board** row, and make sure that is not
+`project` has both the owner and the number in the **Old board** row of the record, and make sure that is not
 the board now in use. Take each off:
 
 ```

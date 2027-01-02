@@ -29,7 +29,19 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    does not carry the task marker or its stage is already Done or Dropped. If they say that it is really
    a bug, or an idea after all, go to
    [Changing whether a task is a bug](#changing-whether-a-task-is-a-bug) after step 2, whatever its
-   stage, unless it does not carry the task marker.
+   stage, unless it does not carry the task marker or is an original.
+
+   **The key may be from before a move.** Look for a ticket with that key in the tracker in use. Also search
+   the tasks, open and closed, for one with any link under `## Moved from` that has that key as its whole
+   last part: a link ending in `/112` does not match `12`. In Jira, a bare number is the old GitHub number if
+   a task moved from it. If it could also be a key in the project, ask.
+   - **Only a ticket with that key:** go on with step 2, whoever opened it. Step 3 leads from an original to
+     its new ticket.
+   - **Only one task with such a link,** and no ticket with that key except the one the link leads to: say the
+     task's new key, and carry on with that task.
+   - **Two different tickets, or more than one such task:** ask which, and give the link to each.
+   - **Neither:** say so and stop. No task here has or had that key. If it was finished or dropped before a
+     move, it stayed in the old tracker. Never pick another task instead.
 
 2. **Read the ticket** with the tracker's Read operation, including recent comments. On GitHub this
    starts with who opened the issue. **If it was a stranger, go no further,** whatever its label or
@@ -38,6 +50,9 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    were ignored, say so in one line, with how many and a link.
 
 3. **Stop if any of these is true**, and say why in one sentence:
+   - it is an original: it has a section `## Moved to`. Give the link to the task's new ticket, and
+     offer to continue that one instead. If that ticket has moved on as well, follow its own
+     `## Moved to`;
    - the ticket does not carry the task marker;
    - it has no priority (send it back through `/buildhand:capture`);
    - its stage is Done or Dropped;
