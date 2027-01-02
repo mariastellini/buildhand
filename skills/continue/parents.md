@@ -61,21 +61,27 @@ to file a task of its own instead.
    another open part waits for it, that they still do, through that part.
    [Compare it with the plan for the whole](#the-plan-for-the-whole) too.
    **If no other part is open, say that this also closes the parent, and whether as Done or as Dropped.** If
-   as Dropped, settle the tasks that wait for the parent, as in
+   as Done, name the waiting tasks that this frees. If as Dropped, settle the tasks that wait for the parent, as in
    [Dropping a task](SKILL.md#dropping-a-task). **Change nothing before a yes.**
 2. [Take it out of the parent](#taking-a-part-out-of-its-parent).
 3. Post a `[buildhand]` comment on both, and follow Closing.
 
 ### Taking a part out of its parent
 
+**If the part has no Brief of its own and is not being dropped or split,** first copy the parent's settled points
+into it, as step 4 of [the split](stages/briefing.md#4-split-it-if-it-is-too-big) says.
+
 In this order, so that a stop leaves nothing unclear: take `## Part of` off the part, use Set parent with no
 parent, and take the part's line out of `## Parts` and out of the list in the Brief for the whole.
 
 ### The plan for the whole
 
-When a part is added or made a separate task, compare that with the goal, "Left out on purpose" and the checks in
-the Brief for the whole. **If something there no longer fits, propose the new wording under the same yes,** and
-write it together with the change to the list of parts.
+When a part is added or made a separate task, or its Briefing changes the plan, compare that with the goal,
+"Left out on purpose" and the checks in the Brief for the whole. **If something there no longer fits, propose the
+new wording under the same yes,** and write it together with the change to the list of parts.
+
+**Do the same with every line under Settled that no longer fits,** on the parent, in that same edit, and on its open
+parts. Never change the record of the agreed split, or any other line that these instructions look for there.
 
 ## Dropping a parent
 
@@ -109,11 +115,14 @@ Nobody accepts the whole: the parent closes by itself.
    none is left. If it is Dropped and tasks still wait for it, settle those with the person first, as
    in [Dropping a task](SKILL.md#dropping-a-task).
 3. Write `## Closing note` on the parent: each part and whether it was finished or dropped, with the dropped
-   ones named, and, if it closes as Done, the checks for the whole, copied from its Brief.
+   ones named, and, if it closes as Done, the checks for the whole, copied from its Brief. **Copy every check, and
+   mark each one that cannot be tried,** naming the task it needs: a part that was dropped, or one that was made a
+   separate task and is not Done.
 4. Move the parent to that stage, and post a `[buildhand]` comment.
 5. On each task that was waiting for the parent, update the [blocked mark](../../reference/rules.md#the-blocked-mark),
    and post a `[buildhand]` comment that the parent is closed, and either that the task is no longer blocked or
    what it still waits for.
 6. Tell the person that the parent is closed, and which parts were dropped. **Only if it closed as Done,** also
-   give the checks for the whole, so that they can try them. Say that this is only a reminder: nothing waits for
-   them. If a check fails, offer to capture it as a new task, because a closed parent is not reopened.
+   give the checks as they are in the closing note, marks included, so that they can try them. Say that this is only
+   a reminder: nothing waits for them. If a check that can be tried fails, offer to capture it as a new task,
+   because a closed parent is not reopened. **Never offer that for a marked one.**

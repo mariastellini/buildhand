@@ -168,8 +168,8 @@ The person can stop at any time. When a session ends with the ticket changed, po
 **If the task is a parent,** follow [Dropping a parent](parents.md#dropping-a-parent) instead.
 
 **If it is a part, and no other part of its parent will stay open,** say before asking for the yes that the
-drop also closes the parent, and whether as Done or as Dropped. If as Dropped, ask in step 1 about the tasks
-waiting for the parent too.
+drop also closes the parent, and whether as Done or as Dropped. If as Done, name the waiting
+tasks that this frees. If as Dropped, ask in step 1 about the tasks waiting for the parent too.
 
 If the person says to drop a task:
 

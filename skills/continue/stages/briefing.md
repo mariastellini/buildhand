@@ -19,7 +19,7 @@ missing.
 
 **If the task is a part, read `## Brief` and Settled on its parent before asking anything.** Do not ask again about
 what is settled there. If the part conflicts with it, say so and ask which is right: the plan for the whole changes
-only with the person's yes.
+only with the person's yes, as [parents.md](../parents.md#the-plan-for-the-whole) says.
 
 **If the task is a bug, or describes something broken, and Settled has neither its cause nor a best guess
 the person chose, go to section 2 before asking anything.** Do the same if **Still open** says that the
@@ -145,8 +145,10 @@ several small parts to a few large ones.
 4. Create each part with the tracker's Create operation, at the same priority, with a body
    that names the split task, and the split task's kind under `## Kind`. For a bug, the body has the
    same three parts as a [captured bug](../../capture/SKILL.md#steps).
-   Copy the cause, or the chosen best guess marked as unconfirmed, and how to make the problem happen to
-   **Settled** in the `## Briefing notes` of each part it applies to, as part of creating it.
+   Copy every settled point to **Settled** in the `## Briefing notes` of each part it applies to, as part of
+   creating it. For a bug, that includes the cause, or the chosen best guess marked as unconfirmed, and how to make
+   the problem happen. **Leave out what is only about the ticket itself,** such as the record of a split, a link or
+   a change to an Epic.
    Add its key to the record as soon as it is created. A part that
    already has a key or a link there exists: never make it again.
 
