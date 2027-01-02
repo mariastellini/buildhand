@@ -276,25 +276,30 @@ already has. Several stages may share one status: the exact stage is always writ
 
 ## Finding Jira's flag
 
-This only reads the project. Call `getJiraIssue` with `includeEditableFields` on one of its tickets, of
-the work type buildhand's tasks have, and look for the field called "Flagged", which takes a list of
-options.
+This only reads the project. Look for the field called "Flagged", for the work type buildhand's tasks
+have. Ask in this order, and stop at the first real answer:
 
-| What you find | Record as **Blocked flag** |
+1. **What can be edited.** Call `getJiraIssue` with `includeEditableFields` on a ticket of that work type.
+   **An answer without any editable fields means that you could not tell,** never that the field is not
+   offered: go on to 2. Do the same if there is no such ticket.
+2. **What the work type has.** With the connector's `executeRead`, get the work type's id from
+   `listJiraProjectIssueTypesMetadata`, then its fields from `getJiraIssueTypeMetaWithFields`, with
+   `requiredFieldsOnly: false` and `maxResults: 200`. Fetch every page. This list is for creating a
+   ticket, so it does not prove what can be edited: if a flag is refused later, the mark's own rule covers it.
+
+| The answer | Record as **Blocked flag** |
 |---|---|
-| The field is offered | its id and its option, such as field `customfield_10021`, option `Impediment` |
-| The site has the field, but it is not offered | `none: not on the edit screen` |
-| The site has no such field | `none: no flag on this site` |
-
-To tell the last two apart, use the connector's `discover` tool to find one that lists the site's
-fields. If the project has no such ticket yet, leave a recorded value as it is. With none recorded, leave
-the row out, and say that running setup again once there is a task will settle it.
+| Flagged is listed | its id and its option, such as field `customfield_10021`, option `Impediment` |
+| 1 lists fields, but not Flagged | `none: not on the edit screen` |
+| 2 lists fields, but not Flagged | `none: not offered for this work type` |
+| Neither lists any fields | nothing: leave the row as it is, or out if there is none, and say that you could not tell |
 
 If that differs from the row, or the row is missing or still in angle brackets, say what you found, and
-write the row on a yes, or with the other settings in step 8 if the file does not
-exist yet. If the field is not on the edit screen, say that a Jira administrator has to add "Flagged" to
-the edit screen of the project, and that running setup again then picks it up. Until then
-blocked tasks are not flagged, and everything else works.
+write the row on a yes, or with the other settings in step 8 if the file does not exist yet.
+
+If it is `none`, say that the flag does not seem to be offered for that work type, that a Jira
+administrator can add "Flagged" to the project's edit screen, and that running setup again then picks it
+up. Until then blocked tasks are not flagged, and everything else works.
 
 ## 3. Finish
 

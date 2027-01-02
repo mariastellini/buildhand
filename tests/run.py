@@ -988,10 +988,13 @@ BLOCKED_MARK_SENTENCES = [
      "**Correct the marks,** if `docs/buildhand.md` already named a tracker when this run started."),
     ("setup takes marks off closed tasks", SETUP, BLOCKED_STEP, "Then take marks off closed tasks."),
     ("finding the flag changes nothing in Jira", SETUP, "## Finding Jira's flag", "This only reads the project."),
-    ("setup finds out why the flag is not offered", SETUP, "## Finding Jira's flag",
-     "To tell the last two apart, use the connector's `discover` tool to find one that lists the site's fields."),
-    ("a recorded flag survives an empty project", SETUP, "## Finding Jira's flag",
-     "If the project has no such ticket yet, leave a recorded value as it is."),
+    ("no answer about the flag is not taken for a no", SETUP, "## Finding Jira's flag",
+     "**An answer without any editable fields means that you could not tell,** never that the field is not offered: go on to 2."),
+    ("a project without a ticket uses the fallback", SETUP, "## Finding Jira's flag", "Do the same if there is no such ticket."),
+    ("setup falls back to the work type's fields", SETUP, "## Finding Jira's flag",
+     "**What the work type has.** With the connector's `executeRead`, get the work type's id from `listJiraProjectIssueTypesMetadata`, then its fields from `getJiraIssueTypeMetaWithFields`, with `requiredFieldsOnly: false` and `maxResults: 200`. Fetch every page."),
+    ("the fallback is not taken for proof", SETUP, "## Finding Jira's flag",
+     "This list is for creating a ticket, so it does not prove what can be edited:"),
     ("the board check leaves the label to its own step", BOARD, "## 5. Check a board that is already recorded",
      "A missing label `blocked`, or cards that do not show labels, are not listed here: step 5c of [`SKILL.md`](SKILL.md) settles them."),
     ("the README says the mark can be wrong for a while", "README.md", "## When one task waits for another",
@@ -1084,9 +1087,7 @@ BLOCKED_MARK_SENTENCES = [
      "**Jira,** if a flag field is recorded: the marker's filter with `AND statusCategory = Done AND cf[<number in the field's id>] is not EMPTY`."),
     ("setup clears only buildhand's flags", SETUP, BLOCKED_STEP, "Only flags with buildhand's note come off."),
     ("setup looks for the flag among the fields that can be edited", SETUP, "## Finding Jira's flag",
-     'Call `getJiraIssue` with `includeEditableFields` on one of its tickets, of the work type buildhand\'s tasks have, and look for the field called "Flagged", which takes a list of options.'),
-    ("an empty project leaves no placeholder", SETUP, "## Finding Jira's flag",
-     "With none recorded, leave the row out, and say that running setup again once there is a task will settle it."),
+     "**What can be edited.** Call `getJiraIssue` with `includeEditableFields` on a ticket of that work type."),
     ("the setting for the flag is kept up to date", SETUP, "## Finding Jira's flag",
      "If that differs from the row, or the row is missing or still in angle brackets, say what you found, and write the row on a yes,"),
     ("a changed marker checks the flag again", CHOICES, "## 2. Go through every choice",
@@ -1108,8 +1109,8 @@ BLOCKED_MARK_SENTENCES = [
      "**To labels:** read the repository's labels and create those of the twelve that are missing,"),
     ("setup corrects the marks", SETUP, BLOCKED_STEP,
      "Otherwise list the open tasks with Search, use Mark blocked on each, and say in one line which were corrected."),
-    ("setup says what an administrator has to do", SETUP, "## Finding Jira's flag",
-     'If the field is not on the edit screen, say that a Jira administrator has to add "Flagged" to the edit screen of the project, and that running setup again then picks it up.'),
+    ("setup says what an administrator can do", SETUP, "## Finding Jira's flag",
+     'If it is `none`, say that the flag does not seem to be offered for that work type, that a Jira administrator can add "Flagged" to the project\'s edit screen, and that running setup again then picks it up.'),
     ("closing a stuck task takes off its mark", CHOICES, "## 3. Say what will change, and get one yes",
      "First take off each one's blocked mark with Mark blocked."),
 ]
@@ -1166,10 +1167,12 @@ def check_blocked_mark():
     jira = dict(table(section(read("skills/setup/starter/buildhand.md"), "### Jira"), "Setting", "Value"))
     check("option `" in jira.get("Blocked flag", "") and "`none: <why>`" in jira.get("Blocked flag", ""),
           "the settings starter has a place for Jira's flag, or for why there is none")
-    found = dict(table(section(read(SETUP), "## Finding Jira's flag"), "What you find", "Record as **Blocked flag**"))
-    check("customfield_" in found.get("The field is offered", "")
-          and found.get("The site has the field, but it is not offered") == "`none: not on the edit screen`"
-          and found.get("The site has no such field") == "`none: no flag on this site`",
+    found = dict(table(section(read(SETUP), "## Finding Jira's flag"), "The answer", "Record as **Blocked flag**"))
+    check(len(found) == 4 and "customfield_" in found.get("Flagged is listed", "")
+          and found.get("1 lists fields, but not Flagged") == "`none: not on the edit screen`"
+          and found.get("2 lists fields, but not Flagged") == "`none: not offered for this work type`"
+          and found.get("Neither lists any fields") == "nothing: leave the row as it is, or out if there is none, "
+                                                       "and say that you could not tell",
           "setup records the flag's field, or why there is none")
     labels = read(SETUP).partition("*Labels.*")[2].partition("*A project board.*")[0]
     check("`blocked`" in labels, "setup creates the label with the others")
