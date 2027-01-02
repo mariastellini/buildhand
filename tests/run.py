@@ -2361,6 +2361,8 @@ DESCRIPTION_SENTENCES = [
      "Briefing asks with the description, and adds the answer on the ticket as a last line, `**May replace the other file:** yes` or `no`."),
     ("the builder leaves another file alone without a yes", DESCRIPTION, WRITING,
      "Without a yes, the builder leaves the file alone and says so."),
+    ("new wording is kept when the file is left alone", STAGE_FILES + "acceptance.md", "## 6. Merge and close out",
+     "If the builder left [another file](../../../reference/project-description.md#writing-the-file) in place of the project description, put the Brief's new wording on the ticket, as described there."),
     ("an empty project can be described", DESCRIPTION, "# The project description",
      "While nothing is built yet, it says what the project is meant to be, in the person's words: that is not a plan."),
     ("new wording never starts from the change's own version", DESCRIPTION, PUTTING,

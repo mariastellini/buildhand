@@ -102,6 +102,9 @@ On **Accept**:
    Accepted on <date>, at commit <short id>. Merged on <date>.
    ```
 
+   If the builder left [another file](../../../reference/project-description.md#writing-the-file) in place of the
+   project description, put the Brief's new wording on the ticket, as described there.
+
 4. Move the task to **Done**.
 5. Tidy up: update the base branch in the main checkout if it has no uncommitted changes
    (otherwise say it needs updating), and remove the task's working copy and local branch. If

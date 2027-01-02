@@ -82,7 +82,8 @@ Use the layout of [the starter](../skills/setup/starter/project-description.md).
 **If a file is there that holds anything else, never overwrite it without a yes that names what would be lost.**
 Setup asks before it writes. Briefing asks with the description, and adds the answer on the ticket as a last line,
 `**May replace the other file:** yes` or `no`. That line never goes into the file. Without a yes, the builder leaves the
-file alone and says so.
+file alone and says so. There is then no file in the change to compare, and a Brief's new wording goes into
+`## Project description` on the ticket once the task is merged.
 
 If `CLAUDE.md` has a list "Read these
 first" without a line for the description, add the one from
