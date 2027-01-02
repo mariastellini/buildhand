@@ -188,9 +188,10 @@ running `/buildhand:setup` again, which adds it.
 ## Dependencies
 
 A **dependency** means that one task cannot be built until another task or ticket is finished. A
-task is finished when it is Done or Dropped. The dependency is recorded as a link, "A blocks B", and
-B waits for A. Deciding the order of the work stays with the person: never reorder tasks or change a
-priority because of a link.
+task is finished when it is Done or Dropped. The tracker's file says how to tell, and decides when
+someone closed the ticket by hand. The dependency is recorded as a link, "A blocks B", and B waits for A.
+Deciding the order of the work stays with the person: never reorder tasks or change a priority because of
+a link.
 
 A **blocked task** waits for at least one unfinished task or ticket. It can go through Briefing, but
 not past Ready to build: name what it waits for and stop. **There is no override.** Say so if the

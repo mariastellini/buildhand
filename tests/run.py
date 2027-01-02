@@ -1220,6 +1220,8 @@ BRIEFING = STAGE_FILES + "briefing.md"
 SPLIT = "## 4. Split it if it is too big"
 BUILDER = "skills/continue/builder-brief.md"
 DEPENDENCY_SENTENCES = [
+    ("the tracker's file decides when a ticket closed by hand is finished", RULES, "## Dependencies",
+     "The tracker's file says how to tell, and decides when someone closed the ticket by hand."),
     ("a link may be offered for removal in two cases only", RULES, "## Dependencies",
      "You may offer to remove a link in two cases only: to an issue that is closed but still blocks because of who closed it, as the GitHub tracker's file describes, and to a ticket that cannot be looked up, once the person says it is finished, as [After a move](#after-a-move) describes."),
     ("an original whose new ticket is out of reach can be let go", RULES, "### After a move",
