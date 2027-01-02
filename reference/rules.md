@@ -117,7 +117,7 @@ heading. A section appears once it has content.
 | `## Briefing notes` | Two lists: **Settled** and **Still open** |
 | `## Brief` | The approved Brief |
 | `## Change` | The pull request link, and any later ones. When the task has moved, or a pull request was refused, also the branch and the working copy to use. For outside changes, a line for each instead: what it is and where it stands |
-| `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date. For outside changes, the date of acceptance only |
+| `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date. For outside changes, each check, how it was confirmed and the date of acceptance, without a commit or a merge date |
 | `## Part of` | Only on a part: one line, the parent's key |
 | `## Parts` | Only on a parent: its parts, one on each line |
 | `## Closing note` | Only on a closed parent: what became of each part, and the checks for the whole |
@@ -234,7 +234,14 @@ branch or a working copy.
 
 **Ask for a yes in this session straight before every single outside change,** whatever the stage. These
 questions are not gates. [outside-changes.md](../skills/continue/outside-changes.md) says how to make, check,
-accept and undo them. What setup changes in a tool, and the marks, labels and stages buildhand keeps on its own
+accept and undo them.
+
+**Keep private things from the tool off the ticket,** from capture on: its title and text, the notes, the
+Brief, `## Change` and every comment. That means no screenshot, and no name or address from the tool, such as
+a person's or a channel's. Describe the setting in plain words instead. If you are not sure whether something is private, treat
+it as private.
+
+What setup changes in a tool, and the marks, labels and stages buildhand keeps on its own
 tasks, are not outside changes: they have their own rules.
 
 ## Dependencies

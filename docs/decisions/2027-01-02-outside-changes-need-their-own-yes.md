@@ -24,7 +24,9 @@ at that moment.
 - **Carrying on after a change fails or is refused:** the changes may depend on each other, so the owner chooses.
 - **Files and outside settings in one task:** one half could be live while the other waits to be merged. Such a
   task is split.
-- **Changing what buildhand itself relies on:** setup does that, and updates the open tasks with it.
+- **Changing what buildhand itself relies on:** the settings and the open tasks would no
+  longer match it. Setup changes which columns, labels and so on buildhand uses, and updates the open tasks. A
+  rename is made by the owner in the tool, and setup run after it.
 - **Proof on the ticket:** it can show private things, and the ticket may be readable by anyone.
 - **A new stage or kind of task:** the list of outside changes in the approved Brief is enough to tell.
 

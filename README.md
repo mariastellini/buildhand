@@ -100,8 +100,9 @@ go through the same stages and close without a pull request. Such a change is li
   because a later session could then not put it back by itself.
 - **If you drop the task,** buildhand lists what is live and offers to undo each change.
 
-A task that needs both files and outside settings is split in two. buildhand's own board, labels and other
-settings are changed by `/buildhand:setup`, never by a task.
+A task that needs both files and outside settings is split in two. No task changes what buildhand itself relies
+on, such as its board columns and labels. `/buildhand:setup` changes which ones buildhand uses. To rename a
+column or change your Jira project, do it in the tool, then run setup so that the settings match.
 
 ## When one task waits for another
 

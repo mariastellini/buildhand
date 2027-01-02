@@ -80,7 +80,8 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    [rules.md](../../reference/rules.md) says with each trusted comment that is not yet reflected on
    the ticket.
 
-6. **Check the pull request.** If `## Change` holds a link, look up
+6. **Check the pull request.** A link in a line about an outside change is an old value, not a pull request:
+   leave it alone. If `## Change` holds a link to a pull request, look up
    [whose it is](../../reference/github-authors.md#pull-requests) before anything else is done with
    it, whichever tracker is in use. If it is a stranger's or comes from a fork, refuse it as
    described there, which also says what comes next. In Captured or Briefing that is only to take the
@@ -186,7 +187,7 @@ If the person says to drop a task:
    with it, do this for each, starting with the ones that wait for the others.
 5. For each dropped task that was a part, follow [Closing a parent](parents.md#closing-a-parent).
 
-**If `## Change` lists outside changes that are live,** settle each one after step 2 and before any link or
+**If `## Change` lists an outside change that is or may be live,** settle each one after step 2 and before any link or
 stage is changed, as [Undoing a change](outside-changes.md#undoing-a-change) says. Do this for every task that is
 dropped with it too.
 

@@ -94,12 +94,14 @@ parts. Never change the record of the agreed split, or any other line that these
 3. Confirm everything once. Until every question has an answer and the drop is confirmed, change nothing.
 4. Note under **Settled** on the parent that it is being dropped, with the reason and every answer. From here
    until step 8, never follow Closing for this parent.
-5. Change the links that were agreed, adding new ones before removing old ones.
+5. If the `## Change` of a task that will be dropped lists an outside change that is or may be live, settle each
+   one first, as [Undoing a change](outside-changes.md#undoing-a-change) says. Only then change the links that were
+   agreed, adding new ones before removing old ones.
 6. [Take each part that is kept out of the parent](#taking-a-part-out-of-its-parent), and post a
    `[buildhand]` comment on it.
 7. Move every other unfinished part, and every waiting task that is dropped too, to Dropped. Start with the ones
    that wait for the others, and add a `[buildhand]` comment with the reason to each. Ask about an open pull
-   request, and about outside changes that are live, as for any dropped task.
+   request as for any dropped task.
 8. Move the parent to Dropped, and add a `[buildhand]` comment with the reason.
 9. For each dropped task that was a part of another parent, follow Closing for that parent.
 

@@ -17,6 +17,10 @@ If the stage is Captured, move the task to **Briefing**. Read `## Briefing notes
 steps 3 to 6 of [section 4](#4-split-it-if-it-is-too-big), adding only the parts and links that are
 missing.
 
+**If the task changes the settings of an outside tool,** such as a tracker or a chat app, **or its `## Change`
+lists outside changes,** follow [In Briefing](../outside-changes.md#in-briefing) throughout this stage, before
+asking or resuming anything, whatever the task changes now. Do the same as soon as it turns out that it does.
+
 **If the task is a part, read `## Brief` and Settled on its parent before asking anything.** Do not ask again about
 what is settled there. If the part conflicts with it, say so and ask which is right: the plan for the whole changes
 only with the person's yes, as [parents.md](../parents.md#the-plan-for-the-whole) says.
@@ -60,10 +64,6 @@ choice again. Try again only if there is new detail, starting from it. Take the 
 **Still open** once the cause is found or the person has chosen to go ahead.
 
 Never choose for them, and never present a guess as the cause.
-
-**If the task changes the settings of an outside tool,** such as a tracker or a chat app, also follow
-[In Briefing](../outside-changes.md#in-briefing) in outside-changes.md. It says what to refuse,
-when to split the task, and what the Brief lists.
 
 **Look for dependencies.** List the open tasks with Search, and Read any whose title suggests that this
 task cannot be built until it is finished. If one is, and there is no link yet, suggest the link as one
@@ -110,6 +110,9 @@ change what is built.
 One task should be one change that can be tried and accepted on its own. If it is not,
 split it into **parts**: each part delivers something a person can try by itself. Prefer
 several small parts to a few large ones.
+
+**If `## Change` lists outside changes,** first [compare them with the
+plan](../outside-changes.md#changes-made-before-this-briefing).
 
 1. Show the parts (a title and one line each, and which must come first). Next to them, show:
    - **what happens to the task itself.** Always offer both choices, and recommend one with a reason that comes
@@ -193,6 +196,9 @@ the person approves, and says so if the cause is unconfirmed. If it is,
 the person wants to start building straight away.
 
 ## 6. The Brief gate
+
+**If `## Change` lists outside changes,** first [compare them with the
+Brief](../outside-changes.md#changes-made-before-this-briefing).
 
 Show the person the product layer of the Brief (not the builder's notes) and ask for their
 decision:

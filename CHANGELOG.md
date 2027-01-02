@@ -11,8 +11,8 @@ What changed in each version of buildhand, newest first. The README says
 - If one of these changes fails or you say no, buildhand stops, says what is live, and lets you try again, skip
   it, change the Brief or undo what was made. If it cannot make a change itself, it guides you through it.
 - Dropping such a task lists what is live and offers to undo each change.
-- A task that needs both files and outside settings is split in two. buildhand's own board and labels are
-  still changed only by setup.
+- A task that needs both files and outside settings is split in two. No task changes what
+  buildhand itself relies on, such as its board columns and labels: buildhand points to setup instead.
 
 ## 0.3.0
 
