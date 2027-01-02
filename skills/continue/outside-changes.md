@@ -180,6 +180,9 @@ is changed in this stage.
      [When a change fails or is refused](#when-a-change-fails-or-is-refused). Never present that check as
      passed. This is not needed for one that fails only because of a change that was skipped or left in place:
      show it as not holding.
+   - **The Brief rewrites the project description:** compare each part with its old wording, as [Putting a Brief's
+     new wording in](../../reference/project-description.md#putting-a-briefs-new-wording-in) says. Do it again on
+     **Accept**, before anything is written.
 3. **Show it in the conversation,** as sections 3 and 4 of [acceptance.md](stages/acceptance.md#3-present-it)
    say: each change with what it was and what it is now, then each check. Name what was skipped or left in
    place, and what rests on the person's word. None of this proof goes on the ticket. Settle a problem found
@@ -198,10 +201,9 @@ On **Accept**:
 2. Write `## Acceptance` with the table in [acceptance.md](stages/acceptance.md#6-merge-and-close-out), and
    under it `Accepted on <date>. No pull request.`
 
-   If the Brief has a section `### Project description`, also write `## Project description`: the one [that
-   counts](../../reference/project-description.md#which-one-counts), with that wording put in and the current time
-   in UTC as Confirmed. If a change that the wording rests on was skipped or is not as the Brief says, leave that
-   wording out, and say so.
+   If the Brief has a section `### Project description`, also write `## Project description`: the one that counts,
+   with that wording put in. If a change that the wording rests on was skipped or is not as the Brief says, leave
+   that wording out, and say so.
 3. Move the task to **Done**.
 4. Follow points 6 and 7 of that same section: update the tasks that waited for this one, blocked marks
    included, and look whether a parent can close.

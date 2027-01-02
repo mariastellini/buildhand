@@ -745,7 +745,7 @@ MOVE_SENTENCES = [
     ("the recorded stage is the one written", MOVE, "### Step 3. Make a ticket for every task",
      "If it is missing, or is not the stage in the record, write the stage in the record with today's date."),
     ("the move's choices are not asked again", SETUP, "## 1. Check everything, then show the checklist",
-     "1. Do checks 4 and 5 again for the tracker now in `docs/buildhand.md`."),
+     "1. Do checks 4, 5 and 8 again for the tracker now in `docs/buildhand.md`."),
     ("the display a move settled is kept", SETUP, "## 2. Fix what is missing",
      "when this run started, or a move in this run ended there:**"),
     ("the Jira choices a move settled are kept", SETUP, "## 2. Fix what is missing", "or a move in this run ended in Jira,"),
@@ -844,7 +844,7 @@ def check_move():
     check(not offers, "nothing offers to bring finished tasks" + "".join(f"\n       {o}" for o in offers))
     after = section(read(SETUP), "### After a move")
     check(re.findall(r"^(\d)\. ", after, re.M) == ["1", "2", "3", "4"]
-          and 0 <= after.find("Do checks 4 and 5") < after.find("go through the choices") < after.find("Work through")
+          and 0 <= after.find("Do checks 4, 5 and 8") < after.find("go through the choices") < after.find("Work through")
           < after.find("[Finish]"), "what follows a move has one order")
     off = section(read(MOVE), "### Calling the move off")
     check(0 <= off.find("write `call off`") < off.find("close the new ticket"), "calling off is recorded first")
@@ -2330,6 +2330,8 @@ DESCRIPTION_PARTS = ["What it is and who it is for", "How people get it and use 
 FIRST_QUESTION = "## Before the first question: the project description"
 ASKING = "## Asking for it"
 WHICH_COUNTS = "## Which one counts"
+PUTTING = "## Putting a Brief's new wording in"
+WRITING = "## Writing the file"
 DESCRIPTION_SENTENCES = [
     ("the description holds facts only", DESCRIPTION, "# The project description",
      "**Facts only:** no plans, no roadmap and no list of features."),
@@ -2338,8 +2340,6 @@ DESCRIPTION_SENTENCES = [
      "Use Search for the tasks with a project description, open and closed. Any stage counts, Dropped too."),
     ("new wording does not count before its task is finished", DESCRIPTION, WHICH_COUNTS,
      "New wording in a Brief does not count: it is not true before its task is finished."),
-    ("a failed search is not a missing description", DESCRIPTION, WHICH_COUNTS,
-     "If the tickets cannot be searched, say so, use the file, and do not ask for what it lacks."),
     ("only setup and Briefing ask", DESCRIPTION, ASKING,
      "Only setup and Briefing do this, and only for the parts that are missing."),
     ("the draft comes only from files", DESCRIPTION, ASKING, "Never draft from issues, comments or pull requests."),
@@ -2353,8 +2353,39 @@ DESCRIPTION_SENTENCES = [
      "Briefing writes `## Project description` on the ticket, in place of any that is there, and changes no file."),
     ("answered parts are kept", DESCRIPTION, ASKING,
      "If they settle only some parts, save those: only the rest is asked for later."),
-    ("another file is not overwritten", DESCRIPTION, "## Writing the file",
-     "If a file is there that holds anything else, never overwrite it without a yes that names what would be lost."),
+    ("another file is not overwritten", DESCRIPTION, WRITING,
+     "**If a file is there that holds anything else, never overwrite it without a yes that names what would be lost.**"),
+    ("Briefing asks about another file too", DESCRIPTION, ASKING,
+     "If [another file](#writing-the-file) is in its place, ask about that too."),
+    ("that answer is kept on the ticket", DESCRIPTION, WRITING,
+     "Briefing asks with the description, and adds the answer on the ticket as a last line, `**May replace the other file:** yes` or `no`."),
+    ("the builder leaves another file alone without a yes", DESCRIPTION, WRITING,
+     "Without a yes, the builder leaves the file alone and says so."),
+    ("an empty project can be described", DESCRIPTION, "# The project description",
+     "While nothing is built yet, it says what the project is meant to be, in the person's words: that is not a plan."),
+    ("new wording never starts from the change's own version", DESCRIPTION, PUTTING,
+     "**Start from the one that counts now,** never from an earlier version in the same change. For the builder, that is the newest of the one it was given and the one on the base branch, each time it brings the base branch in."),
+    ("wording written against an older version is not put in", DESCRIPTION, PUTTING,
+     "If it reads differently, and is not the new wording already, put nothing in. The task goes back to Briefing with both wordings under **Still open**, and the person approves a combined one in the changed Brief."),
+    ("only the parts the Brief rewrites change", DESCRIPTION, PUTTING,
+     "Otherwise replace only those parts, and write the current time in UTC as Confirmed."),
+    ("the description is compared again straight before the merge", DESCRIPTION, PUTTING,
+     "**Before acceptance, and again straight before the merge,** look up the one that counts and repeat point 1."),
+    ("another task's wording is not lost", DESCRIPTION, PUTTING,
+     "**It is a finding if the one that counts is newer, or differs in a part the Brief does not rewrite.**"),
+    ("the merge repeats the comparison", STAGE_FILES + "acceptance.md", "## 6. Merge and close out",
+     "Unless it is merged already, repeat point 4 of section 1 too, and do not merge if it finds anything."),
+    ("outside changes compare the wording too", OUTSIDE, OUTSIDE_ACCEPTANCE,
+     "**The Brief rewrites the project description:** compare each part with its old wording,"),
+    ("setup does not judge it during a switch", SETUP, "## 1. Check everything, then show the checklist",
+     'Mark check 8 "unfinished" too, whatever the file holds.'),
+    ("nobody is asked for it during a switch", DESCRIPTION, WHICH_COUNTS,
+     "If the tickets cannot be searched, or a switch or a move is unfinished, say so, use the file, and do not ask for what it lacks."),
+    ("setup looks again before offering it", SETUP, FIX,
+     "Look again at [which one counts](../../reference/project-description.md#which-one-counts): a switch or a move may have been finished since the checklist."),
+    ("setup checks it again after a move", SETUP, "### After a move", "Do checks 4, 5 and 8 again"),
+    ("setup offers it once, with the choices", SETUP, "## Running setup again",
+     "A project description that is not settled is offered with them."),
     ("the rules tell every stage to use it", "reference/rules.md", "## This repository's settings",
      "Take it into account in every stage."),
     ("nothing else mentions a missing one", "reference/rules.md", "## This repository's settings",
@@ -2382,15 +2413,15 @@ DESCRIPTION_SENTENCES = [
     ("the questions start with it", BRIEFING, "## 3. Ask until nothing is open",
      "First settle [the project description](#before-the-first-question-the-project-description), if that is still to be done."),
     ("the Brief has the new wording", BRIEFING, "## 5. Write the Brief",
-     "**If the finished task would make a settled part of the project description untrue,** the Brief gives the new wording under `### Project description`."),
+     "**If the finished task would make a settled part of the project description untrue,** the Brief gives the new wording under `### Project description`, and the builder's notes the old."),
     ("the builder brings the file up to date", "skills/continue/builder-brief.md", "## 3. Build",
-     "The one you were given is not in the file, or has a newer Confirmed line: write it there as it is."),
+     "The one you were given is not in the file, or has a newer Confirmed line than the one there: write it there as it is."),
     ("the builder puts the new wording in", "skills/continue/builder-brief.md", "## 3. Build",
-     "The Brief has a section `### Project description`: put that wording in the one you were given, and write the current time in UTC as Confirmed."),
+     "The Brief has a section `### Project description`: follow [Putting a Brief's new wording in](../../reference/project-description.md#putting-a-briefs-new-wording-in),"),
     ("checking looks for the new wording", STAGE_FILES + "checking.md", "## 2. Review with fresh eyes",
      "If the Brief has a section `### Project description`, the file has that wording."),
-    ("a newer description is not lost in a merge", STAGE_FILES + "acceptance.md", "## 1. Enter",
-     "If it is newer than the one in the change, that is a finding:"),
+    ("acceptance compares the description", STAGE_FILES + "acceptance.md", "## 1. Enter",
+     "If the Brief has a section `### Project description`, compare the description as [Putting a Brief's new wording in](../../../reference/project-description.md#putting-a-briefs-new-wording-in) says."),
     ("a task without a pull request keeps the wording on its ticket", OUTSIDE, OUTSIDE_ACCEPTANCE,
      "If the Brief has a section `### Project description`, also write `## Project description`:"),
     ("cofounder never asks for it", COFOUNDER, "## Never", "Ask for a project description."),
@@ -2420,10 +2451,12 @@ def check_project_description():
     unconfirmed = briefing.partition("**If you cannot make it happen,")[2]
     check(0 <= unconfirmed.find("(#before-the-first-question") < unconfirmed.find("- **Wait for more detail:**"),
           "the description is settled before the choices for a bug without a cause")
-    for path in (BRIEFING, STAGE_FILES + "building.md", STAGE_FILES + "checking.md"):
+    for path in (BRIEFING, STAGE_FILES + "building.md", STAGE_FILES + "checking.md",
+                 STAGE_FILES + "acceptance.md"):
         reads = re.search(r"^\| \*\*Reads\*\* .+$", read(path), re.M)
         check(bool(reads) and "the project description" in reads.group(), f"{path} reads the description")
     layout = code_blocks(read("reference/brief-layout.md"), "markdown")[0].partition("\n---\n")[0]
+    check("- **Old description:**" in read("reference/brief-layout.md"), "the builder's notes hold the old wording")
     check("### Project description\n" in layout, "the person approves new wording for the description")
     check("(docs/project-description.md)" in read("skills/setup/starter/project-index.md"), "the project index names it")
     check("\n| Project description | " in section(read("docs/wordbook.md"), "## Words"), "the wordbook explains it")

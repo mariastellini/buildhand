@@ -73,11 +73,10 @@ and report `brief-unclear` with the one question. Do not guess at product behavi
   `docs/decisions/README.md`.
 - **The project description** is `docs/project-description.md`. Change it in these two cases only, as
   [Writing the file](../../reference/project-description.md#writing-the-file) says:
-  - The one you were given is not in the file, or has a newer Confirmed line: write it there as it is.
-  - The Brief has a section `### Project description`: put that wording in the one you were given, and write
-    the current time in UTC as Confirmed.
-
-  If the base branch brings another one, keep the newest, with the Brief's wording put in.
+  - The one you were given is not in the file, or has a newer Confirmed line than the one there: write it there as it is.
+  - The Brief has a section `### Project description`: follow [Putting a Brief's new wording
+    in](../../reference/project-description.md#putting-a-briefs-new-wording-in), again each time you bring the
+    base branch in.
 - Never add a dependency the Brief did not settle. Never commit a secret.
 
 ## 4. Test locally

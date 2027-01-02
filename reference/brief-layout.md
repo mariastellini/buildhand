@@ -57,6 +57,8 @@ These become the checks at Acceptance, so each must be something a person can tr
 - **Tests:** which behaviours get an automated test.
 - **Cause:** for a bug, or an idea that describes something broken, the technical cause and how to
   make it happen, or what was tried and that the cause is a guess.
+- **Old description:** the wording now, word for word, of each part under "Project description". Also for
+  outside changes.
 - **Words to add:** new wordbook entries, each with its meaning.
 - **Decisions to record:** each as a title and one sentence.
 ```

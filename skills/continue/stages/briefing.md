@@ -221,7 +221,8 @@ the person approves, and says so if the cause is unconfirmed. If it is,
 the person wants to start building straight away.
 
 **If the finished task would make a settled part of the project description untrue,** the Brief gives the new
-wording under `### Project description`. It changes together with the task, so leave `## Project description` alone.
+wording under `### Project description`, and the builder's notes the old. It changes together with the task, so
+leave `## Project description` alone.
 
 ## 6. The Brief gate
 

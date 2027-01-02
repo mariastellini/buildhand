@@ -52,9 +52,9 @@ Run every check before asking for anything, so the person sees the whole picture
 checks only read: ask no question and change nothing until the checklist has been shown.
 
 If `docs/buildhand.md` has a section `## Unfinished switch`, do not check the labels, the board or
-the Jira maps for check 5: mark it "unfinished", and say that a switch stopped part-way. If its
-row Kind says `move`, mark check 4 "unfinished" too, and show the link to the tracker that `## Tracker` names
-now, as an exception to [Showing the link to the tracker](#showing-the-link-to-the-tracker).
+the Jira maps for check 5: mark it "unfinished", and say that a switch stopped part-way. Mark check 8
+"unfinished" too, whatever the file holds. If its row Kind says `move`, mark check 4 "unfinished" too, and show
+the link to the tracker that `## Tracker` names now, as an exception to [Showing the link to the tracker](#showing-the-link-to-the-tracker).
 
 | # | Check | How |
 |---|---|---|
@@ -95,7 +95,7 @@ Then work through what is not done, top to bottom.
 
 When a move ended in this run, finished or called off, do these in order:
 
-1. Do checks 4 and 5 again for the tracker now in `docs/buildhand.md`.
+1. Do checks 4, 5 and 8 again for the tracker now in `docs/buildhand.md`.
 2. If the move had stopped in an earlier run, ask whether they also want to go through the choices now. On a
    yes, do section 2 of [`change-choices.md`](change-choices.md). If the move began in this run, they have been
    through them: do not ask.
@@ -267,7 +267,9 @@ or to tell you how they normally start it. Do not ask about a command already re
 kept or changed with the other choices. If the project is empty, record them as "not
 yet decided" and say the first task will set them.
 
-**8. The project description.** If it is not settled, say in one sentence what it is for: buildhand asks about,
+**8. The project description.** Look again at [which one
+counts](../../reference/project-description.md#which-one-counts): a switch or a move may have been finished since
+the checklist. If it is not settled, say in one sentence what it is for: buildhand asks about,
 builds and checks every task with it in mind. Then follow
 [Asking for it](../../reference/project-description.md#asking-for-it). Its yes also covers writing the file. If the
 person skips it, go on: it stays "not settled", and the next run offers it again. Do not offer it here if it was
@@ -411,13 +413,13 @@ link to the tracker, and to the board if there is one, both with the first check
 final summary, even when nothing needs fixing.
 
 Then, as [`change-choices.md`](change-choices.md) says, it finishes a switch or a move that stopped
-part-way, or goes through every choice in turn with the current answer filled in. The person
+part-way, or goes through every choice in turn with the current answer filled in. A project
+description that is not settled is offered with them. The person
 keeps or changes each one. If they keep them all, no setting changes, and no task
 changes except a blocked mark that was out of date. If they change how tasks are shown or found, every open task follows, with the same stage and priority.
 If they change the tracker or the Jira project, the tasks move there, as [`move-tasks.md`](move-tasks.md)
 says: each open one gets a new ticket, and finished and dropped ones stay in the old tracker.
 Tasks on GitHub always stay in the repository that holds the code.
 
-After that it offers to add whatever is still missing, such as a label, a column, the mark of a bug or the
-project description. It
+After that it offers to add whatever is still missing, such as a label, a column or the mark of a bug. It
 never rewrites the wordbook or the decisions.
