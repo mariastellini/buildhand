@@ -3,6 +3,15 @@
 What changed in each version of buildhand, newest first. The README says
 [how to get a new version](README.md#updates).
 
+## Unreleased
+
+- buildhand starts only when you clearly ask for it. Describing a problem, asking for an opinion, or saying
+  "what is next" about something else, should no longer start it. Claude still decides what counts as a clear
+  request, so a wrong start is still possible.
+- General words, such as "add a task", start it only in a project that uses buildhand, unless you name
+  buildhand. The commands work as before in every project.
+- Setup no longer starts by itself when a project is not set up. You are told to run `/buildhand:setup`.
+
 ## 0.2.0
 
 - Cofounder checks who wrote an issue, comment or pull request on GitHub before reading it, and

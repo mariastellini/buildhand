@@ -763,10 +763,57 @@ def check_cofounder():
     for name, heading, sentence in COFOUNDER_SENTENCES:
         check(has_sentence(section(text, heading), sentence), name)
     check("reference/rules.md" not in text, "cofounder does not follow the rules for tasks, which need setup")
-    description = re.search(r"^description: (.+)$", text, re.M)
-    starts = re.search(r"(?:^|\. )Use when someone says ([^.]+)", description.group(1) if description else "")
-    for phrase in ("cofounder mode", "let's decide direction on X"):
-        check(bool(starts) and f'"{phrase}"' in starts.group(1), f'cofounder starts on "{phrase}"')
+
+
+# What each skill's description must name as a clear request for it. The description is what Claude
+# goes by when it decides whether someone's words start the skill.
+STARTS = {
+    "capture": ('"capture this"', '"add a task"', '"log this idea"', '"note this problem"'),
+    "cofounder": ('"cofounder"', '"cofounder mode"', "\"let's decide direction on X\""),
+    "continue": ('"continue 12"', '"pick up KEY-12"', '"start KEY-12"', '"work on the next task"',
+                 "drop a task", "add or remove a link between tasks"),
+    "setup": ('"set up buildhand"', '"get started with buildhand"', '"check my buildhand setup"',
+              '"change my buildhand setup"', '"switch to a project board"', '"switch back to labels"'),
+}
+# What used to start a skill without a clear request for it.
+TOO_BROAD = {
+    "capture": ("describes something",),
+    "cofounder": ("challenged", "opinion", "pushback"),
+    "continue": ('"what is next"',),
+    "setup": ("another buildhand skill",),
+}
+NOT_A_REQUEST = [
+    ("capture", "Not when someone only describes a problem or a wish."),
+    ("cofounder", "Not when someone only asks for an opinion or some pushback."),
+    ("continue", 'Not for "what is next" about anything else.'),
+]
+ONLY_WHERE_USED = "In a project that does not use buildhand (no docs/buildhand.md), only when they name buildhand."
+# The four descriptions are part of every conversation. Together they had 279 words before they were shortened.
+MOST_DESCRIPTION_WORDS = 260
+
+
+def check_what_starts_a_skill():
+    descriptions = {}
+    for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
+        found = re.search(r"\A---\n(?:.+\n)*?description: (.+)\n(?:.+\n)*?---\n", path.read_text(encoding="utf-8"))
+        descriptions[path.parent.name] = found.group(1) if found else ""
+    check(sorted(descriptions) == sorted(STARTS) and all(descriptions.values()),
+          "every skill has a description, and the requests that start it are checked")
+    for skill, requests in STARTS.items():
+        text = descriptions.get(skill, "")
+        starts = " ".join(re.findall(r"(?:^|\. )((?:Use|Also use) when [^.]+)", text))
+        for request in requests:
+            check(request in starts, f"{skill} starts on: {request}")
+        for words in TOO_BROAD[skill]:
+            check(bool(starts) and words not in starts, f"{skill} does not start on: {words}")
+    for skill, sentence in NOT_A_REQUEST:
+        check(has_sentence(descriptions.get(skill, ""), sentence), f"{skill} says: {sentence}")
+    for skill in ("capture", "continue"):
+        check(has_sentence(descriptions.get(skill, ""), ONLY_WHERE_USED),
+              f"{skill} starts on general words only in a project that uses buildhand")
+    words = sum(len(text.split()) for text in descriptions.values())
+    check(words <= MOST_DESCRIPTION_WORDS,
+          f"the descriptions have {words} words together, and at most {MOST_DESCRIPTION_WORDS}")
 
 
 # Whole sentences, as for cofounder, from the step that names the session.
@@ -1128,6 +1175,7 @@ check_authors_come_first()
 check_author_filters()
 check_author_words()
 check_cofounder()
+check_what_starts_a_skill()
 check_session_name()
 check_dependencies()
 check_every_skill_is_listed()

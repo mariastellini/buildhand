@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Prepare a repository and its task tracker (GitHub Issues or Jira) for buildhand - check what is in place, create the local files, and guide the person through anything only they can do. Run again, it lets the person change what they chose before. Use when someone says "set up buildhand", "get started with buildhand", "check my buildhand setup", "change my buildhand setup", "switch to a project board", "switch back to labels", or when another buildhand skill reports that docs/buildhand.md is missing. Safe to run again at any time.
+description: Set up a repository and its task tracker for buildhand, or check or change that setup. Use when someone says "set up buildhand", "get started with buildhand", "check my buildhand setup" or "change my buildhand setup", or, where buildhand is already used, "switch to a project board" or "switch back to labels".
 ---
 
 # Setup
