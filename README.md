@@ -52,8 +52,10 @@ it, and what it is deliberately not. It holds facts only, no plans and no list o
 - **You can skip it.** Briefing then asks for it before anything about the task, and you can skip it there too.
   A description you confirm in Briefing counts at once, and is added to your files with the next change that is
   merged.
-- **Tasks are held against it.** If a task does not fit, Briefing says so first, and you change the task, change
-  the description or drop the task. If a task would make the description untrue, its Brief shows the new wording.
+- **Tasks are held against it.** If a task is something your project is deliberately not, or is for other people or
+  another purpose, Briefing says so first. You change the task, change the description or drop the task.
+- **It changes together with the work.** If a task changes the description, its Brief shows the new wording, which
+  counts once that task is finished.
 
 ## Bugs and ideas
 

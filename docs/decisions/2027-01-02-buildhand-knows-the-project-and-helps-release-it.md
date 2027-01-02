@@ -24,8 +24,8 @@ accepting a change does not bring it to the people who use the project, so the w
 
 ## What follows from it
 
-- A task that does not fit the description changes, changes the description, or is dropped. A task that makes it
-  untrue updates it too.
+- A task that goes against the description changes, changes the description, or is dropped. One that only makes it
+  out of date fits. Either way, new wording is part of that task's Brief and counts once the task is finished.
 - A description confirmed in Briefing counts at once, from that task's ticket, and reaches the files with the next
   change that is merged.
 - A release happens only on the owner's word, and a routine one needs only a yes. Where merging already

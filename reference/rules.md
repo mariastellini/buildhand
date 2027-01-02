@@ -120,7 +120,7 @@ heading. A section appears once it has content.
 | `## Stage` | One line: the current stage, and the date it was entered |
 | `## Priority` | One line: the priority. Only where the tracker's file asks for it |
 | `## Briefing notes` | Two lists: **Settled** and **Still open** |
-| `## Project description` | Only if it was confirmed or changed in this task's Briefing, or by its outside changes: the whole [description](project-description.md). Other tasks use it too |
+| `## Project description` | Only if it was confirmed or corrected in this task's Briefing, or by its outside changes: the whole [description](project-description.md). Other tasks use it too |
 | `## Brief` | The approved Brief |
 | `## Change` | The pull request link, and any later ones. When the task has moved, or a pull request was refused, also the branch and the working copy to use. For outside changes, a line for each instead: what it is and where it stands |
 | `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date. For outside changes, each check, how it was confirmed and the date of acceptance, without a commit or a merge date |

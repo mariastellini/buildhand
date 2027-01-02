@@ -17,8 +17,8 @@ What changed in each version of buildhand, newest first. The README says
   people get it and use it, and what it is deliberately not. Setup drafts it from what is in the repository,
   asks about the rest, and saves it once you confirm it.
 - You can skip the description. Setup shows it as not settled, and the next Briefing asks for it first.
-- If a task does not fit the description, Briefing says so before anything else. If a task would make it
-  untrue, the Brief shows the new wording, and both change together.
+- If a task goes against the description, Briefing says so before anything else. If a task changes the
+  description, the Brief shows the new wording, and both change together.
 - In a project that already uses buildhand, run `/buildhand:setup` again to add the description, or confirm it in
   the next Briefing.
 - In the Claude desktop app, a session's name now starts with the repository's name on GitHub, such as

@@ -39,15 +39,26 @@ Find the description [that counts](../../../reference/project-description.md#whi
 
 1. **If a part is missing,** ask for it as [Asking for
    it](../../../reference/project-description.md#asking-for-it) says. If the person skips it or a part of it,
-   note `Project description: skipped in this task` under **Settled** and carry on. With that note there, do not
-   ask again in this task. The next task's Briefing does.
-2. **If the task does not fit a settled part,** say so, and let the person choose. Recommend one, with a reason:
+   note `Project description: skipped in this task` under **Settled** and carry on. **Write that note only once the
+   other parts are saved, or all of it is skipped.** With that note there, do not ask again in this task. The next
+   task's Briefing does.
+2. **See whether the task goes against a settled part.** It does only if it is something the project is
+   deliberately not, or is for other people or another purpose than the description names. An example is online
+   payments in a project that is "not a shop".
+
+   **A task that only changes how people get it or use it, or adds to what is said, fits:** ask nothing here. An
+   example is a program to install where people now open a web page. [The Brief](#5-write-the-brief) gives the new
+   wording.
+3. **If it goes against one,** say so, and let the person choose. Recommend one, with a reason:
    - **Change the task:** settle with them how it fits.
-   - **Change the description:** follow [Changing it](../../../reference/project-description.md#changing-it).
+   - **Change the description:** settle what it will say. The new wording goes into this task's Brief, because it
+     is not true before the task is finished. Only if the description is wrong already, whatever becomes of the
+     task, follow [Changing it](../../../reference/project-description.md#changing-it) now.
    - **Drop the task:** follow [Dropping a task](../SKILL.md#dropping-a-task).
 
-   Note the answer under **Settled**, and do not raise the same point again. Look once more if an
-   answer in section 3 changes what the task is.
+   Note the answer under **Settled**, with any new wording. **With that note there, do not raise the same point
+   again,** even though the description still reads as before. Look once more if an answer in section 3 changes
+   what the task is.
 
 ## 2. Look before asking
 
@@ -220,9 +231,10 @@ the person approves, and says so if the cause is unconfirmed. If it is,
 "Left out on purpose" says that the problem may still happen. This step is never skipped, even when
 the person wants to start building straight away.
 
-**If the finished task would make a settled part of the project description untrue,** the Brief gives the new
-wording under `### Project description`, and the builder's notes the old. It changes together with the task, so
-leave `## Project description` alone.
+**If the finished task would make a settled part of the project description untrue or incomplete, or Settled says
+that the description changes with this task,** the Brief gives the new wording under
+`### Project description`, and the builder's notes the old. It changes together with the task, so leave
+`## Project description` alone.
 
 ## 6. The Brief gate
 

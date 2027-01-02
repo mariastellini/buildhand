@@ -37,7 +37,7 @@ Only for a task that changes settings in an outside tool, and no file. A numbere
 change: which setting of which tool, and what it will become. One line each, in plain words.
 
 ### Project description
-Only if the finished task makes the project description untrue. The new wording of each part that changes, in
+Only if the project description changes with this task. The new wording of each part that changes, in
 full.
 
 ### Left out on purpose
@@ -66,7 +66,7 @@ These become the checks at Acceptance, so each must be something a person can tr
 Leave out any builder's note that has nothing to say. Leave out "Why it happens" for an idea, and never
 for a bug: the cause is part of what the person approves. Leave out "Outside changes" for every task that
 changes files: that section decides [how the task is carried](../skills/continue/outside-changes.md). Leave out
-"Project description" if it stays true, or if there is none.
+"Project description" if it stays as it is, or if there is none.
 
 ## The Brief for a parent
 

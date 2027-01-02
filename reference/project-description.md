@@ -56,8 +56,9 @@ If they skip it all, save nothing. If they settle only some parts, save those: o
 
 ## Changing it
 
-Show the one that counts and ask what should change. Then do points 3 and 4 above. What becomes true only once a
-task is finished is not written here but in that task's Brief.
+Show the one that counts and ask what should change. Then do points 3 and 4 above. This is for a
+description that is wrong already. **A change for the sake of a task goes into that task's Brief instead,** also
+while nothing is built yet, because it is not true before the task is finished.
 
 ## Putting a Brief's new wording in
 

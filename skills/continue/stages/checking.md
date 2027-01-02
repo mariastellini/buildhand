@@ -45,7 +45,7 @@ where, why it matters, and a specific fix) or "none".
   listed are present. If the Brief has a section `### Project description`, the file has that wording. A change
   that only brings the file up to date with the description is not an unrelated one.
 
-A change that does not fit the description, or makes it untrue without new wording in the Brief, is not a
+A change that goes against the description, or makes it untrue without new wording in the Brief, is not a
 finding. Say so in the note in step 4, and that running `/buildhand:setup` changes the description.
 
 Discard anything that is a matter of taste or a guess. Then post one comment:
