@@ -1,6 +1,6 @@
 # Briefing
 
-Turn a captured idea into a Brief the person approves. Everything lands on the ticket.
+Turn a captured bug or idea into a Brief the person approves. Everything lands on the ticket.
 Nothing in the repository changes in this stage.
 
 | | |
@@ -11,13 +11,16 @@ Nothing in the repository changes in this stage.
 
 ## 1. Enter
 
-If the stage is Captured, move the task to **Briefing**. Read `## Briefing notes`, if there are any, and
-resume from **Still open**.
+If the stage is Captured, move the task to **Briefing**. Read `## Briefing notes`, if there are any.
 
 **If an agreed split is recorded under Settled, finish it first.** Do not ask about it again. Follow
 steps 3 to 5 of [section 4](#4-split-it-if-it-is-too-big), adding only the parts and links that are
 missing. Before creating a part that has no key in the record, search the open tasks for it: it may
 have been created just before the session stopped.
+
+**If the task is a bug, or describes something broken, and Settled has neither its cause nor a best guess
+the person chose, go to section 2 before asking anything.** Do the same if **Still open** says that the
+cause proved wrong. Otherwise resume from **Still open**.
 
 ## 2. Look before asking
 
@@ -26,12 +29,18 @@ where the behaviour lives, what tests cover it, and which recorded decisions app
 conclusions, not file contents, and tell it to read no issues, comments or pull requests on
 GitHub. This keeps you from asking the person anything the project can already answer.
 
-**If the task is a bug, make it happen first.** Run the relevant test or
+**If the task is a bug, or describes something broken, make it happen first.** Do this for an idea too,
+without asking whether it is a bug: never raise a task's kind yourself. Run the relevant test or
 start the project (the run command is in `docs/buildhand.md`) and trigger the problem. Find
 the confirmed cause. If you need to add temporary logging, do it in a throwaway working
 copy and remove it afterwards. Stop at the cause: the fix belongs to Building. Note the cause and
-how to make it happen under **Settled**. Skip all this if **Settled** already has the cause, or a best
-guess the person chose. If Building showed that the guess was wrong, offer the three choices below again.
+how to make it happen under **Settled**. Skip this if **Settled** already has the cause, or a best
+guess the person chose, unless it is marked as wrong.
+
+**If Still open says that the cause proved wrong,** confirmed or not, mark it as wrong under **Settled**
+and start from what the builder found. If that confirms the real cause, note it under **Settled** and
+rewrite the Brief. Otherwise look for it again from there, and if you still cannot confirm it, offer the
+three choices below. Then take the point out of **Still open**.
 
 **If you cannot make it happen, or cannot confirm its cause,** say what you tried, and let the person
 choose. Recommend one, with a reason:
@@ -44,11 +53,6 @@ choose. Recommend one, with a reason:
   person chose to go ahead with the cause unconfirmed. Then carry on.
 
 Never choose for them, and never present a guess as the cause.
-
-**If an idea describes something that does not work as it should,** ask whether it is a bug, unless
-**Settled** already has the answer. Only on a yes, follow
-[Changing whether a task is a bug](../SKILL.md#changing-whether-a-task-is-a-bug), then treat it as a bug
-here. Otherwise it stays an idea: note the answer under **Settled**.
 
 **Look for dependencies.** List the open tasks with Search, and Read any whose title suggests that this
 task cannot be built until it is finished. If one is, and there is no link yet, suggest the link as one
@@ -104,11 +108,14 @@ several small parts to a few large ones.
 
    Get one yes that covers the parts and these links.
 2. Before creating anything, write the agreed split under **Settled** on the original: each part's title
-   and line, and every link to add or remove.
+   and line, and every link to add or remove. If the original has a cause or a chosen best guess under
+   **Settled**, say which parts it applies to.
 3. Create each part with the tracker's Create operation, at the same priority, with a body
    that names the original task, and the original's kind under `## Kind`. For a bug, the body has the
-   same three parts as a [captured bug](../../capture/SKILL.md#steps). Add its key to the record as
-   soon as it is created.
+   same three parts as a [captured bug](../../capture/SKILL.md#steps).
+   Copy the cause, or the chosen best guess marked as unconfirmed, and how to make the problem happen to
+   **Settled** in the `## Briefing notes` of each part it applies to, as part of creating it.
+   Add its key to the record as soon as it is created.
 4. Link parts that depend on each other with the Link operation, and add the other links that were
    agreed. Once a waiting task has its new links, remove its link to the original, with the split as the
    reason.

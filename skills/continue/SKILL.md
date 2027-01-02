@@ -158,10 +158,16 @@ task is now. The stage, the priority and the rest of the ticket stay as they are
 
 - **An idea that is really a bug,** if it is not finished or dropped: ask once for whichever is missing
   of what happened, what was expected and how to make it happen again. Add all three below the task's
-  text, above `## Kind`, with "Not known." for what the person does not know. If its Brief is already
-  approved, say that the Brief does not explain the cause, and offer to go back to Briefing. On a no, leave
-  the Brief as it is.
-- **A bug that is an idea after all:** leave its text as it is.
+  text, above `## Kind`, with "Not known." for what the person does not know. Then, by its stage:
+  - **Captured:** nothing more.
+  - **Briefing:** go back to [section 2 of Briefing](stages/briefing.md#2-look-before-asking) to make it
+    happen and find its cause, before asking anything more. If a Brief is already drafted, rewrite it, so
+    that it explains the cause.
+  - **Ready to build or later:** say that the approved Brief does not explain the cause, and offer to go
+    back to Briefing. On a yes, note under **Still open** that the Brief has to explain the cause, move the
+    task to Briefing, and do the same as there. On a no, leave the Brief as it is.
+- **A bug that is an idea after all:** leave its text as it is. In Briefing, take "Why it happens" out of a
+  Brief already drafted.
 
 Say what the task is now. Then carry on with what you were doing, or end.
 

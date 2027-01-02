@@ -89,7 +89,8 @@ already right:
   with the work type Bug gets the ordinary one, whether it is a bug or an idea.
 - **The settings do not say how:** change nothing, and say that the mark is missing.
 
-Changing labels can replace the whole list, so send the ticket's other labels with it, the marker
+**Never take off a label that is the task marker,** even if it is `bug`: buildhand would no longer find the
+ticket. Changing labels can replace the whole list, so send the ticket's other labels with it, the marker
 included. If Jira refuses to change the work type, do not mark it another way: say so, and that the
 person can change the type in Jira themselves.
 

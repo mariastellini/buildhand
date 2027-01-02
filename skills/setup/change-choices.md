@@ -65,7 +65,8 @@ the display in use. Write nothing yet.
 
 How bugs are marked is not in the table, because it is not a choice. On GitHub it is always the label
 `bug`. In Jira it follows from the marker and the project: when the marker or a map changes, work it out
-again as in step 5c of [`SKILL.md`](SKILL.md).
+again as in step 5c of [`SKILL.md`](SKILL.md). While the marker is itself the label `bug`, there is no such
+row.
 
 Notes on single choices:
 
@@ -87,8 +88,9 @@ Notes on single choices:
   [`SKILL.md`](SKILL.md), starting from the current map, and point out any status added since
   last time. Never match an open stage (the first six) to a status in Jira's Done category,
   nor Done or Dropped to one outside it: buildhand would lose track of which tasks are open.
-- **The task marker.** It is never the label `bug`, which marks bugs. A new marker must not already
-  be in use for anything else, or buildhand
+- **The task marker.** It is never the label `bug`, which marks bugs. If that is the current
+  marker, say so and recommend another instead of keeping it: as long as it stays, bugs are not marked.
+  A new marker must not already be in use for anything else, or buildhand
   would take over tickets that are not its own, including those of another repository that uses
   buildhand in the same project. Search the project for tickets that carry the new marker but not
   the current one. **Refuse the new marker if any of them is open, or has no `## Stage` section:**
@@ -209,7 +211,8 @@ Check: if `docs/buildhand.md` has a section `## Unfinished switch`, this is alre
    that was never finished. For a board, add the **Board setup** and **Board view** rows described
    in step 6 of [`github-board.md`](github-board.md), filled in for the new board. For a new board,
    write `not created yet` as its number and its link. In Jira, set the marker, the maps and the row
-   **Bugs marked with**, as worked out for the new ones (add it if it is missing).
+   **Bugs marked with**, as worked out for the new ones (add it if it is missing, and leave it out if the
+   marker stays the label `bug`).
 2. **The introduction,** if it still says "Edit it by hand, or run `/buildhand:setup` again.":
    replace that sentence with the ones in the introduction of
    [`starter/buildhand.md`](starter/buildhand.md), from "To change anything under Tracker".
@@ -298,7 +301,8 @@ Check each item before removing it, and skip what is already gone.
   priority map** row. If the settings now mark bugs with the work type `Bug`, use Set kind on each
   task whose `## Kind` says Bug: not before this step, because until now a ticket may still be found by
   its old work type. Then, last, take off each label named in the **Old marker** row, the one in
-  the **Find tickets by** row after any other, because the ticket is found by it. An old work type
+  the **Find tickets by** row after any other, because the ticket is found by it. If that label is
+  `bug` and the settings now mark bugs with it, leave it on each task whose `## Kind` says Bug. An old work type
   needs nothing.
 
 ### Step F. Clear the record

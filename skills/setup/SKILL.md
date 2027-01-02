@@ -170,6 +170,15 @@ it is and why. It is recorded as **Bugs marked with** in the tracker's table in 
 
   Otherwise the label `bug`. Say which of these is not true.
 
+**If the task marker is itself the label `bug`,** buildhand cannot tell a bug's mark from it. Before
+recording anything here, ask for a different marker and change it through
+[`change-choices.md`](change-choices.md), which brings the open tasks along. If the person keeps it, leave
+the row out and say that bugs are not marked.
+
+Find the open tasks with the tracker's Search operation. On GitHub it finds out who opened each issue before
+reading it, and leaves out those of strangers: **never count, read or mark a stranger's issue here,** not
+even in the first checklist.
+
 Compare this with the settings. If the row is missing, the repository was set up before bugs were marked.
 If the row, the label or the mark of an open bug is missing or different, list what will be done, with the
 number of tasks, and **wait for a yes**. In a first setup, ask for it together with the labels or the board.

@@ -62,7 +62,7 @@ was set up before then, run `/buildhand:setup` again to have bugs marked on the 
 Some tasks cannot be built until another is finished. buildhand calls this a dependency, and records it
 as a link between the two.
 
-- **Finding them.** Mention a dependency when you capture an idea, and buildhand records it. During
+- **Finding them.** Mention a dependency when you capture a bug or an idea, and buildhand records it. During
   Briefing, it looks for others and suggests them. It adds a link only after you say yes.
 - **Seeing them.** Ask `/buildhand:continue` what is next. It shows up to five tasks that are ready, then
   every blocked task with what it waits for.
@@ -116,7 +116,7 @@ automated accounts.
 
 - Strangers' comments are ignored, and continue tells you how many there were, with a link.
 - A stranger's issue is never a task, even with buildhand's label. Point `/buildhand:continue` at it,
-  and buildhand offers to file the idea as a new task of your own, and shows you the draft first.
+  and buildhand offers to file what it describes as a new task of your own, and shows you the draft first.
 - buildhand never builds on, tries out or merges a stranger's pull request, or one from
   a fork: someone's separate copy of the repository, which people without write access to yours can
   change.

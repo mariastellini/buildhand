@@ -46,8 +46,8 @@ These become the checks at Acceptance, so each must be something a person can tr
 
 - **Approach:** how the change will be made, in a few lines.
 - **Tests:** which behaviours get an automated test.
-- **Cause:** for a bug, the technical cause and how to make it happen, or what was tried and that
-  the cause is a guess.
+- **Cause:** for a bug, or an idea that describes something broken, the technical cause and how to
+  make it happen, or what was tried and that the cause is a guess.
 - **Words to add:** new wordbook entries, each with its meaning.
 - **Decisions to record:** each as a title and one sentence.
 ```
