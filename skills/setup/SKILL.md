@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Prepare a repository and its task tracker (GitHub Issues or Jira) for buildhand - check what is in place, create the local files, and guide the person through anything only they can do. Run again, it lets the person change what they chose before. Use when someone says "set up buildhand", "get started with buildhand", "check my buildhand setup", "change my buildhand setup", "switch to a project board", "switch back to labels", or when another buildhand skill reports that docs/buildhand.md is missing. Safe to run again at any time.
+description: Prepare a repository and its task tracker (GitHub Issues or Jira) for buildhand - check what is in place, create the local files, and guide the person through anything only they can do. Run again, it lets the person change what they chose before. Use when someone says "set up buildhand", "get started with buildhand", "check my buildhand setup", "change my buildhand setup", "switch to a project board", "switch back to labels", "move my tasks to Jira", "move my tasks to GitHub", "move to another Jira project", or when another buildhand skill reports that docs/buildhand.md is missing. Safe to run again at any time.
 ---
 
 # Setup
@@ -26,17 +26,19 @@ person and what the stages are.
 | When a choice changes, update buildhand's own open tasks to match, on a yes: the stage and priority written on the ticket, labels, cards, and in Jira the status, priority and marker | |
 | Correct the blocked mark on buildhand's own tasks, without asking, and in Jira record on a yes which field holds the flag | |
 | Take away what the old choice put there, on a yes: stage and priority labels, the `## Priority` section, the old Jira marker, and buildhand's own cards on a board that is left behind | |
+| When the tracker or the Jira project changes, move the tasks, on a yes: make a new ticket for each, note the new key on its pull request, and close its original with a link | |
 | Finish closing an open task already marked Done or Dropped, on a yes, when tasks are updated for a changed choice | |
 | Update the test command or the base branch in the automated test workflow when that choice changes, on a yes | |
 
-Never install software for the person, never create a repository or change the Jira project for them.
-In Jira, setup only ever edits tickets that carry the task marker, and only to follow a choice the
-person changed or to correct the blocked mark. Give exact steps, wait, then check again. The only
-things setup adds to their GitHub account are the buildhand labels and, if they choose a project
-board, either a new board or what their own board lacks (columns, priorities, a priority field, a
-view), with cards for their tasks. It adds them only after they say yes. The only things it takes away
-are its own: from open tasks, the stage and priority labels, the `## Priority` section and the old Jira
-marker; from any task, a blocked mark that is out of date; and its cards on a board left behind, those of finished
+Never install software for the person, never create a repository or change the Jira project
+for them. In Jira, setup only ever creates tickets for tasks that move there, and edits tickets that
+carry the task marker, or the originals of moved tasks, and only to follow a choice the person changed or
+to correct the blocked mark. Give exact steps, wait, then check again. The only things setup adds to their
+GitHub account are the buildhand labels, an issue for each task that moves there and, if they choose a
+project board, either a new board or what their own board lacks (columns, priorities, a priority field, a
+view), with cards for their tasks. It adds them only after they say yes. The only things it takes away are
+its own: from open tasks, the stage and priority labels, the `## Priority` section and the old Jira marker;
+from any task, a blocked mark that is out of date; and its cards on a board left behind, those of finished
 tasks included.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
@@ -48,7 +50,9 @@ Run every check before asking for anything, so the person sees the whole picture
 checks only read: ask no question and change nothing until the checklist has been shown.
 
 If `docs/buildhand.md` has a section `## Unfinished switch`, do not check the labels, the board or
-the Jira maps for check 5: mark it "unfinished", and say that a switch stopped part-way.
+the Jira maps for check 5: mark it "unfinished", and say that a switch stopped part-way. If its
+row Kind says `move`, mark check 4 "unfinished" too, and show the link to the tracker that `## Tracker` names
+now, as an exception to [Showing the link to the tracker](#showing-the-link-to-the-tracker).
 
 | # | Check | How |
 |---|---|---|
@@ -70,12 +74,30 @@ fixing anything else:
 
 1. Settle checks 1 to 4, as in points 1 to 4 of section 2 below. For GitHub Issues that includes
    issues being switched on; for Jira, the connector being there and the recorded project being
-   readable. If one of them cannot be settled now, ask no choices and resume no switch: go to
+   readable. **If only the recorded tracker cannot be reached,** follow [When the old tracker cannot be
+   reached](move-tasks.md#when-the-old-tracker-cannot-be-reached): it explains why, and offers to try
+   again or to switch without the old tasks. If a move is unfinished (the section `## Unfinished switch` has
+   a row Kind that says `move`), leave check 4 to section 5 of [`move-tasks.md`](move-tasks.md), which looks
+   at both places. If one of them cannot be settled now, ask no choices and resume no switch: go to
    [Finish](#3-finish).
-2. Follow [`change-choices.md`](change-choices.md). It finishes a switch that stopped part-way, or
+2. Follow [`change-choices.md`](change-choices.md). It finishes a switch or a move that stopped part-way, or
    goes through every choice with its current answer filled in.
 
+**If this ended a move,** follow [After a move](#after-a-move) instead of the next sentence.
+
 Then work through what is not done, top to bottom.
+
+### After a move
+
+When a move ended in this run, finished or called off, do these in order:
+
+1. Do checks 4 and 5 again for the tracker now in `docs/buildhand.md`.
+2. If the move had stopped in an earlier run, ask whether they also want to go through the choices now. On a
+   yes, do section 2 of [`change-choices.md`](change-choices.md). If the move began in this run, they have been
+   through them: do not ask.
+3. Work through what is not done, as below. The move settled the display or the project, the marker and the
+   maps: use what is recorded, and do not ask about them in steps 4 to 5b.
+4. [Finish](#3-finish).
 
 ## 2. Fix what is missing
 
@@ -106,14 +128,16 @@ where the person wants their tasks to live, and recommend one:
 - **Jira** needs the Atlassian connector. If no Jira tool is available in this session,
   tell the person to add the Atlassian connector in Claude Code's connector settings and
   sign in, then start a new session and run `/buildhand:setup` again. The remaining
-  Jira steps need it, so stop here and go to [Finish](#3-finish).
+  Jira steps need it, so stop here and go to [Finish](#3-finish). If Jira was already the recorded
+  tracker, [When the old tracker cannot be reached](move-tasks.md#when-the-old-tracker-cannot-be-reached)
+  says what else to offer.
 
 **5a. GitHub Issues: the display.** First settle how each task's stage and priority are
 shown.
 
-- **`docs/buildhand.md` already named GitHub Issues as the tracker when this run started:** the
-  person has just kept or changed this choice in [`change-choices.md`](change-choices.md), so do
-  not ask again. Use the setting **Stages and priorities shown with**. If there is no such
+- **`docs/buildhand.md` already named GitHub Issues as the tracker when this run started, or a move in
+  this run ended there:** the person has already settled this choice, in
+  [`change-choices.md`](change-choices.md) or in the move, so do not ask again. Use the setting **Stages and priorities shown with**. If there is no such
   setting, it is labels: do not add the setting.
 - **Otherwise, ask.** Say that every task is an issue in the repository either way, and
   recommend one:
@@ -126,8 +150,8 @@ shown.
 Then prepare the one they chose, and only that one. Record the choice in
 `docs/buildhand.md` when it is written.
 
-*Labels.* buildhand needs twelve labels in the repository: the marker `buildhand`, six stage labels,
-four priority labels and `blocked`, as listed in
+*Labels.* buildhand needs twelve labels in the repository: the task marker (`buildhand`, unless a move
+chose another), six stage labels, four priority labels and `blocked`, as listed in
 [`../../reference/tracker-github.md`](../../reference/tracker-github.md). Read the ones there with
 `gh label list --limit 1000`. List the ones that are missing, explain in one sentence that labels are how
 the issue list shows each task's stage and priority and whether it is blocked, and create them with
@@ -144,8 +168,8 @@ together with the tracker's.
 ticket, such as `SHOP` in `SHOP-12`), or offer a list of the projects they can see. Read
 the project's statuses, work types and priorities. Once the project can be read, the
 tracker is set: show its link, if this run has not shown it yet. If the three things below were
-already recorded when this run started, they were kept or changed in
-[`change-choices.md`](change-choices.md): do not ask again. Otherwise settle them:
+already recorded when this run started, or a move in this run ended in Jira, they were settled in
+[`change-choices.md`](change-choices.md) or in the move: do not ask again. Otherwise settle them:
 
 - **The stage map.** Follow [Mapping stages to statuses](#mapping-stages-to-statuses).
 - **The task marker.** The default is the label `buildhand`, which needs no admin rights.
@@ -179,7 +203,7 @@ holds up the rest.
 
    Then take marks off closed tasks. Look only at tickets with the task marker, and use Mark blocked on
    each one found:
-   - **GitHub Issues:** `gh issue list` with `--state closed --label buildhand --label blocked`, as
+   - **GitHub Issues:** `gh issue list` with `--state closed --label "<task marker>" --label blocked`, as
      [Lists of issues](../../reference/github-authors.md#lists-of-issues) says, leaving out strangers'.
    - **Jira,** if a flag field is recorded: the marker's filter with
      `AND statusCategory = Done AND cf[<number in the field's id>] is not EMPTY`. Only flags with
@@ -247,6 +271,8 @@ tracker, and say that it opens the board. Show it from the moment the board is r
 closed, show no link to it and say so. While the settings have a section `## Unfinished switch`,
 or the board link is `not created yet`, show no link to the board.
 
+After a move, the link in the final summary is to the new tracker.
+
 Until the tracker is set, show no link to it. A GitHub repository on its own does not mean
 GitHub Issues was chosen.
 
@@ -310,12 +336,15 @@ Finish this way on every run, including when setup stops early or the person ask
    still needed: a tracker still needs to be chosen, or the chosen one still needs a
    named step, such as switching issues on or adding the Atlassian connector.
 2. If files were written, offer to commit them on a branch and open a pull request, or to
-   leave them for the person to review first. Do not commit without a yes. **After a switch,**
+   leave them for the person to review first. Do not commit without a yes. **After a switch
+   or a move,**
    say that the new settings and the open tasks now belong together: any other copy of the
    repository, and this one on a branch without the new settings, still looks for tasks the old
    way until the change is merged. Recommend merging it before filing or continuing a task
    anywhere else, and do not move this checkout off the new settings before then.
-   If a switch is unfinished, offer no commit: say that running setup again finishes it.
+   **If the settings are the same as the committed ones after a move,** say that there is nothing to commit,
+   and leave this advice out.
+   If a switch or a move is unfinished, offer no commit: say that running setup again finishes it.
 3. Say what is still theirs to do, if anything, as a numbered list.
 4. When everything is done, tell them the two commands they will use:
    `/buildhand:capture` to file an idea, and `/buildhand:continue <key>` to work on one.
@@ -326,12 +355,13 @@ On a repository that is already set up, setup checks the same eight things and s
 link to the tracker, and to the board if there is one, both with the first checklist and in the
 final summary, even when nothing needs fixing.
 
-Then, as [`change-choices.md`](change-choices.md) says, it finishes a switch that stopped part-way, or
-goes through every choice in turn with the current answer filled in. The person keeps or changes each
-one. If they keep them all, no setting changes, and no task changes except a blocked mark that was out
-of date. If they change how tasks are shown or found, every open task follows, with the same stage and
-priority. The one choice that cannot be changed is the tracker, including its repository or Jira
-project.
+Then, as [`change-choices.md`](change-choices.md) says, it finishes a switch or a move that stopped
+part-way, or goes through every choice in turn with the current answer filled in. The person
+keeps or changes each one. If they keep them all, no setting changes, and no task
+changes except a blocked mark that was out of date. If they change how tasks are shown or found, every open task follows, with the same stage and priority.
+If they change the tracker or the Jira project, the tasks move there, as [`move-tasks.md`](move-tasks.md)
+says: each open one gets a new ticket, and finished and dropped ones stay in the old tracker.
+Tasks on GitHub always stay in the repository that holds the code.
 
 After that it offers to add whatever is still missing, such as a label or a column. It never
 rewrites the wordbook or the decisions.

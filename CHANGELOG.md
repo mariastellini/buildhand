@@ -10,6 +10,9 @@ What changed in each version of buildhand, newest first. The README says
   Jira, it never removes a flag that someone else set. On GitHub, a "blocked" label added by hand to a
   task that is not blocked comes off.
 - Run setup again in a repository that already uses buildhand, to add the label or find Jira's flag.
+- Setup can move your open tasks from GitHub Issues to Jira, from Jira to GitHub Issues, or from one
+  Jira project to another. Each gets a new ticket with the same stage, priority and pull request, and its
+  original is closed with a link. Finished and dropped tasks stay in the old tracker.
 
 ## 0.2.0
 

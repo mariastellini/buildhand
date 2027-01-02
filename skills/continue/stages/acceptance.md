@@ -78,7 +78,8 @@ On **Accept**:
    not merge. Leave the task in Ready to accept, and say that the change to the setup has to be
    finished first, by running `/buildhand:setup` again, and that this task can be continued after.
    Last, unless the pull request is already merged, read the task again: another session may have added
-   a link. If it is blocked, do not merge. Leave it in Ready to accept, name what it waits for, and stop.
+   a link. Full links under `## Blocked by` count too. If it is blocked, do not merge. Leave it in Ready
+   to accept, name what it waits for, and stop.
 2. Merge the pull request you checked in section 1 and showed the person, and no other, using
    the merge method recorded in `docs/buildhand.md`.
 3. Write `## Acceptance` on the ticket:
@@ -96,7 +97,8 @@ On **Accept**:
 
 4. Move the task to **Done**.
 5. Tidy up: update the base branch in the main checkout if it has no uncommitted changes
-   (otherwise say it needs updating), and remove the task's working copy and local branch.
+   (otherwise say it needs updating), and remove the task's working copy and local branch. If
+   `## Change` names them, use those names, not the task's key.
 6. Find the tasks waiting for this one with Search. Update the blocked mark on each of them,
    as [The blocked mark](../../../reference/rules.md#the-blocked-mark) says. On each waiting
    one, post a `[buildhand]` comment that this one is finished, and either that it is no longer

@@ -88,7 +88,8 @@ several small parts to a few large ones.
 2. Before creating anything, write the agreed split under **Settled** on the original: each part's title
    and line, and every link to add or remove.
 3. Create each part with the tracker's Create operation, at the same priority, with a body
-   that names the original task. Add its key to the record as soon as it is created.
+   that names the original task. Add its key to the record as soon as it is created. A part that
+   already has a key or a link there exists: never make it again.
 4. Link parts that depend on each other with the Link operation, and add the other links that were
    agreed. Once a waiting task has its new links, remove its link to the original, with the split as the
    reason.
