@@ -13,6 +13,14 @@ What changed in each version of buildhand, newest first. The README says
 - Dropping such a task lists what is live and offers to undo each change.
 - A task that needs both files and outside settings is split in two. No task changes what
   buildhand itself relies on, such as its board columns and labels: buildhand points to setup instead.
+- buildhand knows what your project is. A project has a short description: what it is and who it is for, how
+  people get it and use it, and what it is deliberately not. Setup drafts it from what is in the repository,
+  asks about the rest, and saves it once you confirm it.
+- You can skip the description. Setup shows it as not settled, and the next Briefing asks for it first.
+- If a task does not fit the description, Briefing says so before anything else. If a task would make it
+  untrue, the Brief shows the new wording, and both change together.
+- In a project that already uses buildhand, run `/buildhand:setup` again to add the description, or confirm it in
+  the next Briefing.
 
 ## 0.3.0
 

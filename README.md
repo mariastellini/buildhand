@@ -41,6 +41,19 @@ The ticket holds everything about a task, so you can stop at any point and pick 
 new session with `/buildhand:continue`. In the Claude desktop app, the session is then named after
 the task, unless you chose its name yourself.
 
+## What your project is
+
+buildhand keeps a short description of your project: what it is and who it is for, how people get it and use
+it, and what it is deliberately not. It holds facts only, no plans and no list of features.
+
+- **Setup drafts it** from what is in the repository and asks you about the rest. Nothing is saved until you
+  confirm it. Run setup again to change it.
+- **You can skip it.** Briefing then asks for it before anything about the task, and you can skip it there too.
+  A description you confirm in Briefing counts at once, and is added to your files with the next change that is
+  merged.
+- **Tasks are held against it.** If a task does not fit, Briefing says so first, and you change the task, change
+  the description or drop the task. If a task would make the description untrue, its Brief shows the new wording.
+
 ## Bugs and ideas
 
 Every task is either a bug, something that does not work as it should, or an idea. buildhand says which it
@@ -158,7 +171,7 @@ Issues, every task is an issue, and you choose how its stage and priority are sh
 You can change your mind later. Run `/buildhand:setup` again and it goes through every choice
 with your current answer filled in: where tasks are kept, labels or a board, which board,
 how stages and priorities match, the task marker (with Jira), how the project is run and tested, the
-base branch, and how changes are merged. Your open tasks follow, with the same stage and priority.
+base branch, how changes are merged, and the description of your project. Your open tasks follow, with the same stage and priority.
 
 ### Moving to another tracker
 
@@ -234,6 +247,7 @@ numbered version.
 |---|---|
 | `CLAUDE.md` | A short index that every session reads first |
 | `docs/buildhand.md` | This repository's settings: the tracker, how stages are shown, how to run and test |
+| `docs/project-description.md` | What your project is, once you have confirmed it |
 | `docs/wordbook.md` | The words your project uses, so they mean one thing everywhere |
 | `docs/decisions/` | One dated file per decision, so later work respects it |
 
@@ -272,6 +286,7 @@ that the instructions fit together, not that they work when followed. What to kn
 - Keeping a split task as the parent of its parts is new, and has not been tried with a real Jira project.
 - Flagging blocked tasks in Jira follows how Jira describes its flag, and has not been tried on a real
   project.
+- The project description is new, and has not been tried yet in a real project.
 - Tasks that change settings in an outside tool are new, and have not been tried yet with any tool.
 - Moving tasks to another tracker is new, and has not been tried with a real Jira project.
 - In a repository you cannot write to, cofounder cannot see who has write access. It relies on

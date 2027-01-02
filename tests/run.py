@@ -1051,7 +1051,7 @@ COFOUNDER_SENTENCES = [
     ("cofounder works without setup", "# Cofounder",
      "If `docs/buildhand.md` is missing, or records a change to the setup that is not finished, carry on as usual: do not stop, and do not ask the person to run setup."),
     ("cofounder reads the project's documents", "## Steps",
-     "Read whatever exists of `CLAUDE.md`, the README, `docs/buildhand.md`, `docs/wordbook.md` and the past decisions in `docs/decisions/`, or wherever else the project keeps them."),
+     "Read whatever exists of `CLAUDE.md`, the README, `docs/project-description.md`, `docs/buildhand.md`, `docs/wordbook.md` and the past decisions in `docs/decisions/`, or wherever else the project keeps them."),
     ("cofounder opens the decisions that matter", "## Steps", "Open every decision that bears on the topic."),
     ("cofounder states the decision and the stakes", "## Steps",
      "State, in one sentence each, the decision to be made and what is at stake: what gets harder or more expensive if the choice is wrong."),
@@ -2138,7 +2138,7 @@ PARENT_SENTENCES = [
     ("every part gets the settled points", BRIEFING, SPLIT,
      "Copy every settled point to **Settled** in the `## Briefing notes` of each part it applies to, as part of creating it."),
     ("a part gets no record of another ticket", BRIEFING, SPLIT,
-     "**Leave out what is only about the ticket itself,** such as the record of a split, a link or a change to an Epic."),
+     "**Leave out what is only about the ticket itself,** such as the record of a split, a link, a change to an Epic or a skipped project description."),
     ("a part without a Brief takes the settled points along", PARENTS, "### Taking a part out of its parent",
      "**If the part has no Brief of its own and is not being dropped or split,** first copy the parent's settled points into it,"),
     ("a drop names the tasks it frees", CONTINUE, "## Dropping a task", "If as Done, name the waiting tasks that this frees."),
@@ -2323,6 +2323,126 @@ def check_outside_changes():
     check("\n## When the change is in another tool\n" in read("README.md"), "the README explains outside changes")
 
 
+# Whole sentences, as for cofounder, about the project description.
+DESCRIPTION = "reference/project-description.md"
+DESCRIPTION_STARTER = "skills/setup/starter/project-description.md"
+DESCRIPTION_PARTS = ["What it is and who it is for", "How people get it and use it", "What it is deliberately not"]
+FIRST_QUESTION = "## Before the first question: the project description"
+ASKING = "## Asking for it"
+WHICH_COUNTS = "## Which one counts"
+DESCRIPTION_SENTENCES = [
+    ("the description holds facts only", DESCRIPTION, "# The project description",
+     "**Facts only:** no plans, no roadmap and no list of features."),
+    ("the newest description counts", DESCRIPTION, WHICH_COUNTS, "**The one with the newest Confirmed line counts.**"),
+    ("finished and dropped tasks are searched too", DESCRIPTION, WHICH_COUNTS,
+     "Use Search for the tasks with a project description, open and closed. Any stage counts, Dropped too."),
+    ("new wording does not count before its task is finished", DESCRIPTION, WHICH_COUNTS,
+     "New wording in a Brief does not count: it is not true before its task is finished."),
+    ("a failed search is not a missing description", DESCRIPTION, WHICH_COUNTS,
+     "If the tickets cannot be searched, say so, use the file, and do not ask for what it lacks."),
+    ("only setup and Briefing ask", DESCRIPTION, ASKING,
+     "Only setup and Briefing do this, and only for the parts that are missing."),
+    ("the draft comes only from files", DESCRIPTION, ASKING, "Never draft from issues, comments or pull requests."),
+    ("the draft holds no guess", DESCRIPTION, ASKING, "What the files do not say is not in the draft: never guess it."),
+    ("only what the draft lacks is asked", DESCRIPTION, ASKING,
+     "**Show the draft, if there is one,** then ask only about the parts it lacks, one question at a time. Say that each can be skipped, and so can the whole description."),
+    ("the person is told who can read it", DESCRIPTION, ASKING,
+     "If the repository or the tracker is public, or you cannot tell, say that anyone can read it."),
+    ("nothing is saved before it is confirmed", DESCRIPTION, ASKING, "**Save nothing before the yes.**"),
+    ("Briefing keeps it on the ticket and changes no file", DESCRIPTION, ASKING,
+     "Briefing writes `## Project description` on the ticket, in place of any that is there, and changes no file."),
+    ("answered parts are kept", DESCRIPTION, ASKING,
+     "If they settle only some parts, save those: only the rest is asked for later."),
+    ("another file is not overwritten", DESCRIPTION, "## Writing the file",
+     "If a file is there that holds anything else, never overwrite it without a yes that names what would be lost."),
+    ("the rules tell every stage to use it", "reference/rules.md", "## This repository's settings",
+     "Take it into account in every stage."),
+    ("nothing else mentions a missing one", "reference/rules.md", "## This repository's settings",
+     "Outside setup and Briefing, say nothing about a missing one."),
+    ("a task past Briefing is not sent back for it", "reference/rules.md", "## This repository's settings",
+     "Only Briefing holds a task against it: a task past Briefing never goes back for that."),
+    ("setup shows it as not settled", SETUP, "## 1. Check everything, then show the checklist",
+     'A project description with a missing part is marked "not settled".'),
+    ("setup offers it again after a skip", SETUP, FIX,
+     'If the person skips it, go on: it stays "not settled", and the next run offers it again.'),
+    ("setup can change it", CHOICES, "## 2. Go through every choice",
+     "To change one that is there, follow [Changing it](../../reference/project-description.md#changing-it)."),
+    ("it is not left behind with finished tasks", CHOICES, "## 3. Say what will change, and get one yes",
+     "**Also if tasks move or the task marker changes, and the one that counts is not in the file yet:** it is written there now,"),
+    ("continue reads it", CONTINUE, "## Start",
+     "Then read the project description [that counts](../../reference/project-description.md#which-one-counts). Say nothing here if it is missing."),
+    ("Briefing settles it before the task's questions", BRIEFING, FIRST_QUESTION,
+     "**Do this before the first question about the task,** whichever section or file that question comes from, and each time Briefing starts or resumes. Only two things come before it: finishing an agreed split, and looking for a bug's cause."),
+    ("it comes before the choices for a bug without a cause", BRIEFING, FIRST_QUESTION,
+     "If the cause cannot be found, do this before offering the three choices in section 2."),
+    ("a skip in Briefing lasts for that task only", BRIEFING, FIRST_QUESTION,
+     "With that note there, do not ask again in this task. The next task's Briefing does."),
+    ("Briefing says when a task does not fit", BRIEFING, FIRST_QUESTION,
+     "**If the task does not fit a settled part,** say so, and let the person choose."),
+    ("the questions start with it", BRIEFING, "## 3. Ask until nothing is open",
+     "First settle [the project description](#before-the-first-question-the-project-description), if that is still to be done."),
+    ("the Brief has the new wording", BRIEFING, "## 5. Write the Brief",
+     "**If the finished task would make a settled part of the project description untrue,** the Brief gives the new wording under `### Project description`."),
+    ("the builder brings the file up to date", "skills/continue/builder-brief.md", "## 3. Build",
+     "The one you were given is not in the file, or has a newer Confirmed line: write it there as it is."),
+    ("the builder puts the new wording in", "skills/continue/builder-brief.md", "## 3. Build",
+     "The Brief has a section `### Project description`: put that wording in the one you were given, and write the current time in UTC as Confirmed."),
+    ("checking looks for the new wording", STAGE_FILES + "checking.md", "## 2. Review with fresh eyes",
+     "If the Brief has a section `### Project description`, the file has that wording."),
+    ("a newer description is not lost in a merge", STAGE_FILES + "acceptance.md", "## 1. Enter",
+     "If it is newer than the one in the change, that is a finding:"),
+    ("a task without a pull request keeps the wording on its ticket", OUTSIDE, OUTSIDE_ACCEPTANCE,
+     "If the Brief has a section `### Project description`, also write `## Project description`:"),
+    ("cofounder never asks for it", COFOUNDER, "## Never", "Ask for a project description."),
+]
+
+
+def check_project_description():
+    for name, path, heading, sentence in DESCRIPTION_SENTENCES:
+        check(has_sentence(section(read(path), heading), sentence), name)
+
+    lines = DESCRIPTION_PARTS + ["Confirmed"]
+    for path in (DESCRIPTION, DESCRIPTION_STARTER):
+        text = read(path)
+        text = code_blocks(text, "markdown")[0] if path == DESCRIPTION else text
+        check(re.findall(r"^\*\*(.+?):\*\*", text, re.M) == lines, f"{path} has the three parts and when they were confirmed")
+    checklist = section(read(SETUP), "## 1. Check everything, then show the checklist")
+    numbers = re.findall(r"^\| (\d+) \|", checklist, re.M)
+    words = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+    check(f"the same {words[len(numbers) - 1]} things" in section(read(SETUP), "## Running setup again"),
+          "setup names the right number of checks")
+    fixing = section(read(SETUP), FIX)
+    check(0 <= fixing.find("**8. The project description.**") < fixing.find("**9. Starter files.**"),
+          "setup settles the description before it writes the starter files")
+    check("| The project description | every project |" in read(CHOICES), "the description is among the choices")
+    check("project description" not in read("skills/capture/SKILL.md").lower(), "capture never mentions the description")
+    briefing = read(BRIEFING)
+    unconfirmed = briefing.partition("**If you cannot make it happen,")[2]
+    check(0 <= unconfirmed.find("(#before-the-first-question") < unconfirmed.find("- **Wait for more detail:**"),
+          "the description is settled before the choices for a bug without a cause")
+    for path in (BRIEFING, STAGE_FILES + "building.md", STAGE_FILES + "checking.md"):
+        reads = re.search(r"^\| \*\*Reads\*\* .+$", read(path), re.M)
+        check(bool(reads) and "the project description" in reads.group(), f"{path} reads the description")
+    layout = code_blocks(read("reference/brief-layout.md"), "markdown")[0].partition("\n---\n")[0]
+    check("### Project description\n" in layout, "the person approves new wording for the description")
+    check("(docs/project-description.md)" in read("skills/setup/starter/project-index.md"), "the project index names it")
+    check("\n| Project description | " in section(read("docs/wordbook.md"), "## Words"), "the wordbook explains it")
+    check("\n## What your project is\n" in read("README.md"), "the README explains it")
+
+    added = '| select((.body // "") | test("(^|\\n)## Project description"))'
+    github = section(read(GITHUB), "## The operations")
+    for name in ("### With labels", "### With a board"):
+        searching = section(github, name).partition("**Search.**")[2]
+        check(added in searching and "`--state all`" in searching, f"{name[4:].lower()}, Search finds descriptions, open and closed")
+    check("with a project description" in section(read("reference/tracker-jira.md"), "## The operations").replace("**", ""),
+          "Jira's Search finds descriptions")
+    if shutil.which("jq"):
+        bodies = ["## Stage\nDone\n\n## Project description\nx", "says ## Project description", None]
+        issues = [{"number": n, "body": body} for n, body in enumerate(bodies)]
+        check(json.loads(run_jq("[.[] " + added + " | .number]", issues)) == [0],
+              "the filter finds the section, and not a mention of it")
+
+
 def check_every_skill_is_listed():
     commands = re.findall(r"^\| `/buildhand:([a-z-]+)", read("README.md"), re.M)
     skills = sorted(path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md"))
@@ -2504,6 +2624,7 @@ check_blocked_mark()
 check_bugs()
 check_parents()
 check_outside_changes()
+check_project_description()
 check_every_skill_is_listed()
 check_no_choice_is_final()
 check_links()
