@@ -166,8 +166,8 @@ task is now. The stage, the priority and the rest of the ticket stay as they are
   - **Ready to build or later:** say that the approved Brief does not explain the cause, and offer to go
     back to Briefing. On a yes, note under **Still open** that the Brief has to explain the cause, move the
     task to Briefing, and do the same as there. On a no, leave the Brief as it is.
-- **A bug that is an idea after all:** leave its text as it is. In Briefing, take "Why it happens" out of a
-  Brief already drafted.
+- **A bug that is an idea after all:** take out each part of the bug report that says only "Not known.", and
+  keep everything the person said. In Briefing, take "Why it happens" out of a Brief already drafted.
 
 Say what the task is now. Then carry on with what you were doing, or end.
 

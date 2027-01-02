@@ -31,10 +31,10 @@ GitHub. This keeps you from asking the person anything the project can already a
 
 **If the task is a bug, or describes something broken, make it happen first.** Do this for an idea too,
 without asking whether it is a bug: never raise a task's kind yourself. Run the relevant test or
-start the project (the run command is in `docs/buildhand.md`) and trigger the problem. Find
-the confirmed cause. If you need to add temporary logging, do it in a throwaway working
-copy and remove it afterwards. Stop at the cause: the fix belongs to Building. Note the cause and
-how to make it happen under **Settled**. Skip this if **Settled** already has the cause, or a best
+start the project (the run command is in `docs/buildhand.md`) and trigger the problem. This is your
+work, not the read-only helper's. Always do it in a throwaway working copy that you remove afterwards,
+never in the person's own checkout. Find the confirmed cause, and stop there: the fix belongs to
+Building. Note the cause and how to make it happen under **Settled**. Skip this if **Settled** already has the cause, or a best
 guess the person chose, unless it is marked as wrong.
 
 **If Still open says that the cause proved wrong,** confirmed or not, mark it as wrong under **Settled**
@@ -42,15 +42,19 @@ and start from what the builder found. If that confirms the real cause, note it 
 rewrite the Brief. Otherwise look for it again from there, and if you still cannot confirm it, offer the
 three choices below. Then take the point out of **Still open**.
 
-**If you cannot make it happen, or cannot confirm its cause,** say what you tried, and let the person
-choose. Recommend one, with a reason:
+**If you cannot make it happen, or cannot confirm its cause,** first note what you tried under
+**Settled**, and the choice below under **Still open**. Then say what you tried, and let the person choose.
+Recommend one, with a reason:
 
-- **Wait for more detail:** say what would help. Note what you tried and what is needed under **Still
-  open**, post a `[buildhand]` comment, and stop, leaving the task in Briefing. Once there is more, try
-  again. If there is still nothing new, offer the same three choices.
+- **Wait for more detail:** say what would help. Add it to the choice under **Still open**, post a
+  `[buildhand]` comment, and stop, leaving the task in Briefing.
 - **Drop it:** follow [Dropping a task](../SKILL.md#dropping-a-task).
-- **Go ahead on a best guess:** note under **Settled** what you tried, your best guess, and that the
-  person chose to go ahead with the cause unconfirmed. Then carry on.
+- **Go ahead on a best guess:** note under **Settled** your best guess, and that the person chose to go
+  ahead with the cause unconfirmed. Then carry on.
+
+**If the choice is already under Still open when you resume,** do not repeat what was tried: ask for the
+choice again. Try again only if there is new detail, starting from it. Take the choice out of
+**Still open** once the cause is found or the person has chosen to go ahead.
 
 Never choose for them, and never present a guess as the cause.
 
@@ -128,7 +132,8 @@ Then stop. Each part is continued on its own with `/buildhand:continue`.
 
 Read [`../../../reference/brief-layout.md`](../../../reference/brief-layout.md) and write
 `## Brief` onto the ticket from what was settled. For a bug, it explains the cause in the part
-the person approves, and says so if the cause is unconfirmed. This step is never skipped, even when
+the person approves, and says so if the cause is unconfirmed. If it is,
+"Left out on purpose" says that the problem may still happen. This step is never skipped, even when
 the person wants to start building straight away.
 
 ## 6. The Brief gate

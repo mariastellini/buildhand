@@ -33,7 +33,8 @@ What that person will be able to do, or will see, once this is built. Plain stat
 one per line.
 
 ### Left out on purpose
-What this task does not do, so nobody expects it.
+What this task does not do, so nobody expects it. If the cause is unconfirmed, say here that the problem
+may still happen if the guess is wrong, and that the checks below cannot show that it is gone.
 
 ### How we will know it works
 A short numbered list of things to try. Each one says what to do and what should happen.
