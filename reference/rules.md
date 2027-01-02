@@ -19,8 +19,8 @@ and whether the result is right. You decide **how**.
 ## This repository's settings
 
 Read `docs/buildhand.md` in the repository before anything else. It names the tracker, the
-project, the task marker, the stage map, the base branch and the commands that run and
-test the project. If the file is missing, stop and tell the person to run
+project, the task marker, the stage map, the base branch, the commands that run and
+test the project, and how it is released. If the file is missing, stop and tell the person to run
 `/buildhand:setup`.
 
 **If the settings have a section `## Unfinished switch` or a row Board setup, stop** before
@@ -242,6 +242,8 @@ branch or a working copy.
 questions are not gates. [outside-changes.md](../skills/continue/outside-changes.md) says how to make, check,
 accept and undo them.
 
+**The one exception is a [release](#releases),** where one yes covers all the steps that were shown.
+
 **Keep private things from the tool off the ticket,** from capture on: its title and text, the notes, the
 Brief, `## Change` and every comment. That means no screenshot, and no name or address from the tool, such as
 a person's or a channel's. Describe the setting in plain words instead. If you are not sure whether something is private, treat
@@ -249,6 +251,14 @@ it as private.
 
 What setup changes in a tool, and the marks, labels and stages buildhand keeps on its own
 tasks, are not outside changes: they have their own rules.
+
+## Releases
+
+A **release** gets everything accepted since the last one to the people who use the project. Accepting a task
+never releases it, and a release never happens by itself. Only [the release skill](../skills/release/SKILL.md)
+makes one, when the person asks for it and after **one yes to the whole release**. That yes covers every step that
+was shown, in outside tools too, and the release's own file change, such as a new version number. That change
+needs no task and no acceptance. [releasing.md](releasing.md) says how the way of releasing is recorded.
 
 ## Dependencies
 
@@ -363,7 +373,8 @@ it still carries the task marker**. Do not change, continue or count it: the tas
 - All building of files happens in a separate working copy on its own branch. Never build in the
   person's main checkout.
 - Merge only after the person's explicit acceptance in the current session, and only when
-  every check on the pull request is green.
+  every check on the pull request is green. For [a release's own file change](#releases), the yes to the
+  release takes the place of the acceptance.
 - Never commit a password, key, token or `.env` file.
 - Never write a file path or a line number into a task or a Brief: they go out of date.
 - Say what happened truthfully. If a step failed or was skipped, say so.

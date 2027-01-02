@@ -26,5 +26,7 @@ any session can resume any task, and there is a record of why each change was ma
 
 - Nothing is merged without the owner's explicit acceptance.
 - A change to the settings of an outside tool is live at once, so the owner is also asked before each one.
+- A release needs no task. One yes from the owner covers it, with the file change it needs, such as a new version
+  number.
 - Ideas are captured as tasks first, even small ones.
 - The settings for this live in `docs/buildhand.md`.

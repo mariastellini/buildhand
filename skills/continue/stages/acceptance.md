@@ -63,6 +63,9 @@ If something is not right when they try it, it is a finding. Record it, go back 
 
 ## 5. The Acceptance gate
 
+First say in one sentence whether merging puts this live, or that you do not know, as [Around accepting a
+change](../../../reference/releasing.md#around-accepting-a-change) says.
+
 Ask for their decision in these words, so that an acceptance is unmistakable:
 
 - **Accept** - the work does what the Brief said. buildhand merges it.
@@ -115,7 +118,9 @@ On **Accept**:
    blocked or what it still waits for.
 7. If the task is a part, look whether its parent can close now, as
    [Closing a parent](../parents.md#closing-a-parent) says.
-8. Tell the person in one or two sentences that it is merged and the task is Done.
+8. Tell the person in one or two sentences that it is merged and the task is Done. If it is not live yet, end with
+   the one line in [Around accepting a change](../../../reference/releasing.md#around-accepting-a-change): how many
+   accepted changes are waiting, and how to release them. Ask nothing.
 
 If the merge is refused (a conflict, a rule on the repository, missing permission), do not
 force it. Say plainly what stopped it. A conflict goes back to the builder to bring the

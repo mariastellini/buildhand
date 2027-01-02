@@ -18,7 +18,7 @@ person and what the stages are.
 | Setup does itself | Setup only guides |
 |---|---|
 | Create a local git repository | Install software on the person's computer |
-| Write the starter files in the repository, and the project description once the person confirms it | Create a repository on GitHub |
+| Write the starter files in the repository, and the project description and how the project is released once the person confirms them | Create a repository on GitHub |
 | Write a first automated test workflow | Connect the Atlassian connector |
 | Add `.buildhand/` to `.gitignore` | Change the Jira project: its statuses, work types, priorities or board |
 | Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
@@ -66,11 +66,12 @@ the link to the tracker that `## Tracker` names now, as an exception to [Showing
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The project description is settled | no part is missing, as [Which one counts](../../reference/project-description.md#which-one-counts) says |
-| 9 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
+| 9 | How changes reach people is settled | an answer is settled, as [Which answer counts](../../reference/releasing.md#which-answer-counts) says |
+| 10 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
 
-Show the result as a short list with a plain mark for each: done, missing, or needs you. A project
-description with a missing part is marked "not settled".
-If the tracker is already set, show its link with this list, and the board's if there is
+Show the result as a short list with a plain mark for each: done, missing, or needs you. A project description
+with a missing part is marked "not settled". So is how changes reach people, without an answer. With one, show the
+answer in a few words. If the tracker is already set, show its link with this list, and the board's if there is
 one, as [Showing the link to the tracker](#showing-the-link-to-the-tracker) describes.
 
 **If `docs/buildhand.md` already named a tracker when this run started,** do two things before
@@ -275,7 +276,14 @@ builds and checks every task with it in mind. Then follow
 person skips it, go on: it stays "not settled", and the next run offers it again. Do not offer it here if it was
 kept, changed or left with the other choices in this run.
 
-**9. Starter files.** Write any that are missing, from the files in
+**9. How changes reach people.** If this is not settled, say in one sentence what it is for: buildhand says before
+each acceptance whether merging puts the change live, and helps to release what is not. Then follow [Asking for
+it](../../reference/releasing.md#asking-for-it). If `docs/buildhand.md` does not exist yet, keep the answer and
+write it with the starter files. If the person skips it, go on: it stays "not settled", and the next run or the
+first release offers it again. Do not offer it here if it was kept, changed or left with the other choices in this
+run.
+
+**10. Starter files.** Write any that are missing, from the files in
 [`starter/`](starter/), filling in what you learned above. In `docs/buildhand.md`, keep only
 the tracker in use and, for GitHub Issues, only the display in use. Step 5a may have
 written that file already, in this run or an earlier one, to record a board: if so, fill in
@@ -378,7 +386,7 @@ as found. Ask in this order, and stop at the first real answer:
 | 1 could not tell, and 2 does not list Flagged | nothing: leave the row as it is, or out if there is none. Say that you could not tell, and that setup will look again once there is a task |
 
 If that differs from the row, or the row is missing or still in angle brackets, say what you found, and
-write the row on a yes, or with the other settings in step 9 if the file does not exist yet.
+write the row on a yes, or with the other settings in step 10 if the file does not exist yet.
 
 If it is `none`, say that the flag is not on the project's edit screen, that a Jira administrator can add
 "Flagged" there, and that running setup again then picks it
@@ -403,18 +411,20 @@ Finish this way on every run, including when setup stops early or the person ask
    and leave this advice out.
    If a switch or a move is unfinished, offer no commit: say that running setup again finishes it.
 3. Say what is still theirs to do, if anything, as a numbered list.
-4. When everything is done, or only the project description is not settled, tell them the two commands they will use:
-   `/buildhand:capture` to file a bug or an idea, and `/buildhand:continue <key>` to work on one.
+4. When everything is done, or only the project description or how changes reach people is not settled, tell them
+   the three commands they will use: `/buildhand:capture` to file a bug or an idea, `/buildhand:continue <key>` to
+   work on one, and `/buildhand:release` to get accepted changes to the people who use the project. Leave out the
+   last one if merging puts changes live.
 
 ## Running setup again
 
-On a repository that is already set up, setup checks the same nine things and shows the
+On a repository that is already set up, setup checks the same ten things and shows the
 link to the tracker, and to the board if there is one, both with the first checklist and in the
 final summary, even when nothing needs fixing.
 
 Then, as [`change-choices.md`](change-choices.md) says, it finishes a switch or a move that stopped
 part-way, or goes through every choice in turn with the current answer filled in. A project
-description that is not settled is offered with them. The person
+description that is not settled is offered with them. So is how changes reach people. The person
 keeps or changes each one. If they keep them all, no setting changes, and no task
 changes except a blocked mark that was out of date. If they change how tasks are shown or found, every open task follows, with the same stage and priority.
 If they change the tracker or the Jira project, the tasks move there, as [`move-tasks.md`](move-tasks.md)

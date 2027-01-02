@@ -77,6 +77,7 @@ the display in use. Write nothing yet.
 | How the project is tested | every project | Test command | its row only |
 | The base branch | every project | Base branch | its row only |
 | How changes are merged | every project | Merge method | its row only |
+| How changes reach people | every project | Merging puts changes live, How changes reach people, Who gets them, Version number, Steps to release, Last release found by, Arrival checked by | its row only |
 | The project description | every project | none: it has [a file of its own](../../reference/project-description.md) | its file only |
 
 How bugs are marked is not in the table, because it is not a choice. On GitHub it is always the label
@@ -128,6 +129,11 @@ Notes on single choices:
   at the old one: name any that belong to a task.
 - **How changes are merged.** Offer only the ways the repository allows:
   `gh repo view <owner/name> --json mergeCommitAllowed,rebaseMergeAllowed,squashMergeAllowed`.
+- **How changes reach people.** These rows are one choice, with [a section of its
+  own](../../reference/releasing.md#what-is-recorded). Show [the answer that
+  counts](../../reference/releasing.md#which-answer-counts) in plain words, also if it is not in this checkout
+  yet. If none is settled, say so, and offer to settle it now or leave it. To settle or change it, follow [Asking
+  for it](../../reference/releasing.md#asking-for-it), and write the section with the yes in section 3.
 - **The project description.** Show the one that counts. If a part is missing, say that it is not settled, and offer
   to do it now with [Asking for it](../../reference/project-description.md#asking-for-it), or to leave it. To change
   one that is there, follow [Changing it](../../reference/project-description.md#changing-it). Agree the text
