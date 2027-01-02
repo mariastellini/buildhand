@@ -1,7 +1,8 @@
 # Building
 
 Make the change the Brief describes, in a separate working copy, and open a pull request.
-The person is not needed in this stage.
+The person is not needed in this stage, unless [setup's files](../../../reference/setup-files.md) are not
+merged yet.
 
 | | |
 |---|---|
@@ -11,15 +12,29 @@ The person is not needed in this stage.
 
 ## 1. Enter
 
-1. Move the task to **Building** (nothing to do if it is already there).
-2. **Read the ticket again** with the tracker's Read operation, which checks who wrote it.
+1. **See whether setup's files are merged,** before anything is moved or built, as [Are they
+   merged?](../../../reference/setup-files.md#are-they-merged) says. Skip this if the Brief has a section
+   `### Outside changes`, if the ticket has a section `## Parts`, or if `## Change` holds a pull request.
+   **If any are not merged, the build does not start.** Say why: a build starts from the merged version of the
+   project, and these files are not in it. Then [make the offer](../../../reference/setup-files.md#make-the-offer),
+   with these two choices:
+   - **Merge them and build:** on a yes, follow [Merge them](../../../reference/setup-files.md#merge-them). Once
+     they are merged, carry on with 2 without asking again.
+   - **Not now:** the task stays at **Ready to build**, or at Building if it was there already. Say that it
+     waits for these files, and that continuing it makes the offer again.
+
+   **If you cannot tell, can make no offer, or the merge does not go through,** the build waits in the same way: leave
+   the stage as it is, say what is needed, and stop. Each time the build waits, post one `[buildhand]` comment
+   that says so, unless the last one already does.
+2. Move the task to **Building** (nothing to do if it is already there).
+3. **Read the ticket again** with the tracker's Read operation, which checks who wrote it.
    Always, even if this session wrote the Brief: an edit made in the tracker wins over anything
    in the conversation. If there is no `## Brief`, move the task back to Briefing and follow
    [briefing.md](briefing.md). If it has a section `## Parts`, it is a parent, which is never built: follow
    [parents.md](../parents.md#continuing-a-parent) instead.
    **If the Brief has a section `### Outside changes`,** there is nothing to build here: follow
    [outside-changes.md](../outside-changes.md#building-make-the-changes) instead.
-3. Tell the person once, in one sentence, that you are building and will come back when
+4. Tell the person once, in one sentence, that you are building and will come back when
    there is something for them to try.
 
 ## 2. Hand the work to a builder

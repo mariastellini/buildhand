@@ -87,8 +87,10 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    described there, which also says what comes next. In Captured or Briefing that is only to take the
    link out and carry on with the stage: the Brief still has to be approved.
 
-7. **Check the repository.** Fetch the base branch. If the main checkout has uncommitted
-   changes, say so and carry on: building never touches it. Then read the project description
+7. **Check the repository.** Fetch the base branch. If it is not on GitHub yet, carry on. If the main checkout has
+   uncommitted changes, say so, and that builds will not have them, and carry on: building never touches it. Files that
+   setup wrote and that are not merged hold up no filing and no Briefing. Building looks for them before it
+   starts. Then read the project description
    [that counts](../../reference/project-description.md#which-one-counts). Say nothing here if it is missing.
 
 8. **Name the session after the task,** in the Claude desktop app. Do this yourself: a helper agent

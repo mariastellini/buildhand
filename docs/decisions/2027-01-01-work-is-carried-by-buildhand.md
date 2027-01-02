@@ -1,7 +1,7 @@
 # Work on this project is carried by buildhand, with two decisions per task
 
 - **Date:** 2027-01-01
-- **Standing:** in force, except that outside changes need a yes each and are not merged: see 2027-01-02-outside-changes-need-their-own-yes.md
+- **Standing:** in force, except that outside changes need a yes each and are not merged: see 2027-01-02-outside-changes-need-their-own-yes.md; and except that the files setup writes are merged on one yes, without a task: see 2027-01-02-setups-files-are-merged-on-one-yes.md
 
 ## What we decided
 

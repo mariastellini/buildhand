@@ -24,7 +24,8 @@ any session can resume any task, and there is a record of why each change was ma
 
 ## What follows from it
 
-- Nothing is merged without the owner's explicit acceptance.
+- Nothing is merged without the owner's explicit acceptance. The one exception is the files that buildhand's setup
+  wrote: they belong to no task, and are merged on the owner's one yes.
 - A change to the settings of an outside tool is live at once, so the owner is also asked before each one.
 - Ideas are captured as tasks first, even small ones.
 - The settings for this live in `docs/buildhand.md`.

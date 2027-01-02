@@ -102,7 +102,7 @@ status; the exact stage is always written on the ticket under `## Stage`.
 | Setting | Value |
 |---|---|
 | GitHub repository | `<owner>/<name>` |
-| Base branch | `main` |
+| Base branch | `<the base branch, such as main>` |
 | Merge method | squash |
 | Run command | `<how to start the project>` |
 | Test command | `<how to run the tests>` |

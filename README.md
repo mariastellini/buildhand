@@ -254,15 +254,28 @@ numbered version.
 | `docs/wordbook.md` | The words your project uses, so they mean one thing everywhere |
 | `docs/decisions/` | One dated file per decision, so later work respects it |
 
+A build starts from the merged version of your project on GitHub, so nothing can be built until these files
+are merged. At the end, setup offers two choices:
+
+- **Merge them now,** which it recommends. One yes is enough: buildhand opens a pull request, waits for the
+  automated checks and merges it. In a brand-new project the files become its first version on GitHub.
+- **Review them first.** You can already file and brief tasks. When the first build is due, it waits, and buildhand
+  offers to merge the files again.
+
+Only setup's files are taken. Your other files stay as they are, and builds have only what is on GitHub. If a check
+fails or GitHub does not allow the merge, buildhand says what happened, and builds keep waiting.
+
 ## What buildhand will not do
 
-- Merge without your explicit acceptance, or while a check is failing.
+- Merge without your explicit acceptance, or while a check is failing. Setup's own files belong to no task, so your
+  one yes to merging them is enough.
 - Change or undo a setting in an outside tool for a task without your yes to that one change, or enter a
   password, key or token for you.
 - Create a repository, or change your Jira project, during setup. Those steps stay with
   you. The only things setup adds to your GitHub account are its labels, issues for tasks you move
   there and, if you choose a project board, either a new board or the columns, priorities and view your
-  own board lacks, with cards for your tasks. It adds them after you say yes.
+  own board lacks, with cards for your tasks. In the repository itself, it adds its own files. It adds all of these
+  only after you say yes.
 - Change a task or a board when you change your setup, before you say yes. Then it updates only
   its own tasks. When tasks move, it closes their originals with a link. Otherwise it changes only open
   ones: it writes their stage and priority on them, shows them the new way, and
@@ -290,6 +303,7 @@ that the instructions fit together, not that they work when followed. What to kn
 - Flagging blocked tasks in Jira follows how Jira describes its flag, and has not been tried on a real
   project.
 - The project description is new, and has not been tried yet in a real project.
+- Merging setup's files on one yes is new. Its git steps are tested, but not yet with a real project on GitHub.
 - Tasks that change settings in an outside tool are new, and have not been tried yet with any tool.
 - Moving tasks to another tracker is new, and has not been tried with a real Jira project.
 - In a repository you cannot write to, cofounder cannot see who has write access. It relies on
