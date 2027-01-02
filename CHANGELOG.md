@@ -3,7 +3,7 @@
 What changed in each version of buildhand, newest first. The README says
 [how to get a new version](README.md#updates).
 
-## Unreleased
+## 0.3.0
 
 - The tracker shows which tasks are blocked: with a "blocked" label on GitHub, and with the flag on the
   card in Jira. buildhand keeps this up to date, and corrects it whenever it reads the open tasks. In

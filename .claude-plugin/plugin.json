@@ -1,6 +1,6 @@
 {
   "name": "buildhand",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "You make the product decisions; buildhand carries each task from idea to merged change. Two decisions per task: approve the Brief, accept the result.",
   "author": {
     "name": "Maria Stellini"

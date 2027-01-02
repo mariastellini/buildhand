@@ -236,7 +236,7 @@ numbered version.
 
 ## Status
 
-Version 0.2.0. GitHub Issues and Jira are the supported trackers. Hosted
+Version 0.3.0. GitHub Issues and Jira are the supported trackers. Hosted
 previews and other trackers are not included yet.
 
 buildhand is early, and made of written instructions that Claude follows. Its automated tests check
