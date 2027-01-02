@@ -65,11 +65,12 @@ Progress"), so list the ticket's transitions and choose the one whose **target s
 matches.
 
 If none leads there directly, go through the statuses in between, by the route already found if there is
-one. List the transitions again after each one. If a status leads nowhere new, go back and try the next one.
-Except to go back, never enter the same status twice, and enter a status in Jira's Done category only if the
-stage is Done or Dropped. If a transition asks for a field, such as a resolution, ask the person what to put
-in it. If there is no way through, or Jira refuses, take the ticket back to the status it had, if it can be,
-and stop. Say which status it is in and which change is missing. Never settle for a different status.
+one. List the transitions again after each one. If a status leads nowhere new, go back to an earlier status
+that still has a change not tried, and try that one. Except to go back, never enter the same status twice,
+and enter a status in Jira's Done category only if the stage is Done or Dropped. If a transition asks for a
+field, such as a resolution, ask the person what to put in it. If there is no way through, or Jira refuses,
+take the ticket back to the status it had, if it can be, and stop. Say which status it is in and which
+change is missing. Never settle for a different status.
 
 **Comment.** `addOrEditJiraIssueComment` with the one line, which starts `[buildhand]`.
 The link to a comment is `https://<site>/browse/<ticket key>?focusedCommentId=<comment id>`.

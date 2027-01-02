@@ -48,7 +48,7 @@ checks only read: ask no question and change nothing until the checklist has bee
 If `docs/buildhand.md` has a section `## Unfinished switch`, do not check the labels, the board or
 the Jira maps for check 5: mark it "unfinished", and say that a switch stopped part-way. If its
 row Kind says `move`, mark check 4 "unfinished" too, and show the link to the tracker that `## Tracker` names
-now.
+now, as an exception to [Showing the link to the tracker](#showing-the-link-to-the-tracker).
 
 | # | Check | How |
 |---|---|---|

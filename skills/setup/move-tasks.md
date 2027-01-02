@@ -405,10 +405,18 @@ row whose **Original closed** is not `-`. Find the original by its key, which al
 gone. On GitHub, if it is no longer a trusted person's issue, leave it, write `left open` and say so.
 
 1. **Read it and its comments that count once more.** Compare them with the new ticket, and bring over, as
-   in step 3, whatever a person added or changed that is not there yet. If a lookup fails, stop and say so.
-   **If Public copy agreed is `no`, copy nothing.** If there was something to bring over, write
-   `yes, not all copied` in point 5. **If a comment is brought over to a task that is Ready to build or later,**
-   name it now and again in step 9, and say that it may change the approved Brief.
+   in step 3, whatever a person added or changed that is not there yet. Bring over too, as in step 4,
+   anything it waits for that was added late. If a lookup fails, stop and say so. **If Public copy agreed is
+   `no`, copy nothing.** If there was something to bring over, write `yes, not all copied` in point 5. **If
+   a comment is brought over to a task that is Ready to build or later,** name it now and again in step 9,
+   and say that it may change the approved Brief.
+
+   **If someone closed it during the move,** name the task and ask whether its new ticket should be finished
+   or dropped too. That is so if it is closed, had no `## Moved to` when you read it, and was closed after
+   its new ticket was created; if you cannot tell when, ask as well. Ask before point 2. **Until the person
+   says yes, the new ticket stays open.** On a yes, it is Done only if it has `## Acceptance`, and otherwise
+   Dropped: follow "Before a task is dropped" in
+   [rules.md](../../reference/rules.md#before-a-task-is-dropped), then rewrite `## Stage` and use Move.
 2. Add `## Moved to` at the end of its description, with the full link to the new ticket. Change nothing
    else in the text.
 3. **Close it,** unless it is closed already. On GitHub, take off the stage and priority labels it carries,
@@ -436,8 +444,8 @@ to add `## Moved to` with the link to it** at the end of its description, if it 
 tasks waiting for it would be released too early. **Name those marked `yes, not all copied`,** with their
 links: what was added there late is only on the original. Say that `/buildhand:continue <new key>` carries
 on with a task. On GitHub, name the strangers' issues and comments that were left out, with how many and a
-link, as [github-authors.md](../../reference/github-authors.md) says. Tell them all this before the record
-is removed, without waiting for a reply.
+link, as [github-authors.md](../../reference/github-authors.md) says. After a stop, count the comments seen
+in this run, and say so. Tell them all this before the record is removed, without waiting for a reply.
 
 Then, last of all, remove the whole `## Unfinished switch` section, and go to
 [After a move](SKILL.md#after-a-move), which says what comes next.
@@ -459,10 +467,11 @@ to try again or to follow [If the move cannot go on](#if-the-move-cannot-go-on).
 
 1. If the tasks go from Jira to GitHub and **Next step** is 8 or lower, look up again who can read the
    repository. If it says `PUBLIC` or the lookup fails, and **Public copy agreed** is not `yes`, give the
-   warning in section 3, say that the tickets already made can be read too, and wait for a clear yes before
-   copying anything more. If it says `INTERNAL`, say that everyone in the organisation will be able to read
-   them, and go on. If it is not public and that row says `no`, write `not needed` there: step 8 then
-   copies as usual.
+   warning in section 3, say that the tickets already made can be read too, that names already copied will
+   be taken out of them but GitHub keeps earlier versions of an edited issue, which readers can open, and
+   wait for a clear yes before copying anything more. If it says `INTERNAL`, say that everyone in the
+   organisation will be able to read them, and go on. If it is not public and that row says `no`, write
+   `not needed` there: step 8 then copies as usual.
 2. If you had to ask: on that yes, write `yes` in that row. Then take the writers' names out of what was
    already copied, as in step 3, and leave them out of what step 8 brings over. **Without it, copy nothing
    more from Jira:**
