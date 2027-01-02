@@ -8,6 +8,14 @@ What changed in each version of buildhand, newest first. The README says
 - Cofounder checks who wrote an issue, comment or pull request on GitHub before reading it, and
   ignores what strangers wrote. Ask it to debate something a stranger wrote, and it treats the text as
   a claim to challenge.
+- buildhand helps you see which tasks depend on each other. Capture records a dependency you mention, and
+  Briefing suggests the ones it finds.
+- Ask what is next, and you see up to five ready tasks, then every blocked task with what it waits for.
+- When a task is split or dropped, buildhand asks what happens to the tasks waiting for it before any is
+  released.
+- You can have a link between tasks removed. buildhand refuses links that would make tasks wait on each
+  other.
+- In Jira, a linked ticket that is not a buildhand task blocks until Jira shows it as done.
 
 ## 0.1.0
 

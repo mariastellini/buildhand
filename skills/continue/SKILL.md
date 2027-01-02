@@ -1,12 +1,12 @@
 ---
 name: continue
-description: Take one buildhand task forward from wherever it sits to the next decision that belongs to the person - through Briefing, building, checking and acceptance, to Done. Use when someone says "continue KEY-12", "pick up KEY-12", "start KEY-12", "work on the next task", "what is next", or wants to resume a task.
+description: Take one buildhand task forward from wherever it sits to the next decision that belongs to the person - through Briefing, building, checking and acceptance, to Done. Use when someone says "continue KEY-12", "pick up KEY-12", "start KEY-12", "work on the next task", "what is next", or wants to resume a task. Also use when someone asks to drop a task, or to add or remove a link between tasks that wait for each other.
 ---
 
 # Continue
 
 Take one task from its current stage towards **Done**, stopping only at the two gates or
-when blocked. The ticket holds all the state, so this works the same in a fresh session as
+at a blocker. The ticket holds all the state, so this works the same in a fresh session as
 in the one that started the task.
 
 Read [`../../reference/rules.md`](../../reference/rules.md) first, then the repository's
@@ -21,8 +21,11 @@ Board setup. If either is there, say that the change to the setup has to be fini
 running `/buildhand:setup` again, and stop. Change nothing on any ticket.
 
 1. **Find the task.** The person gives a key, a number or a link. If they said "the next
-   one", search the open tasks in priority order, show the top five with their stages, and
-   ask which. With no task named at all, ask.
+   one" or "what is next", follow [What is next](#what-is-next). With no task named at all, ask.
+   If they want to drop a task, or to change what one waits for, go to
+   [Dropping a task](#dropping-a-task) or
+   [Changing what a task waits for](#changing-what-a-task-waits-for) after step 2, unless the ticket
+   does not carry the task marker or its stage is already Done or Dropped.
 
 2. **Read the ticket** with the tracker's Read operation, including recent comments. On GitHub this
    starts with who opened the issue. **If it was a stranger, go no further,** whatever its label or
@@ -34,7 +37,7 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    - the ticket does not carry the task marker;
    - it has no priority (send it back through `/buildhand:capture`);
    - its stage is Done or Dropped;
-   - it has an open blocker and its stage is Ready to build or later.
+   - it is blocked and its stage is Ready to build or later. Name each task it waits for.
 
 4. **Work out the stage.** Read `## Stage` on the ticket. If the section is missing, the
    task is Captured. If the stage and the board's status disagree with the stage map, trust
@@ -78,6 +81,22 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
 9. **Say where things stand** in two or three plain sentences: what the task is, which
    stage it is in, and what happens next. Then go to the stage's file.
 
+## What is next
+
+Search the open tasks for "what is next", and show two lists, both in priority order:
+
+1. **Ready:** the first five tasks that are not blocked, whatever their stage. Give each one's key,
+   title, priority and stage.
+2. **Blocked:** every blocked task, however many there are. Give the same, and each unfinished task it
+   waits for, with that task's priority. For a ticket that is not a buildhand task, say that instead of
+   a priority.
+
+If a list is empty, say so. If blocked tasks wait on each other, follow
+"Loops" in [rules.md](../../reference/rules.md#loops).
+
+Then ask which one to take. They can pick a blocked task for its Briefing. If it is already at Ready to
+build or later, step 3 above stops it.
+
 ## Where each stage goes
 
 | Stage on the ticket | Read and follow |
@@ -98,9 +117,28 @@ The person can stop at any time. When a session ends with the ticket changed, po
 
 ## Dropping a task
 
-If the person says to drop a task, confirm once, then move it to Dropped, and add a
-`[buildhand]` comment with their reason. If a pull request is open, ask whether to close
-it; never delete a branch without asking.
+If the person says to drop a task:
+
+1. Find the tasks waiting for it with Search. Name them, and ask about each one:
+   - **Release it:** it no longer waits for this task.
+   - **Drop it too:** then ask the same about the tasks waiting for that one.
+   - **Make it wait for something else:** the person says what.
+2. Confirm the drop once. Until every waiting task has an answer and the drop is confirmed, change
+   nothing.
+3. Carry out the answers, as "Dependencies" in [rules.md](../../reference/rules.md#dependencies) says.
+   Add any new link first, then remove the old one, with the drop as the reason.
+4. Move the task to Dropped, and add a `[buildhand]` comment with their reason. If others are dropped
+   with it, do this for each, starting with the ones that wait for the others.
+
+If a pull request is open, ask whether to close it; never delete a branch without asking.
+
+## Changing what a task waits for
+
+The person can ask for a link to be added or removed at any time, whatever the task's stage. Follow
+"Dependencies" in [rules.md](../../reference/rules.md#dependencies), and say what the task waits for now.
+
+If the task you are working on is now blocked and its stage is Ready to build or later, name what it
+waits for and stop, leaving its stage as it is. Otherwise carry on with what you were doing, or end.
 
 ## Speaking to the person
 
