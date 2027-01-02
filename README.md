@@ -39,7 +39,7 @@ it is live at once.
 
 The ticket holds everything about a task, so you can stop at any point and pick it up in a
 new session with `/buildhand:continue`. In the Claude desktop app, the session is then named after
-the repository and the task, such as "buildhand|12: Debate a direction with a cofounder", unless you chose
+the repository and the task, such as "buildhand | 12: Debate a direction with a cofounder", unless you chose
 its name yourself.
 
 ## Bugs and ideas
