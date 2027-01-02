@@ -64,10 +64,14 @@ ask for a yes there: bring the answers back here.
    any, **say how many there are, with up to five titles, and ask whose they are:**
    - **This project's,** from before: they join the moved ones. Keep the marker.
    - **Another project's, or some of each:** they are kept apart by a different task marker. Ask for
-     one, such as `buildhand-<project name>`: a label on GitHub, a label or work type in Jira. Search for
-     it, and refuse it if any ticket already carries it. The tickets already there are not touched.
+     one, such as `buildhand-<project name>`: a label on GitHub, a label or work type in Jira, and
+     never the label `bug`. Search for it, and refuse it if any ticket already carries it.
+     The tickets already there are not touched.
 
    Never decide this yourself, and go no further without an answer.
+5. **How bugs are marked there.** Once the marker and the maps are settled, work this out as in step 5c of
+   [`SKILL.md`](SKILL.md). It is not a question. In Jira, a field settled in point 1 counts as one that
+   buildhand fills in.
 
 ## 2. Find out what moves
 
@@ -144,11 +148,13 @@ Then show one list of everything that will change, and **wait for a yes:**
 - every task that moves, with its key, title and stage;
 - **how many finished and dropped tasks stay,** unchanged, and that their history stays only in the old
   tracker: if that is ever shut down, it is gone;
-- that each gets a new key, and keeps its title, description, stage, priority and the tasks it waits on;
+- that each gets a new key, and keeps its title, description, stage, priority and the tasks it waits on,
+  and that a bug stays a bug;
 - that comments stay on the original, and how many will be added to descriptions first;
 - what stays behind, from point 8 above, any task that waits on a ticket that does not move, and any change
   of status in Jira that could not be checked;
 - what will be added in the new place: labels, or a board and its parts;
+- how bugs are marked there, and why;
 - this project's tasks that are already there, and how open ones will be shown;
 - each of those that waits for a task that moves: its link will be replaced by one to the new ticket;
 - the pull requests that get a note with the new key;
@@ -235,13 +241,16 @@ task can be filed or continued. Run `/buildhand:setup` again to finish.
   **New place**. Use **New board title** for a new board. If the number is `not created yet` and this
   step may have been started before, first look for a board with that title among the owner's, and ask
   whether it is the one setup was creating.
-- **Jira:** nothing to create. Confirm that every status and priority in the maps is still there.
+- **GitHub, with labels or a board:** also the label `bug`, if it is missing.
+- **Jira:** nothing to create. Confirm that every status and priority in the maps is still there. If bugs are
+  marked with the work type `Bug`, confirm that it can still be used. If not, write the label `bug` in
+  **New place** instead, and say so.
 
 If the record says `join:`, show every open task already in the new place the way just settled: if its
 stage or priority is not written where the new place keeps it, work it out as in section 3 of
-[`change-choices.md`](change-choices.md), then give it its label, card, status and priority. Change
-nothing else on it. If Jira does not let one reach its status, leave it and name it at the end. With
-`another project's`, touch none of the tickets already there.
+[`change-choices.md`](change-choices.md), then give it its label, card, status and priority. If
+its `## Kind` says Bug, give it its mark too, with Set kind. Change nothing else on it.
+If Jira does not let one reach its status, leave it and name it at the end. With `another project's`, touch none of the tickets already there.
 
 ### Step 3. Make a ticket for every task
 
@@ -255,6 +264,8 @@ each:
 3. **Write the description** for the new ticket, outside the repository. Do not change the original.
    Start from the original's description, asked for as Markdown, and keep every section, with these
    changes:
+   - **The task's text, with the three parts of a bug report, and `## Kind`:** as they are, apart from the
+     references below. If there is no `## Kind`, add none: the task still counts as an idea.
    - `## Stage`: as it is, with its date. If it is missing, or is not the stage in the record, write the
      stage in the record with today's date.
    - `## Priority`: only if the new place is a board, straight after `## Stage`, with the priority from
@@ -282,8 +293,8 @@ each:
      that every earlier key can still be found. Never copy a `## Moved to` section.
 4. **Write `creating`** in the row's **New ticket**, and save.
 5. **Create the ticket** in the new place with Create: the same title, this description, the
-   marker and the priority, plus the **Required Jira fields**. The link under `## Moved from` has to be
-   there from the start. Send it once.
+   marker, the priority and the kind in `## Kind`, plus the **Required Jira fields**. The link
+   under `## Moved from` has to be there from the start. Send it once.
 6. **Write the new key in the row at once,** before anything else.
 7. **Show its stage** with Move, without rewriting `## Stage`. If that is refused, or there is no way to
    the status, go on with the next row: step 5 comes back to it.
@@ -343,6 +354,9 @@ with the record alone.) Compare:
 - the comments. Add any that is not reflected in the new ticket yet, such as one written since it was made,
   as in step 3;
 - the stage, in `## Stage` and as the new place shows it, and the priority;
+- `## Kind`, the same as on the original or missing on both, and the mark of a bug, which has to fit it. If the
+  mark does not, use Set kind. **A mark that the tracker refuses does not stop the move:** say so and go on.
+  Step 5c of [`SKILL.md`](SKILL.md) comes back to it afterwards;
 - everything it waits on, in either form step 4 allows: a link between the tickets, or the full link under
   `## Blocked by`. What is Done or Dropped is left out, as in section 2. If what it waits on has changed since
   the record was written, correct **Waits on** and the links. Then the link under `## Moved from`;
@@ -405,7 +419,8 @@ row whose **Original closed** is not `-`. Find the original by its key, which al
 gone. On GitHub, if it is no longer a trusted person's issue, leave it, write `left open` and say so.
 
 1. **Read it and its comments that count once more.** Compare them with the new ticket, and bring over, as
-   in step 3, whatever a person added or changed that is not there yet. Bring over too, as in step 4,
+   in step 3, whatever a person added or changed that is not there yet. If that changes `## Kind`, use Set kind
+   on the new ticket. Bring over too, as in step 4,
    anything it waits for that was added late. If a lookup fails, stop and say so. **If Public copy agreed is
    `no`, copy nothing.** If there was something to bring over, write `yes, not all copied` in point 5. **If
    a comment is brought over to a task that is Ready to build or later,** name it now and again in step 9,
@@ -427,6 +442,7 @@ gone. On GitHub, if it is no longer a trusted person's issue, leave it, write `l
    the right one, as Move in [`../../reference/tracker-github.md`](../../reference/tracker-github.md) says.
 4. **Take the marker off, last.** On GitHub, and in Jira when it is a label, remove that label and no
    other. When it is a Jira work type, change the ticket to the project's ordinary task work type.
+   Otherwise leave the mark of a bug on the original, and never change its `## Kind`.
 5. Read it back, and write `yes` under **Original closed**.
 
 If one cannot be changed or closed, follow [If the move cannot go on](#if-the-move-cannot-go-on).

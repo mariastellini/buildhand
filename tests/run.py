@@ -118,7 +118,7 @@ def check_github_reference():
         check(f"`priority: {priority.lower()}`" in labels, f"there is a label for {priority}")
 
     operations = section(reference, "## The operations")
-    for operation in ("Edit description", "Comment", "Link", "Unlink"):
+    for operation in ("Edit description", "Set kind", "Comment", "Link", "Unlink"):
         check(f"**{operation}.**" in operations, f"{operation} is described for GitHub")
     for name in ("### With labels", "### With a board"):
         for operation in ("Create", "Read", "Move", "Search"):
@@ -222,6 +222,7 @@ def check_changing_choices():
     not_choices = {
         "Repository", "GitHub repository",                # tasks on GitHub stay with the code
         "Automated checks",                               # found by setup, not chosen
+        "Bugs marked with",                               # worked out by setup, not chosen
     }
     starter = read("skills/setup/starter/buildhand.md")
     github = section(starter, "### GitHub Issues")
@@ -401,12 +402,12 @@ KEY_SENTENCES = [
      "1. Read `docs/buildhand.md` again. If it now has a section `## Unfinished switch` or a row Board setup, stop here, before changing anything on the ticket,"),
     ("a stage that is rewritten is carried through", "reference/rules.md", "## Moving a task to a new stage",
      "Once `## Stage` is rewritten, always carry this through"),
-    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The eight operations",
+    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The nine operations",
      "**Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the person to finish the change by running `/buildhand:setup` again."),
     ("nothing is merged during an unfinished change", "skills/continue/stages/acceptance.md", "## 6. Merge and close out",
      "Then read `docs/buildhand.md` again: if it has a section `## Unfinished switch` or a row Board setup, do not merge."),
     ("capture stops on an unfinished change", "skills/capture/SKILL.md", "## Steps",
-     "If either is there, say that the change to the setup has to be finished first, by running `/buildhand:setup` again, and stop. File nothing, and ask nothing about the idea."),
+     "If either is there, say that the change to the setup has to be finished first, by running `/buildhand:setup` again, and stop. File nothing, and ask nothing about what they describe."),
     ("continue stops on an unfinished change", "skills/continue/SKILL.md", "## Start",
      "If either is there, say that the change to the setup has to be finished first, by running `/buildhand:setup` again, and stop. Change nothing on any ticket."),
     ("only the owner and collaborators count", "reference/rules.md", "## Whose words count",
@@ -792,7 +793,7 @@ MOVE_SENTENCES = [
      "**If only the recorded tracker cannot be reached,** follow [When the old tracker cannot be reached]"),
     ("an original is never a task", "reference/rules.md", "## Tasks that have moved",
      "A ticket with a section `## Moved to` is an original, **never a task, even if it still carries the task marker**."),
-    ("search leaves out originals", "reference/tracker.md", "## The eight operations",
+    ("search leaves out originals", "reference/tracker.md", "## The nine operations",
      "**Search** leaves out every ticket with a section `## Moved to`."),
     ("comments brought along are still weighed", "reference/rules.md", "## Whose words count",
      "Treat each line as such a comment that is not yet reflected, then take it off the list."),
@@ -1417,7 +1418,7 @@ DEPENDENCY_SENTENCES = [
      "Name it, and say that it is not a buildhand task."),
     ("a link is found and deleted in Jira", JIRA, "## The operations",
      "Find the link's own id among B's links, and delete that link, using `discover` to find the tool and the connector's tool for deletions to run it."),
-    ("removing a link looks only at the task that was waiting", "reference/tracker.md", "## The eight operations",
+    ("removing a link looks only at the task that was waiting", "reference/tracker.md", "## The nine operations",
      "**Unlink** needs the marker, and on GitHub a trusted author, only on B, the task that was waiting."),
 ]
 
@@ -1439,6 +1440,246 @@ def check_dependencies():
     check("\n## When one task waits for another\n" in read("README.md"), "the README explains dependencies")
     rows = re.findall(r"^\| `(## [^`]+)` \|", section(read(RULES), "## The ticket is the state store"), re.M)
     check(rows[-1:] == ["## Blocked by"], "the ticket's sections end with what it waits for")
+
+
+# Whole sentences, as for cofounder, about telling bugs from ideas.
+KINDS = "## Bugs and ideas"
+LOOK = "## 2. Look before asking"
+FIX = "## 2. Fix what is missing"
+CHANGE_KIND = "## Changing whether a task is a bug"
+BUG_SENTENCES = [
+    ("the kind written on the ticket is the truth", RULES, KINDS,
+     "**`## Kind` on the ticket is the truth,** and a task without that section is an idea."),
+    ("a bug's priority and place do not change", RULES, KINDS,
+     "Being a bug never changes a task's priority or its place in the order."),
+    ("bugs go through the same gates", RULES, KINDS,
+     "Bugs go through the same stages and the same two gates as ideas."),
+    ("the person decides the kind", RULES, KINDS, "**buildhand proposes the kind at capture and the person decides.**"),
+    ("earlier tasks are not sorted", RULES, KINDS, "Never sort tasks that have no `## Kind` by yourself."),
+    ("a bug that cannot be marked is not held up", RULES, KINDS,
+     "**If a bug cannot be marked,** never hold up the task for it."),
+    ("a missing mark is said, and setup suggested", RULES, KINDS,
+     "Write `## Kind` all the same, say that the mark is missing and why, and suggest running `/buildhand:setup` again, which adds it."),
+    ("the kind is read from the ticket, not from the mark", "reference/tracker.md", "## The nine operations",
+     "**The kind is always read from `## Kind` in the description,** by Read and by Search, and never from the mark."),
+    ("a bug's label is checked before it is used on GitHub", GITHUB, "## The operations",
+     "If either is missing, leave only that label out, and say that the mark is missing,"),
+    ("changing the kind on GitHub leaves other labels", GITHUB, "## The operations", "Change no other label."),
+    ("a Jira marker that is a work type is never replaced", JIRA, "## The mark of a bug",
+     "**When the marker is a work type, never change a ticket's work type to mark a bug:** buildhand would no longer find the ticket."),
+    ("Jira's other labels are kept", JIRA, "## The operations",
+     "Changing labels can replace the whole list, so send the ticket's other labels with it, the marker included."),
+    ("a bug is filed in Jira even if it cannot be marked", JIRA, "## The operations",
+     "If the settings do not say how bugs are marked, or Jira refuses the ticket because of its work type `Bug`, create it without the mark and say so."),
+    ("a search in Jira finds both kinds", JIRA, "## The operations",
+     "Add no filter for the work type or the label `bug`: bugs and ideas can have different work types, and `## Kind` in each `description` says which is which."),
+    ("setup leaves earlier tasks alone", SETUP, "## 2. Fix what is missing",
+     "**Leave every task without a `## Kind` as it is:** it counts as an idea until the person says that it is a bug."),
+    ("setup says which way bugs are marked, and why", SETUP, "## 2. Fix what is missing",
+     "**5c. How bugs are marked.** This is not a question: work out which way can be used, and say which one it is and why."),
+    ("the bug label stays when labels come off", CHOICES, "### Step E. Remove the old way", "That includes `bug`."),
+    ("the bug type waits until the old marker is no longer needed", CHOICES, "### Step E. Remove the old way",
+     "If the settings now mark bugs with the work type `Bug`, use Set kind on each task whose `## Kind` says Bug:"),
+    ("capture proposes a bug or an idea", CAPTURE, "## Steps", "**Decide whether you think it is a bug or an idea,**"),
+    ("capture asks once for what a bug report lacks", CAPTURE, "## Steps",
+     "If their words leave any of them out, ask for all that is missing in one question."),
+    ("capture says what is not known", CAPTURE, "## Steps", 'Write "Not known." for a part they do not know.'),
+    ("capture shows the kind before filing", CAPTURE, "## Steps",
+     "Show the title, whether you think it is a bug or an idea, the priority and the body,"),
+    ("a stranger's idea is sorted from its visible text", CAPTURE, "## From a stranger's issue",
+     "**Draft the task,** with steps 2 to 4 above, and propose whether it is a bug or an idea from the visible text only."),
+    ("what is next marks the bugs", CONTINUE, "## What is next",
+     "Give each one's key, title, priority and stage, and write **Bug** next to each bug."),
+    ("only the priority sets the order", CONTINUE, "## What is next",
+     "Bugs are not listed first: only the priority sets the order."),
+    ("only the bugs can be listed", CONTINUE, "## What is next",
+     "**If the person asked for only the bugs,** show the same two lists with only the bugs in them, and every ready bug, not just the first five."),
+    ("the kind can be corrected at any time", CONTINUE, CHANGE_KIND,
+     "The person can correct this at any time, also for a finished or dropped task."),
+    ("Briefing makes a bug happen first", BRIEFING, LOOK, "**If the task is a bug, or describes something broken, make it happen first.**"),
+    ("Briefing never raises the kind itself", BRIEFING, LOOK,
+     "Do this for an idea too, without asking whether it is a bug: never raise a task's kind yourself."),
+    ("the kind is not raised after capture", RULES, KINDS, "After that, never raise it yourself."),
+    ("a missing cause is looked for before anything is asked", BRIEFING, "## 1. Enter",
+     "**If the task is a bug, or describes something broken, and Settled has neither its cause nor a best guess the person chose, go to section 2 before asking anything.**"),
+    ("the cause is noted on the task", BRIEFING, LOOK,
+     "Note the cause and how to make it happen under **Settled**."),
+    ("a chosen guess is recorded as unconfirmed", BRIEFING, LOOK,
+     "**Go ahead on a best guess:** note under **Settled** your best guess, and that the person chose to go ahead with the cause unconfirmed."),
+    ("a wrong cause is marked, and the builder's findings are used", BRIEFING, LOOK,
+     "**If Still open says that the cause proved wrong,** confirmed or not, mark it as wrong under **Settled** and start from what the builder found."),
+    ("a cause the builder confirmed goes into the Brief", BRIEFING, LOOK,
+     "If that confirms the real cause, note it under **Settled** and rewrite the Brief."),
+    ("without a confirmed cause the choices are offered again", BRIEFING, LOOK,
+     "Otherwise look for it again from there, and if you still cannot confirm it, offer the three choices below."),
+    ("a split keeps the cause or the chosen guess", BRIEFING, SPLIT,
+     "Copy the cause, or the chosen best guess marked as unconfirmed, and how to make the problem happen to **Settled** in the `## Briefing notes` of each part it applies to, as part of creating it."),
+    ("the parts of a bug are bugs", BRIEFING, SPLIT,
+     "Create each part with the tracker's Create operation, at the same priority, with a body that names the original task, and the original's kind under `## Kind`."),
+    ("the Brief explains a bug's cause in the approved part", BRIEFING, "## 5. Write the Brief",
+     "For a bug, it explains the cause in the part the person approves, and says so if the cause is unconfirmed."),
+    ("the cause is explained for every bug", "reference/brief-layout.md", "### Builder's notes",
+     'Leave out "Why it happens" for an idea, and never for a bug: the cause is part of what the person approves.'),
+    ("the cause is explained in plain words", "reference/brief-layout.md", "### Why it happens",
+     "The cause, in plain words."),
+    ("the builder is told the cause of anything broken", "reference/brief-layout.md", "### Builder's notes",
+     "**Cause:** for a bug, or an idea that describes something broken, the technical cause and how to make it happen, or what was tried and that the cause is a guess."),
+    ("what the builder found about a wrong cause is kept", STAGE_FILES + "building.md", "## 3. When the builder reports",
+     "If the cause in the Brief proved wrong, write that there too, with everything the builder found about it."),
+    ("a wrong cause found while fixing is not lost", STAGE_FILES + "checking.md", "## 3. Fix what is open",
+     "If it reports `brief-unclear`, do what [building.md](building.md#3-when-the-builder-reports) says for it."),
+    ("continue takes a change of kind to its own steps", CONTINUE, "## Start",
+     "If they say that it is really a bug, or an idea after all, go to [Changing whether a task is a bug](#changing-whether-a-task-is-a-bug) after step 2, whatever its stage, unless it does not carry the task marker or is an original."),
+    ("continue takes a request for the bugs to the list", CONTINUE, "## Start",
+     'If they said "the next one" or "what is next", or asked for the bugs, follow [What is next](#what-is-next).'),
+    ("a wrong mark is corrected from the ticket", CONTINUE, "## Start",
+     "In the same way, if the ticket has a `## Kind` and its mark does not fit, trust `## Kind`, use Set kind, and mention it."),
+    ("a change of kind follows the rules", CONTINUE, CHANGE_KIND,
+     'Follow "Bugs and ideas" in [rules.md](../../reference/rules.md#bugs-and-ideas), then post a `[buildhand]` comment that says what the task is now.'),
+    ("a change of kind is written, then shown", RULES, KINDS,
+     "Change it only on their word, whenever they ask: rewrite `## Kind`, or add it straight before `## Stage`, then use the tracker's Set kind operation."),
+    ("an idea that becomes a bug gets the three parts", CONTINUE, CHANGE_KIND,
+     'Add all three below the task\'s text, above `## Kind`, with "Not known." for what the person does not know.'),
+    ("a bug named during Briefing has its cause found first", CONTINUE, CHANGE_KIND,
+     "**Briefing:** go back to [section 2 of Briefing](stages/briefing.md#2-look-before-asking) to make it happen and find its cause, before asking anything more."),
+    ("a drafted Brief is rewritten for a bug", CONTINUE, CHANGE_KIND,
+     "If a Brief is already drafted, rewrite it, so that it explains the cause."),
+    ("an approved Brief goes back only on a yes", CONTINUE, CHANGE_KIND,
+     "On a yes, note under **Still open** that the Brief has to explain the cause, move the task to Briefing, and do the same as there."),
+    ("a new bug in Jira gets its mark", JIRA, "## The operations",
+     "For a bug, add [its mark](#the-mark-of-a-bug): the work type `Bug` instead of the ordinary one, or the label `bug`."),
+    ("the kind is changed in Jira with the Bug type", JIRA, "## The operations",
+     "**Marked with the work type `Bug`:** give a bug that type. If an idea has it, give it the project's ordinary task work type."),
+    ("the kind is changed in Jira with the label", JIRA, "## The operations",
+     "**Marked with the label `bug`:** add or take off that label."),
+    ("the Jira marker is never taken off as a bug's mark", JIRA, "## The operations",
+     "**Never take off a label that is the task marker,** even if it is `bug`: buildhand would no longer find the ticket."),
+    ("GitHub's setting and label are checked before marking", GITHUB, "## The operations",
+     '**Marking a bug.** Before Create or Set kind puts the label `bug` on, check two things: the settings have the row **Bugs marked with**, and the repository has the label (`gh api "repos/<owner/name>/labels/bug" --jq .name`).'),
+    ("setup uses the label on GitHub", SETUP, FIX, "**GitHub Issues:** always the label `bug`."),
+    ("setup uses the Bug type only if everything allows it", SETUP, FIX,
+     "**Jira:** the work type `Bug`, Jira's own, if all of these are true:"),
+    ("the Bug type needs a marker that is a label", SETUP, FIX, "the task marker is a label."),
+    ("the Bug type has to be there", SETUP, FIX,
+     "the project has a work type named Bug, and it is not a sub-task;"),
+    ("the Bug type has to fit buildhand's tickets", SETUP, FIX,
+     "a ticket of that type can have a priority and every status in the stage map, and needs no field that buildhand does not fill in."),
+    ("the label is used when the Bug type cannot be", SETUP, FIX, "Otherwise the label `bug`."),
+    ("setup marks the open bugs", SETUP, FIX,
+     "Use Set kind on each open task whose `## Kind` says Bug and whose mark is missing or is the old one."),
+    ("setup marks bugs only after a yes", SETUP, FIX,
+     "If the row, the label or the mark of an open bug is missing or different, list what will be done, with the number of tasks, and **wait for a yes**."),
+    ("setup finds out who wrote an issue before marking bugs", SETUP, FIX,
+     "On GitHub it finds out who opened each issue before reading it, and leaves out those of strangers: **never count, read or mark a stranger's issue here,** not even in the first checklist."),
+    ("setup finds open bugs with Search", SETUP, FIX, "Find the open tasks with the tracker's Search operation."),
+    ("a marker that is the bug label is changed first", SETUP, FIX,
+     "Before recording anything here, ask for a different marker and change it through [`change-choices.md`](change-choices.md), which brings the open tasks along."),
+    ("bugs keep their label when it was the old marker", CHOICES, "### Step E. Remove the old way",
+     "If that label is `bug` and the settings now mark bugs with it, leave it on each task whose `## Kind` says Bug."),
+    ("the switch marks bugs with the label", CHOICES, "### Step C. Show every open task the new way",
+     "If the settings now mark bugs with the label `bug`, also use Set kind on each task whose `## Kind` says Bug."),
+    ("a move works out how bugs are marked in the new place", MOVE, "## 1. Settle the new place",
+     "Once the marker and the maps are settled, work this out as in step 5c of [`SKILL.md`](SKILL.md)."),
+    ("a move never makes the bug label the marker", MOVE, "## 1. Settle the new place",
+     "Ask for one, such as `buildhand-<project name>`: a label on GitHub, a label or work type in Jira, and never the label `bug`."),
+    ("the person hears that a bug stays a bug in a move", MOVE, MOVE_YES,
+     "that each gets a new key, and keeps its title, description, stage, priority and the tasks it waits on, and that a bug stays a bug;"),
+    ("the person hears how bugs are marked after a move", MOVE, MOVE_YES, "how bugs are marked there, and why;"),
+    ("the bug label is there before tasks are made", MOVE, "### Step 2. Make the new place ready",
+     "**GitHub, with labels or a board:** also the label `bug`, if it is missing."),
+    ("the Bug type is confirmed before tasks are made", MOVE, "### Step 2. Make the new place ready",
+     "If bugs are marked with the work type `Bug`, confirm that it can still be used."),
+    ("a Bug type that is gone gives way to the label", MOVE, "### Step 2. Make the new place ready",
+     "If not, write the label `bug` in **New place** instead, and say so."),
+    ("bugs already in the new place get its mark", MOVE, "### Step 2. Make the new place ready",
+     "If its `## Kind` says Bug, give it its mark too, with Set kind."),
+    ("a moved task keeps its kind and its bug report", MOVE, "### Step 3. Make a ticket for every task",
+     "**The task's text, with the three parts of a bug report, and `## Kind`:** as they are, apart from the references below."),
+    ("a moved task without a kind gets none", MOVE, "### Step 3. Make a ticket for every task",
+     "If there is no `## Kind`, add none: the task still counts as an idea."),
+    ("a moved bug is created as a bug", MOVE, "### Step 3. Make a ticket for every task",
+     "**Create the ticket** in the new place with Create: the same title, this description, the marker, the priority and the kind in `## Kind`, plus the **Required Jira fields**."),
+    ("a move checks the kind and the mark", MOVE, "### Step 5. Check every new ticket",
+     "`## Kind`, the same as on the original or missing on both, and the mark of a bug, which has to fit it. If the mark does not, use Set kind."),
+    ("a refused mark does not stop a move", MOVE, "### Step 5. Check every new ticket",
+     "**A mark that the tracker refuses does not stop the move:** say so and go on."),
+    ("a kind changed late in a move is shown", MOVE, "### Step 8. Close the originals",
+     "If that changes `## Kind`, use Set kind on the new ticket."),
+    ("an original keeps its kind and its mark", MOVE, "### Step 8. Close the originals",
+     "Otherwise leave the mark of a bug on the original, and never change its `## Kind`."),
+    ("Briefing offers a choice when a bug cannot be made to happen", BRIEFING, LOOK,
+     "Then say what you tried, and let the person choose."),
+    ("what was tried is noted before the person is asked", BRIEFING, LOOK,
+     "**If you cannot make it happen, or cannot confirm its cause,** first note what you tried under **Settled**, and the choice below under **Still open**."),
+    ("a later session does not repeat what was tried", BRIEFING, LOOK,
+     "**If the choice is already under Still open when you resume,** do not repeat what was tried: ask for the choice again."),
+    ("new detail is a reason to try again", BRIEFING, LOOK,
+     "Try again only if there is new detail, starting from it."),
+    ("a problem is made to happen away from the person's checkout", BRIEFING, LOOK,
+     "Always do it in a throwaway working copy that you remove afterwards, never in the person's own checkout."),
+    ("the read-only helper does not make the problem happen", BRIEFING, LOOK,
+     "This is your work, not the read-only helper's."),
+    ("a bug that becomes an idea loses only the empty parts", CONTINUE, CHANGE_KIND,
+     '**A bug that is an idea after all:** take out each part of the bug report that says only "Not known.", and keep everything the person said.'),
+    ("a Brief on a guess says the problem may still happen", "reference/brief-layout.md", "### Left out on purpose",
+     "If the cause is unconfirmed, say here that the problem may still happen if the guess is wrong, and that the checks below cannot show that it is gone."),
+    ("writing the Brief on a guess includes that warning", BRIEFING, "## 5. Write the Brief",
+     'If it is, "Left out on purpose" says that the problem may still happen.'),
+    ("Briefing never makes that choice", BRIEFING, LOOK,
+     "Never choose for them, and never present a guess as the cause."),
+    ("an unconfirmed cause is said in the Brief", "reference/brief-layout.md", "### Why it happens",
+     'If it was not confirmed, start with "The cause is unconfirmed." and then give the best guess.'),
+    ("a wrong cause is reported", "skills/continue/builder-brief.md", "## 3. Build",
+     "**If the cause in the Brief proves wrong, confirmed or not, stop and report `brief-unclear`.**"),
+]
+
+
+def check_bugs():
+    making = section(read(MOVE), "## 4. Make the move")
+    order = [making.find(text) for text in ("also the label `bug`", "**Create the ticket**", "`## Kind`, the same as",
+                                            "### Step 6. Change the settings", "never change its `## Kind`")]
+    check(0 <= order[0] and order == sorted(order), "a move prepares, makes and checks a bug's mark before it closes originals")
+    briefing = " ".join(read(BRIEFING).split())
+    check(not re.search(r"ask (?:them |the person )?whether (?:it|this|the task) is (?:really )?a bug", briefing, re.I),
+          "Briefing does not ask whether a task is a bug")
+    for name, path, heading, sentence in BUG_SENTENCES:
+        check(has_sentence(section(read(path), heading), sentence), name)
+
+    starter = read("skills/setup/starter/buildhand.md")
+    for tracker, ways in (("GitHub Issues", ("label `bug`",)), ("Jira", ("work type `Bug`", "label `bug`"))):
+        value = dict(table(section(starter, f"### {tracker}"), "Setting", "Value")).get("Bugs marked with", "")
+        check(all(way in value for way in ways), f"the starter says how bugs are marked with {tracker}")
+
+    github = section(read(GITHUB), "## The operations")
+    kind = github.partition("**Set kind.**")[2].partition("**Marking a bug.**")[0]
+    check('--add-label "bug"' in kind and '--remove-label "bug"' in kind, "the bug label is put on and taken off on GitHub")
+    for name in ("### With labels", "### With a board"):
+        text = section(github, name)
+        create = text.partition("**Create.**")[2].partition("**Read.**")[0]
+        check("For a bug, add the label `bug`" in " ".join(create.split()), f"{name[4:].lower()}, a new bug gets its label")
+        check("read `## Kind` in each `body`" in text.partition("**Search.**")[2],
+              f"{name[4:].lower()}, tasks can be listed by kind")
+    rows = [line for line in section(read(JIRA), "## The mark of a bug").splitlines() if line.startswith("| ")]
+    check([row.split("|")[1].strip() for row in rows[1:]] == ["work type `Bug`", "label `bug`"],
+          "Jira has two ways to mark a bug")
+    check("**Set kind.**" in section(read(JIRA), "## The operations"), "the kind can be changed in Jira")
+
+    steps = section(read(CAPTURE), "## Steps")
+    parts = re.findall(r"^ *\*\*(.+?):\*\* \.\.\.$", steps, re.M)
+    check(parts == ["What happened", "What was expected", "How to make it happen again"],
+          "capture records the three parts of a bug report")
+    check(any("## Kind\n<Bug or Idea>\n\n## Stage\n" in block for block in code_blocks(steps, "markdown")),
+          "a new task says whether it is a bug, just before its stage")
+    choices = re.findall(r"^- \*\*(.+?):\*\*", section(read(BRIEFING), LOOK), re.M)
+    check(choices == ["Wait for more detail", "Drop it", "Go ahead on a best guess"],
+          "there are three choices when a bug cannot be made to happen")
+    product = code_blocks(read("reference/brief-layout.md"), "markdown")[0].partition("\n---\n")[0]
+    check("\n### Why it happens\n" in product, "a bug's cause is in the part of the Brief the person approves")
+    words = re.findall(r"^\| (\w+) \|", section(read("docs/wordbook.md"), "## Words"), re.M)
+    check({"Bug", "Idea"} <= set(words), "the wordbook explains bug and idea")
+    sections = re.findall(r"^\| `(## [^`]+)` \|", section(read(RULES), "## The ticket is the state store"), re.M)
+    check(sections[:2] == ["## Kind", "## Stage"], "the kind stands just before the stage on a ticket")
+    check("\n## Bugs and ideas\n" in read("README.md"), "the README explains bugs and ideas")
 
 
 def check_every_skill_is_listed():
@@ -1617,6 +1858,7 @@ check_author_words()
 check_cofounder()
 check_session_name()
 check_dependencies()
+check_bugs()
 check_every_skill_is_listed()
 check_no_choice_is_final()
 check_links()

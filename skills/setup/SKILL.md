@@ -23,6 +23,7 @@ person and what the stages are.
 | Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
 | Create a project board, or add columns, priorities, a view and cards to one, on a yes (GitHub Issues only) | |
 | When a choice changes, update buildhand's own open tasks to match, on a yes: the stage and priority written on the ticket, labels, cards, and in Jira the status, priority and marker | |
+| Mark the open bugs as bugs on the tracker, on a yes, when the way bugs are marked is new or changed | |
 | Take away what the old choice put there, on a yes: stage and priority labels, the `## Priority` section, the old Jira marker, and buildhand's own cards on a board that is left behind | |
 | When the tracker or the Jira project changes, move the tasks, on a yes: make a new ticket for each, note the new key on its pull request, and close its original with a link | |
 | Finish closing an open task already marked Done or Dropped, on a yes, when tasks are updated for a changed choice | |
@@ -30,12 +31,13 @@ person and what the stages are.
 
 Never install software for the person, never create a repository or change the Jira project
 for them. In Jira, setup only ever creates tickets for tasks that move there, and edits tickets that
-carry the task marker, or the originals of moved tasks, and only to follow a choice the person changed.
+carry the task marker, or the originals of moved tasks, and only to follow a choice the person changed
+or to mark a bug.
 Give exact steps, wait, then check again. The only things setup adds to their GitHub account are the
 buildhand labels, an issue for each task that moves there and, if they choose a project board, either a
 new board or what their own board lacks (columns, priorities, a priority field, a view), with cards for
-their tasks. It adds them only after they say yes. The only things it takes away are its own: from open tasks, the stage and priority labels, the `## Priority` section and the old
-Jira marker; and its cards on a board left behind, those of finished tasks included.
+their tasks. It adds them only after they say yes. The only things it takes away are its own: from open tasks, the stage and priority labels, the `## Priority` section, the old
+Jira marker and an old mark of a bug; and its cards on a board left behind, those of finished tasks included.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
 cover all the starter files together.
@@ -56,7 +58,7 @@ now, as an exception to [Showing the link to the tracker](#showing-the-link-to-t
 | 2 | The GitHub command-line tool is installed and signed in | `gh auth status` |
 | 3 | The repository exists on GitHub | `gh repo view` |
 | 4 | A tracker is chosen and reachable | see step 4 below |
-| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading |
+| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading. Both: how bugs are marked is recorded and still works, as in step 5c below, only reading |
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
@@ -170,11 +172,49 @@ already recorded when this run started, or a move in this run ended in Jira, the
 
 - **The stage map.** Follow [Mapping stages to statuses](#mapping-stages-to-statuses).
 - **The task marker.** The default is the label `buildhand`, which needs no admin rights.
+  Never use the label `bug`: it marks bugs.
   If the project already has a work type that is clearly meant for this kind of work, or
   the person wants a dedicated one and can create it, offer that and explain the trade:
   a work type gives cleaner board filters, a label works for everyone today.
 - **The priority map.** Match Urgent, Next, Soon and Someday to the project's own
   priorities, highest to lowest. Show the match and let them change it.
+
+**5c. How bugs are marked.** This is not a question: work out which way can be used, and say which one
+it is and why. It is recorded as **Bugs marked with** in the tracker's table in `docs/buildhand.md`.
+
+- **GitHub Issues:** always the label `bug`. Look for it among the repository's labels; GitHub
+  takes `Bug` and `bug` for the same label. If it is missing, it has to be created:
+  `gh label create bug --repo <owner/name>`.
+- **Jira:** the work type `Bug`, Jira's own, if all of these are true:
+  - the task marker is a label. If it is a work type, buildhand finds its tasks by that type, so a bug
+    cannot have another;
+  - the project has a work type named Bug, and it is not a sub-task;
+  - a ticket of that type can have a priority and every status in the stage map, and needs no field that
+    buildhand does not fill in.
+
+  Otherwise the label `bug`. Say which of these is not true.
+
+**If the task marker is itself the label `bug`,** buildhand cannot tell a bug's mark from it. Before
+recording anything here, ask for a different marker and change it through
+[`change-choices.md`](change-choices.md), which brings the open tasks along. If the person keeps it, leave
+the row out and say that bugs are not marked.
+
+Find the open tasks with the tracker's Search operation. On GitHub it finds out who opened each issue before
+reading it, and leaves out those of strangers: **never count, read or mark a stranger's issue here,** not
+even in the first checklist.
+
+Compare this with the settings. If the row is missing, the repository was set up before bugs were marked.
+If the row, the label or the mark of an open bug is missing or different, list what will be done, with the
+number of tasks, and **wait for a yes**. In a first setup, ask for it together with the labels or the board.
+Then, in this order:
+
+1. Create the label if it is needed and missing.
+2. Write the row. If `docs/buildhand.md` does not exist yet, write it with the starter files.
+3. Use Set kind on each open task whose `## Kind` says Bug and whose mark is missing or is the old one.
+   **Leave every task without a `## Kind` as it is:** it counts as an idea until the person says that
+   it is a bug.
+
+If they say no, bugs are still filed, without a mark.
 
 **6. Automated tests.** If no workflow runs the tests, offer to write one. Adapt
 [`starter/test-workflow.yml`](starter/test-workflow.yml) to the project's language and its
@@ -287,7 +327,7 @@ Finish this way on every run, including when setup stops early or the person ask
    If a switch or a move is unfinished, offer no commit: say that running setup again finishes it.
 3. Say what is still theirs to do, if anything, as a numbered list.
 4. When everything is done, tell them the two commands they will use:
-   `/buildhand:capture` to file an idea, and `/buildhand:continue <key>` to work on one.
+   `/buildhand:capture` to file a bug or an idea, and `/buildhand:continue <key>` to work on one.
 
 ## Running setup again
 
@@ -303,5 +343,5 @@ If they change the tracker or the Jira project, the tasks move there, as [`move-
 says: each open one gets a new ticket, and finished and dropped ones stay in the old tracker.
 Tasks on GitHub always stay in the repository that holds the code.
 
-After that it offers to add whatever is still missing, such as a label or a column. It never
-rewrites the wordbook or the decisions.
+After that it offers to add whatever is still missing, such as a label, a column or the mark of a bug. It
+never rewrites the wordbook or the decisions.
