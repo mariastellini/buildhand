@@ -77,6 +77,7 @@ the display in use. Write nothing yet.
 | How the project is tested | every project | Test command | its row only |
 | The base branch | every project | Base branch | its row only |
 | How changes are merged | every project | Merge method | its row only |
+| The project description | every project | none: it has [a file of its own](../../reference/project-description.md) | its file only |
 
 How bugs are marked is not in the table, because it is not a choice. On GitHub it is always the label
 `bug`. In Jira it follows from the marker and the project: when the marker or a map changes, work it out
@@ -127,6 +128,10 @@ Notes on single choices:
   at the old one: name any that belong to a task.
 - **How changes are merged.** Offer only the ways the repository allows:
   `gh repo view <owner/name> --json mergeCommitAllowed,rebaseMergeAllowed,squashMergeAllowed`.
+- **The project description.** Show the one that counts. If a part is missing, say that it is not settled, and offer
+  to do it now with [Asking for it](../../reference/project-description.md#asking-for-it), or to leave it. To change
+  one that is there, follow [Changing it](../../reference/project-description.md#changing-it). Agree the text
+  now, and write the file with the yes in section 3.
 
 **If this leaves a board behind** (from a board to labels, or to another board), ask there
 and then what should happen to the old one. Nothing is filled in for this question:
@@ -150,7 +155,7 @@ instead of this one. It sends you back here for single points.
 which can still correct blocked marks. If the **Board setup** row is there, say again that tasks stay
 blocked until the board is finished.
 
-**If any change is more than "its row only",** first read the open tasks with the Search
+**If any change is more than "its row only" or "its file only",** first read the open tasks with the Search
 operation, using the current settings. This only reads. On GitHub, if the lookup of an author
 **fails**, stop here and say so: a task left out by mistake would be lost in the change. Work
 out each one's stage and priority:
@@ -177,6 +182,9 @@ Then show one list of everything that will change, and **wait for a yes**:
 - what will be added to the repository or the board, as agreed in step 3 or 4 of
   [`github-board.md`](github-board.md), or the labels that are missing;
 - each open ticket already marked Done or Dropped that will be closed;
+- the project description, if its text changes. **Also if tasks move or the task marker changes, and the one that
+  counts is not in the file yet:** it is written there now, because buildhand no longer finds finished tasks
+  afterwards;
 - what happens to a board that is left behind, and how many cards come off it: how many of open
   tasks, and how many of finished and dropped ones;
 - that finished and dropped tasks otherwise stay as they are;
@@ -195,7 +203,7 @@ On the yes, in this order:
    use Move for that stage. Step 5d of [`SKILL.md`](SKILL.md) corrects the tasks that were waiting for
    it.
 2. Change the rows of the choices marked "its row only", and the test workflow if they agreed
-   to that. Touch nothing else.
+   to that. Write the project description if it is in the list. Touch nothing else.
 3. If the person is keeping the same board and only a match changed: write `## Priority` on any
    open task that lacked it, as answered above, then do step 6 of
    [`github-board.md`](github-board.md). That marks the board as unfinished, updates the open

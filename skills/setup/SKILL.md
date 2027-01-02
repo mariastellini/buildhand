@@ -18,7 +18,7 @@ person and what the stages are.
 | Setup does itself | Setup only guides |
 |---|---|
 | Create a local git repository | Install software on the person's computer |
-| Write the starter files in the repository | Create a repository on GitHub |
+| Write the starter files in the repository, and the project description once the person confirms it | Create a repository on GitHub |
 | Write a first automated test workflow | Connect the Atlassian connector |
 | Add `.buildhand/` to `.gitignore` | Change the Jira project: its statuses, work types, priorities or board |
 | Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
@@ -65,9 +65,11 @@ now, as an exception to [Showing the link to the tracker](#showing-the-link-to-t
 | 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading. Both: how bugs are marked is recorded and still works, as in step 5c below, and what the blocked mark needs, as in point 1 of step 5d, is there, only reading |
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
-| 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
+| 8 | The project description is settled | no part is missing, as [Which one counts](../../reference/project-description.md#which-one-counts) says |
+| 9 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
 
-Show the result as a short list with a plain mark for each: done, missing, or needs you.
+Show the result as a short list with a plain mark for each: done, missing, or needs you. A project
+description with a missing part is marked "not settled".
 If the tracker is already set, show its link with this list, and the board's if there is
 one, as [Showing the link to the tracker](#showing-the-link-to-the-tracker) describes.
 
@@ -265,7 +267,13 @@ or to tell you how they normally start it. Do not ask about a command already re
 kept or changed with the other choices. If the project is empty, record them as "not
 yet decided" and say the first task will set them.
 
-**8. Starter files.** Write any that are missing, from the files in
+**8. The project description.** If it is not settled, say in one sentence what it is for: buildhand asks about,
+builds and checks every task with it in mind. Then follow
+[Asking for it](../../reference/project-description.md#asking-for-it). Its yes also covers writing the file. If the
+person skips it, go on: it stays "not settled", and the next run offers it again. Do not offer it here if it was
+kept, changed or left with the other choices in this run.
+
+**9. Starter files.** Write any that are missing, from the files in
 [`starter/`](starter/), filling in what you learned above. In `docs/buildhand.md`, keep only
 the tracker in use and, for GitHub Issues, only the display in use. Step 5a may have
 written that file already, in this run or an earlier one, to record a board: if so, fill in
@@ -278,9 +286,13 @@ exists: for an existing `CLAUDE.md`, add the buildhand section from
 |---|---|
 | [`starter/project-index.md`](starter/project-index.md) | `CLAUDE.md` |
 | [`starter/buildhand.md`](starter/buildhand.md) | `docs/buildhand.md` |
+| [`starter/project-description.md`](starter/project-description.md) | `docs/project-description.md`, only in step 8 |
 | [`starter/wordbook.md`](starter/wordbook.md) | `docs/wordbook.md` |
 | [`starter/decisions-README.md`](starter/decisions-README.md) | `docs/decisions/README.md` |
 | [`starter/first-decision.md`](starter/first-decision.md) | `docs/decisions/<today>-work-is-carried-by-buildhand.md` |
+
+In `CLAUDE.md`, take the opening sentences from the project description. Without a settled first part, leave them
+out, and without the file, leave out its line under "Read these first".
 
 For the wordbook, ask the person for the three to five words that matter most in their
 project and what each means, and write those as the first entries.
@@ -364,7 +376,7 @@ as found. Ask in this order, and stop at the first real answer:
 | 1 could not tell, and 2 does not list Flagged | nothing: leave the row as it is, or out if there is none. Say that you could not tell, and that setup will look again once there is a task |
 
 If that differs from the row, or the row is missing or still in angle brackets, say what you found, and
-write the row on a yes, or with the other settings in step 8 if the file does not exist yet.
+write the row on a yes, or with the other settings in step 9 if the file does not exist yet.
 
 If it is `none`, say that the flag is not on the project's edit screen, that a Jira administrator can add
 "Flagged" there, and that running setup again then picks it
@@ -389,12 +401,12 @@ Finish this way on every run, including when setup stops early or the person ask
    and leave this advice out.
    If a switch or a move is unfinished, offer no commit: say that running setup again finishes it.
 3. Say what is still theirs to do, if anything, as a numbered list.
-4. When everything is done, tell them the two commands they will use:
+4. When everything is done, or only the project description is not settled, tell them the two commands they will use:
    `/buildhand:capture` to file a bug or an idea, and `/buildhand:continue <key>` to work on one.
 
 ## Running setup again
 
-On a repository that is already set up, setup checks the same eight things and shows the
+On a repository that is already set up, setup checks the same nine things and shows the
 link to the tracker, and to the board if there is one, both with the first checklist and in the
 final summary, even when nothing needs fixing.
 
@@ -406,5 +418,6 @@ If they change the tracker or the Jira project, the tasks move there, as [`move-
 says: each open one gets a new ticket, and finished and dropped ones stay in the old tracker.
 Tasks on GitHub always stay in the repository that holds the code.
 
-After that it offers to add whatever is still missing, such as a label, a column or the mark of a bug. It
+After that it offers to add whatever is still missing, such as a label, a column, the mark of a bug or the
+project description. It
 never rewrites the wordbook or the decisions.

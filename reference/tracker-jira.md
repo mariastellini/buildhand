@@ -234,6 +234,10 @@ Add the open tasks with its full link under `## Blocked by`.
 Add no filter for the work type or the label `bug`: bugs and ideas can have different work types, and
 `## Kind` in each `description` says which is which. For only the bugs, filter the results by it.
 
+For the tasks **with a project description**, open and closed, add `AND description ~ "\"Project description\""` and
+no status. Keep those with a section `## Project description`. One written a moment ago may not be listed yet:
+count what this session wrote.
+
 Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created`,
 `issuelinks` and, if the settings name one, the flag field, in the `full` view: the smaller views leave
 out the links. Fetch every page.
