@@ -7,7 +7,8 @@ description: Prepare a repository and its task tracker (GitHub Issues or Jira) f
 
 Get a repository ready for buildhand, and leave the person with a clear checklist of what
 is done and what remains. Setup can be run any number of times: it checks everything
-again, lets the person keep or change each choice, and changes only what they agree to.
+again, lets the person keep or change each choice, and changes only what they agree to. Only
+blocked marks are corrected without asking.
 
 Read [`../../reference/rules.md`](../../reference/rules.md) first, for how to speak to the
 person and what the stages are.
@@ -23,7 +24,7 @@ person and what the stages are.
 | Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
 | Create a project board, or add columns, priorities, a view and cards to one, on a yes (GitHub Issues only) | |
 | When a choice changes, update buildhand's own open tasks to match, on a yes: the stage and priority written on the ticket, labels, cards, and in Jira the status, priority and marker | |
-| Correct the blocked mark on buildhand's own open tasks, and in Jira record which field holds the flag | |
+| Correct the blocked mark on buildhand's own tasks, without asking, and in Jira record on a yes which field holds the flag | |
 | Take away what the old choice put there, on a yes: stage and priority labels, the `## Priority` section, the old Jira marker, and buildhand's own cards on a board that is left behind | |
 | Finish closing an open task already marked Done or Dropped, on a yes, when tasks are updated for a changed choice | |
 | Update the test command or the base branch in the automated test workflow when that choice changes, on a yes | |
@@ -34,8 +35,8 @@ person changed or to correct the blocked mark. Give exact steps, wait, then chec
 things setup adds to their GitHub account are the buildhand labels and, if they choose a project
 board, either a new board or what their own board lacks (columns, priorities, a priority field, a
 view), with cards for their tasks. It adds them only after they say yes. The only things it takes away
-are its own: from open tasks, the stage and priority labels, the `## Priority` section, the old Jira
-marker and a blocked mark that is out of date; and its cards on a board left behind, those of finished
+are its own: from open tasks, the stage and priority labels, the `## Priority` section and the old Jira
+marker; from any task, a blocked mark that is out of date; and its cards on a board left behind, those of finished
 tasks included.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
@@ -55,7 +56,7 @@ the Jira maps for check 5: mark it "unfinished", and say that a switch stopped p
 | 2 | The GitHub command-line tool is installed and signed in | `gh auth status` |
 | 3 | The repository exists on GitHub | `gh repo view` |
 | 4 | A tracker is chosen and reachable | see step 4 below |
-| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading. Both: the blocked mark can be shown, as in step 5c below, only reading |
+| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading. Both: what the blocked mark needs, as in point 1 of step 5c, is there, only reading |
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
@@ -162,18 +163,27 @@ holds up the rest.
    - **GitHub Issues:** the label `blocked`, in any capitals, in
      `gh label list --repo <owner/name> --limit 1000`. If it is missing and was not already turned
      down in this run, offer to add it, and on a yes run
-     `gh label create blocked --repo <owner/name>`.
+     `gh label create blocked --repo <owner/name>`. If it was already there, and an open task carries it
+     without being blocked, say before point 2 that buildhand uses this label and takes it off.
    - **A project board, as well:** the cards have to show labels. In [the board's
      details](github-board.md#reading-the-boards-details), look for `Labels` among the `visibleFields`
-     of the view in the board link, or of the first view with layout `BOARD_LAYOUT` if the link names
-     none. If it is not there, give the steps: open the view, then **View**, **Fields**, choose
-     **Labels**, and save.
-   - **Jira:** the row **Blocked flag** in `docs/buildhand.md`. If it is missing or says `none`, follow
-     [Finding Jira's flag](#finding-jiras-flag).
+     of the view in the board link. If the link names none, use the first view with layout
+     `BOARD_LAYOUT`, or the first view of any layout if there is no such view. If it is not there, give
+     the steps: open the view, then **View**, **Fields**, choose **Labels**, and save.
+   - **Jira:** the row **Blocked flag** in `docs/buildhand.md`. On every run, whatever it says, follow
+     [Finding Jira's flag](#finding-jiras-flag): what can be edited may have changed, or the marker.
 2. **Correct the marks,** if `docs/buildhand.md` already named a tracker when this run started. Skip
    this while it has a section `## Unfinished switch` or a row Board setup. Otherwise list the open
    tasks with Search, use Mark blocked on each, and say in one line which were corrected. This needs
    no yes of its own.
+
+   Then take marks off closed tasks. Look only at tickets with the task marker, and use Mark blocked on
+   each one found:
+   - **GitHub Issues:** `gh issue list` with `--state closed --label buildhand --label blocked`, as
+     [Lists of issues](../../reference/github-authors.md#lists-of-issues) says, leaving out strangers'.
+   - **Jira,** if a flag field is recorded: the marker's filter with
+     `AND statusCategory = Done AND cf[<number in the field's id>] is not EMPTY`. Only flags with
+     buildhand's note come off.
 
 **6. Automated tests.** If no workflow runs the tests, offer to write one. Adapt
 [`starter/test-workflow.yml`](starter/test-workflow.yml) to the project's language and its
@@ -277,12 +287,14 @@ options.
 | The site has no such field | `none: no flag on this site` |
 
 To tell the last two apart, use the connector's `discover` tool to find one that lists the site's
-fields. If the project has no such ticket yet, record nothing, and say that running setup again once
-there is a task will settle it.
+fields. If the project has no such ticket yet, leave a recorded value as it is. With none recorded, leave
+the row out, and say that running setup again once there is a task will settle it.
 
-Say what you found, and write the row on a yes, or with the other settings in step 8 if the file does not
+If that differs from the row, or the row is missing or still in angle brackets, say what you found, and
+write the row on a yes, or with the other settings in step 8 if the file does not
 exist yet. If the field is not on the edit screen, say that a Jira administrator has to add "Flagged" to
-the edit screen of the project, and that running setup again then picks it up. Until then blocked tasks are not flagged, and everything else works.
+the edit screen of the project, and that running setup again then picks it up. Until then
+blocked tasks are not flagged, and everything else works.
 
 ## 3. Finish
 
@@ -309,12 +321,12 @@ On a repository that is already set up, setup checks the same eight things and s
 link to the tracker, and to the board if there is one, both with the first checklist and in the
 final summary, even when nothing needs fixing.
 
-Then, as [`change-choices.md`](change-choices.md) says, it finishes a switch that stopped
-part-way, or goes through every choice in turn with the current answer filled in. The person
-keeps or changes each one. If they keep them all, no setting changes, and no task
-changes except a blocked mark that was out of date. If they
-change how tasks are shown or found, every open task follows, with the same stage and priority.
-The one choice that cannot be changed is the tracker, including its repository or Jira project.
+Then, as [`change-choices.md`](change-choices.md) says, it finishes a switch that stopped part-way, or
+goes through every choice in turn with the current answer filled in. The person keeps or changes each
+one. If they keep them all, no setting changes, and no task changes except a blocked mark that was out
+of date. If they change how tasks are shown or found, every open task follows, with the same stage and
+priority. The one choice that cannot be changed is the tracker, including its repository or Jira
+project.
 
 After that it offers to add whatever is still missing, such as a label or a column. It never
 rewrites the wordbook or the decisions.

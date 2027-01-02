@@ -35,8 +35,8 @@ reading them, **Search** leaves out strangers' issues, and the others refuse the
 **Unlink** needs the marker, and on GitHub a trusted author, only on B, the task that was waiting. A is
 not changed, so it can be any ticket. Before **Link**, **Unlink** or dropping a task, follow
 "Dependencies" in [rules.md](rules.md). "The blocked mark" [there](rules.md#the-blocked-mark) says when
-to use **Mark blocked**: after **Link**, **Unlink**, a **Move** to Done or Dropped, and every
-**Search** or **Read**.
+to use **Mark blocked**: after **Link** and **Unlink**, around a **Move** to Done or Dropped, and after
+every **Search** or **Read**.
 
 **Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a
 section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the

@@ -27,8 +27,11 @@ waiting only when they asked buildhand.
 
 ## What follows from it
 
-- With a board, `blocked` is the one label buildhand uses besides its marker. It is not a second display
-  of the stage or the priority.
+- With a board, `blocked` is the one label buildhand uses besides its marker.
+  2027-01-01-github-tasks-are-always-issues.md and
+  2027-01-01-setup-can-change-any-choice-but-the-tracker.md rule out labels and a board together. Both
+  still stand for the stage and the priority, which this label does not show. The second also says that
+  finished tasks keep their labels: that does not cover `blocked`, which comes off.
 - In Jira, the ticket records that buildhand set the flag. Without that record, the flag stays.
 - Any new way to change a link, or to finish, drop or move a task, has to bring the mark along.
 - A mark that cannot be set never stops the work.

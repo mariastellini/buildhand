@@ -67,9 +67,10 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    Replace the name only in these two cases:
    - the brackets say `auto-generated title`;
    - they say `title set by an agent`, and the current name is one buildhand gave. It is if this
-     conversation shows this step giving the session exactly that name. Otherwise it is only if the
-     name is a task's key, a colon and exactly the title that task has on the tracker: look it up,
-     using Read without the comments. A name the person asked you to set is theirs.
+     conversation shows this step giving the session exactly that name. Otherwise it is only if the name
+     is a task's key, a colon and exactly the title that task has on the tracker: look it up, using Read
+     without the comments. This lookup corrects no blocked mark. A name the person asked you to set is
+     theirs.
 
    **In every other case the name is the person's: leave it, and do not ask about it.** That includes
    any other wording, and any doubt. To replace it, call `mcp__ccd_session_mgmt__set_session_title`

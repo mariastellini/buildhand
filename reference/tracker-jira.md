@@ -52,12 +52,13 @@ the Jira priority from the priority map, and the marker. When the marker is a la
 the project's ordinary task work type. Return the key and the browse link.
 
 **Read.** `getJiraIssue` for the key, asking for description, status, priority, labels,
-work type and links (the `evidence` view has the links),
-and for the flag field named in the settings. If the ticket has comments, fetch the
-latest few: they say where the last session stopped.
+work type and links (the `evidence` view has the links), and for the flag field named in the settings.
+If the ticket has comments, fetch the latest few: they say where the last session stopped.
 
-**Edit description.** `editJiraIssue` with the full description. Always read first and
-send the whole text back with one section changed.
+**Edit description.** `editJiraIssue` with the full description. Read the ticket straight before, and
+send the whole text back with one section changed, in the format `appliedContentFormat` says it came in.
+For `html`, write the section as HTML too, and pass `contentFormat: html`: sent as Markdown, images,
+mentions and panels would be lost.
 
 **Move.** Look up the status the stage map gives for the stage. If the ticket is already in
 that status, do nothing. Otherwise `transitionJiraIssue` to it. A transition's own name can
@@ -81,29 +82,35 @@ read B again to confirm.
 is buildhand's: a section `## Blocked mark`, after all the others, with the line
 `Flag set by buildhand, <date>`.
 
+**When something has to change, read the ticket again first,** and decide from that what to do:
+
 | The task is | Flagged | `## Blocked mark` | Do |
 |---|---|---|---|
-| blocked | no | missing | set the flag and add the section |
-| blocked | no | there | set the flag again: someone removed it |
-| blocked | yes | either | nothing. Without the section, the flag is someone else's: do not add it |
-| not blocked, or Done or Dropped | yes | there | clear the flag and remove the section |
-| not blocked, or Done or Dropped | no | there | remove the section |
-| not blocked, or Done or Dropped | either | missing | nothing |
+| blocked and open | no | missing | set the flag and add the section |
+| blocked and open | no | there | set the flag again: someone removed it |
+| blocked and open | yes | either | nothing. Without the section, the flag is someone else's: do not add it |
+| anything else | yes | there | clear the flag and remove the section |
+| anything else | no | there | remove the section |
+| anything else | either | missing | nothing |
+
+A task is open here if neither its status nor its `## Stage` says that it is finished.
 
 **Never clear a flag without that section.** Change the flag and the section in one `editJiraIssue`
 call, so that neither is saved without the other: in `fields`, the field's id with the value
-`[{"name": "<option>"}]` to set it or `null` to clear it, and the full description. Then read the ticket
-again and check both.
+`[{"name": "<option>"}]` to set it or `null` to clear it, and the full description, written as Edit
+description says. Then read the ticket and check both.
 
-If the row is missing, say that the mark is not set up, and suggest running `/buildhand:setup` again. If
-it says `none`, say that the card cannot be flagged and give the reason in the row. In both cases, say it
-only if there is a blocked task, and change nothing.
+If the row is missing, or its value is still in angle brackets, say that the mark is not set up, and
+suggest running `/buildhand:setup` again. If it says `none`, say that the card cannot be flagged and
+give the reason in the row. In both cases, say it only if there is a blocked task, and change nothing.
 
 **What a task waits for.** On B, the links of type `Blocks` that read "is blocked by". Each one gives the
 other ticket's key, title and status:
 
 - **With the marker,** it is a task, and its `## Stage` says whether it is finished. The link may not
-  show the marker: a ticket in the list of open tasks has it, and for any other, look it up.
+  show the marker: a ticket in the list of open tasks has it, and for any other, look it up. If its
+  status is in Jira's done category but its stage is not Done or Dropped, it still blocks. Say so, such
+  as "KEY-3 is closed in Jira, but its stage is still Building".
 - **Without the marker,** it is finished when its status is in Jira's done category, whatever that
   status is called. Until then it blocks.
 
@@ -146,4 +153,5 @@ When Dropped has no status of its own, move the ticket to the done status and ad
 - A status in the stage map does not exist: stop, name it, and suggest running
   `/buildhand:setup` again.
 - The connector refuses a write for lack of permission: stop and tell the person which
-  permission is missing. Do not try another route.
+  permission is missing. Do not try another route. The blocked mark is the exception: carry on, as
+  [The blocked mark](rules.md#the-blocked-mark) says.

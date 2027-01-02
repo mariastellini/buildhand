@@ -21,12 +21,12 @@ priority. The setting **Stages and priorities shown with** in `docs/buildhand.md
 | `labels`, or no such setting | labels on the issue |
 | `board` | a card on a project board: the stage is its column, the priority a field on it |
 
-Either way the task is an issue, with its number, link and comments. A **board** is a
-GitHub Project. It only displays tasks, and is never a tracker itself. Use only the display
-in the settings, and never both. The person changes the display by running `/buildhand:setup`
-again, which brings every open task along. Finished and dropped tasks keep the labels or the card
-they had, with one exception: if the person chose to take buildhand's cards off a board left
-behind, theirs come off too. Leave these tasks as they are.
+Either way the task is an issue, with its number, link and comments. A **board** is a GitHub Project. It
+only displays tasks, and is never a tracker itself. Use only the display in the settings, and never
+both. The person changes the display by running `/buildhand:setup` again, which brings every open task
+along. Finished and dropped tasks keep the labels or the card they had, with one exception: if the
+person chose to take buildhand's cards off a board left behind, theirs come off too. Leave these tasks
+as they are, apart from a `blocked` label, which never stays on a closed task.
 
 These hold for both displays:
 
@@ -134,11 +134,12 @@ take its line out of `## Blocked by`,** and do it only on the person's yes.
 **Unlink.** To record that A no longer blocks B, take the line `- #A` out of `## Blocked by` in B's
 description, using Edit description. If it was the last one, take out the heading too.
 
-**Mark blocked.** Work out whether the task is blocked from its `## Stage` and what it waits for, as below
-for a Search. Compare that with its labels, ignoring capitals, and act only if they differ:
+**Mark blocked.** Work out whether the task is blocked from what it waits for, as below for a Search.
+Compare that with its labels, ignoring capitals, and act only if they differ:
 
-- blocked, without the label: `gh issue edit <number> --add-label "blocked"`
-- not blocked, or Done or Dropped, with the label: `gh issue edit <number> --remove-label "blocked"`
+- blocked, and the issue and its `## Stage` still open, without the label:
+  `gh issue edit <number> --add-label "blocked"`
+- anything else, with the label: `gh issue edit <number> --remove-label "blocked"`
 
 The label is buildhand's own on its tasks, so one added by hand to a task that is not blocked comes off.
 If the repository has no such label, GitHub refuses and changes nothing: say that the mark is missing
@@ -355,5 +356,7 @@ Before using one that already exists, [check it](github-authors.md#pull-requests
   step that failed. Say what was already saved on the issue. Never switch to labels instead.
 - The board, one of its fields or a column in the maps no longer exists: stop, name it, and
   suggest running `/buildhand:setup` again.
+- For the blocked mark alone, nothing here stops the work: see [The blocked
+  mark](rules.md#the-blocked-mark).
 - Issues are switched off for the repository: stop and tell the person to switch them on
   in the repository's settings.

@@ -121,22 +121,24 @@ whole description back. Never drop a section you did not mean to touch.
 
 **Comments are an event log.** One short line, starting with `[buildhand]`, saying what
 happened and which section changed. Post one whenever a session ends with the ticket
-changed. Never keep state in a comment.
+changed, unless only its blocked mark was corrected. Never keep state in a comment.
 
 ## Moving a task to a new stage
 
-Always do all three, in this order:
+Always do all of these, in this order:
 
 1. Read `docs/buildhand.md` again. If it now has a section `## Unfinished switch` or a row Board
    setup, stop here, before changing anything on the ticket, and say that the change to the setup
    has to be finished first, by running `/buildhand:setup` again. Another session may have
    started it.
 2. Rewrite `## Stage` on the ticket.
-3. Use the tracker's Move operation so the board shows the new stage. Once `## Stage` is
+3. For Done or Dropped, take off the task's own blocked mark with the tracker's Mark blocked operation,
+   before the ticket is closed.
+4. Use the tracker's Move operation so the board shows the new stage. Once `## Stage` is
    rewritten, always carry this through: a ticket that says Done while it is still open is stuck.
 
-After a move to Done or Dropped, update the marks it changes, as [The blocked mark](#the-blocked-mark)
-says.
+After a move to Done or Dropped, update the marks of the tasks that were waiting for it, as
+[The blocked mark](#the-blocked-mark) says.
 
 If the status, label or column the tracker needs for that stage does not exist, stop and say
 so. Do not pick another one yourself.
@@ -175,16 +177,16 @@ never create a link to one.
 
 The tracker shows a blocked task with the **blocked mark**, at every open stage. The mark displays the
 links and is never their source: one added by hand blocks nothing. It does not say what the task waits
-for. Only buildhand tasks carry it.
+for. Only buildhand tasks carry it, and never one whose ticket is closed.
 
 Use the tracker's Mark blocked operation, which changes a mark only where it is wrong:
 
 - **After adding or removing a link,** on the task that waits.
-- **After a move to Done or Dropped,** on that task, which loses its mark, and on each task that was
-  waiting for it.
+- **Before a task is closed as Done or Dropped,** on that task, which loses its mark. **After it,** on
+  each task that was waiting for it.
 - **After every Search or Read,** on each buildhand task it returned, now that you know what it waits
   for. Say in one line which marks you corrected, such as "I corrected the blocked mark on #4 and #7".
-  This needs no yes and no comment on the ticket. Setup alone does it at
+  This needs no yes. Setup alone does it at
   [a step of its own](../skills/setup/SKILL.md#2-fix-what-is-missing), not after each Search or Read.
 
 A link that cannot be looked up counts as blocking, so the mark stays.

@@ -51,8 +51,11 @@ as a link between the two.
 - **Seeing them on the tracker.** A blocked task has a "blocked" label on GitHub, and a flag on its
   card in Jira. Open the task to see what it waits for. Nothing runs in the background: after you
   change something by hand, the mark is corrected the next time a buildhand command reads the open
-  tasks. Adding or removing the mark yourself does not change whether a task is blocked. buildhand
-  never removes a Jira flag that someone else set.
+  tasks. Adding or removing the mark yourself does not change whether a task is blocked. On GitHub, a
+  "blocked" label you add to a task that is not blocked comes off. In Jira, buildhand never removes a
+  flag that someone else set.
+- **Closing a task by hand in Jira** does not release the tasks waiting for it: its stage on the ticket
+  decides. When buildhand finds one, it says so.
 - **While a task is blocked,** you can still go through its Briefing. It cannot be built until the task
   it waits for is finished, and there is no way to override that.
 - **When a task is split or dropped,** buildhand settles with you what happens to the tasks waiting for
@@ -161,7 +164,8 @@ numbered version.
   its own open tasks: it writes their stage and priority on them, shows them the new way, and
   takes off only what it put there (its labels, the priority it wrote, its old marker in Jira).
   If you leave a board behind, it asks whether to take its own cards off, finished tasks'
-  included. It never removes other cards or the board.
+  included. It never removes other cards or the board. The exception is the blocked mark, which
+  buildhand corrects on its own tasks without asking, in setup too.
 - Change your automated test workflow without a yes, when you change the test command or the base
   branch.
 - Pick up a ticket that does not carry the buildhand marker.
