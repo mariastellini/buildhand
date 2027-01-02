@@ -19,7 +19,7 @@ never asked to approve a technical decision.
 |---|---|
 | `/buildhand:setup` | Prepares a repository and its task tracker. Run it first; run it again any time to check it or change your choices. |
 | `/buildhand:cofounder` | Debates a direction with you until you commit to a decision, before any task exists. Works even before setup. |
-| `/buildhand:capture` | Files an idea or a problem as a task with a priority. |
+| `/buildhand:capture` | Files a bug or an idea as a task with a priority. |
 | `/buildhand:continue 12` | Takes a task forward to the next decision that is yours. |
 
 ## How a task moves
@@ -39,12 +39,30 @@ The ticket holds everything about a task, so you can stop at any point and pick 
 new session with `/buildhand:continue`. In the Claude desktop app, the session is then named after
 the task, unless you chose its name yourself.
 
+## Bugs and ideas
+
+Every task is either a bug, something that does not work as it should, or an idea. buildhand says which it
+thinks it is when you capture it, and you can correct it then or at any time later.
+
+- **Capturing a bug** records what happened, what you expected and how to make it happen again. If you do
+  not know one of these, the task says so and is still filed.
+- **On the tracker,** a bug carries a "bug" label on GitHub. In Jira it uses Jira's own Bug type, or a
+  "bug" label in a project that cannot use that type. Setup tells you which, and why.
+- **In Briefing,** buildhand makes the bug happen and finds its cause before it proposes a fix. The Brief
+  you approve explains the cause in plain words. If it cannot make the bug happen, you choose: wait for
+  more detail, drop it, or go ahead on a best guess, which the Brief then says is unconfirmed.
+- **The order stays yours.** Bugs are marked when you ask `/buildhand:continue` what is next, but only the
+  priority sets the order, and bugs go through the same stages as ideas. You can also ask for only the bugs.
+
+Tasks filed before buildhand marked bugs count as ideas until you say that one is a bug. If your repository
+was set up before then, run `/buildhand:setup` again to have bugs marked on the tracker.
+
 ## When one task waits for another
 
 Some tasks cannot be built until another is finished. buildhand calls this a dependency, and records it
 as a link between the two.
 
-- **Finding them.** Mention a dependency when you capture an idea, and buildhand records it. During
+- **Finding them.** Mention a dependency when you capture a bug or an idea, and buildhand records it. During
   Briefing, it looks for others and suggests them. It adds a link only after you say yes.
 - **Seeing them.** Ask `/buildhand:continue` what is next. It shows up to five tasks that are ready, then
   every blocked task with what it waits for.
@@ -100,7 +118,8 @@ base branch, and how changes are merged. Your open tasks follow, with the same s
 Setup can move your tasks from GitHub Issues to Jira, from Jira to GitHub Issues, or from one Jira
 project to another. It first shows what will move and where, and waits for your yes.
 
-- Every open task moves, with its title, description, stage, priority and the tasks it waits on.
+- Every open task moves, with its title, description, stage, priority and the tasks it waits on. A bug stays
+  a bug, and is marked the way the new tracker marks bugs.
 - Finished and dropped tasks stay where they are, unchanged. Their history stays only in the old tracker, so
   it goes if you shut that tracker down.
 - Each task gets a new ticket with a new key and a link to the original. The original is closed with a
@@ -125,7 +144,7 @@ automated accounts.
 
 - Strangers' comments are ignored, and continue tells you how many there were, with a link.
 - A stranger's issue is never a task, even with buildhand's label. Point `/buildhand:continue` at it,
-  and buildhand offers to file the idea as a new task of your own, and shows you the draft first.
+  and buildhand offers to file what it describes as a new task of your own, and shows you the draft first.
 - buildhand never builds on, tries out or merges a stranger's pull request, or one from
   a fork: someone's separate copy of the repository, which people without write access to yours can
   change.
@@ -181,7 +200,8 @@ numbered version.
 - Change a task or a board when you change your setup, before you say yes. Then it updates only
   its own tasks. When tasks move, it closes their originals with a link. Otherwise it changes only open
   ones: it writes their stage and priority on them, shows them the new way, and
-  takes off only what it put there (its labels, the priority it wrote, its old marker in Jira).
+  takes off only what it put there (its labels, the priority it wrote, its old marker in Jira and
+  an old mark of a bug). It also marks open bugs as bugs, after a yes.
   If you leave a board behind, it asks whether to take its own cards off, finished tasks'
   included. It never removes other cards or the board. The exception is the blocked mark, which
   buildhand corrects on its own tasks without asking, in setup too.
@@ -192,7 +212,7 @@ numbered version.
 
 ## Status
 
-Version 0.2.0. GitHub Issues and Jira are the supported trackers. Task types, hosted
+Version 0.2.0. GitHub Issues and Jira are the supported trackers. Hosted
 previews and other trackers are not included yet.
 
 buildhand is early, and made of written instructions that Claude follows. Its automated tests check

@@ -1,6 +1,6 @@
 ---
 name: continue
-description: Take one buildhand task forward from wherever it sits to the next decision that belongs to the person - through Briefing, building, checking and acceptance, to Done. Use when someone says "continue KEY-12", "pick up KEY-12", "start KEY-12", "work on the next task", "what is next", or wants to resume a task. Also use when someone asks to drop a task, or to add or remove a link between tasks that wait for each other.
+description: Take one buildhand task forward from wherever it sits to the next decision that belongs to the person - through Briefing, building, checking and acceptance, to Done. Use when someone says "continue KEY-12", "pick up KEY-12", "start KEY-12", "work on the next task", "what is next", or wants to resume a task. Also use when someone asks to drop a task, to add or remove a link between tasks that wait for each other, to list only the bugs, or to say that a task is really a bug or an idea.
 ---
 
 # Continue
@@ -21,11 +21,15 @@ Board setup. If either is there, say that the change to the setup has to be fini
 running `/buildhand:setup` again, and stop. Change nothing on any ticket.
 
 1. **Find the task.** The person gives a key, a number or a link. If they said "the next
-   one" or "what is next", follow [What is next](#what-is-next). With no task named at all, ask.
+   one" or "what is next", or asked for the bugs, follow [What is next](#what-is-next). With no task
+   named at all, ask.
    If they want to drop a task, or to change what one waits for, go to
    [Dropping a task](#dropping-a-task) or
    [Changing what a task waits for](#changing-what-a-task-waits-for) after step 2, unless the ticket
-   does not carry the task marker or its stage is already Done or Dropped.
+   does not carry the task marker or its stage is already Done or Dropped. If they say that it is really
+   a bug, or an idea after all, go to
+   [Changing whether a task is a bug](#changing-whether-a-task-is-a-bug) after step 2, whatever its
+   stage, unless it does not carry the task marker or is an original.
 
    **The key may be from before a move.** Look for a ticket with that key in the tracker in use. Also search
    the tasks, open and closed, for one with any link under `## Moved from` that has that key as its whole
@@ -56,7 +60,9 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
 
 4. **Work out the stage.** Read `## Stage` on the ticket. If the section is missing, the
    task is Captured. If the stage and the board's status disagree with the stage map, trust
-   the stage, fix the status, and mention it.
+   the stage, fix the status, and mention it. In the same way, if the ticket has a `## Kind` and its mark
+   does not fit, trust `## Kind`, use Set kind, and mention it. Skip this if the settings do not say
+   how bugs are marked.
 
 5. **Take collaborators' comments into account.** Do what "Whose words count" in
    [rules.md](../../reference/rules.md) says with each trusted comment that is not yet reflected on
@@ -94,18 +100,21 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    **Say nothing about this step, even if it was skipped or failed,** and carry on. This is the one
    exception to reporting a skipped step. If the tools are not there, as in the terminal, skip it.
 
-9. **Say where things stand** in two or three plain sentences: what the task is, which
-   stage it is in, and what happens next. Then go to the stage's file.
+9. **Say where things stand** in two or three plain sentences: what the task is, whether
+   it is a bug or an idea, which stage it is in, and what happens next. Then go to the stage's file.
 
 ## What is next
 
 Search the open tasks for "what is next", and show two lists, both in priority order:
 
 1. **Ready:** the first five tasks that are not blocked, whatever their stage. Give each one's key,
-   title, priority and stage.
+   title, priority and stage, and write **Bug** next to each bug.
 2. **Blocked:** every blocked task, however many there are. Give the same, and each unfinished task it
    waits for, with that task's priority. For a ticket that is not a buildhand task, say that instead of
    a priority.
+
+Bugs are not listed first: only the priority sets the order. **If the person asked for only the bugs,**
+show the same two lists with only the bugs in them, and every ready bug, not just the first five.
 
 If a list is empty, say so. If blocked tasks wait on each other, follow
 "Loops" in [rules.md](../../reference/rules.md#loops).
@@ -156,6 +165,28 @@ The person can ask for a link to be added or removed at any time, whatever the t
 
 If the task you are working on is now blocked and its stage is Ready to build or later, name what it
 waits for and stop, leaving its stage as it is. Otherwise carry on with what you were doing, or end.
+
+## Changing whether a task is a bug
+
+The person can correct this at any time, also for a finished or dropped task. Their word is enough: do
+not argue or ask for a second yes. Follow "Bugs and ideas" in
+[rules.md](../../reference/rules.md#bugs-and-ideas), then post a `[buildhand]` comment that says what the
+task is now. The stage, the priority and the rest of the ticket stay as they are, except:
+
+- **An idea that is really a bug,** if it is not finished or dropped: ask once for whichever is missing
+  of what happened, what was expected and how to make it happen again. Add all three below the task's
+  text, above `## Kind`, with "Not known." for what the person does not know. Then, by its stage:
+  - **Captured:** nothing more.
+  - **Briefing:** go back to [section 2 of Briefing](stages/briefing.md#2-look-before-asking) to make it
+    happen and find its cause, before asking anything more. If a Brief is already drafted, rewrite it, so
+    that it explains the cause.
+  - **Ready to build or later:** say that the approved Brief does not explain the cause, and offer to go
+    back to Briefing. On a yes, note under **Still open** that the Brief has to explain the cause, move the
+    task to Briefing, and do the same as there. On a no, leave the Brief as it is.
+- **A bug that is an idea after all:** take out each part of the bug report that says only "Not known.", and
+  keep everything the person said. In Briefing, take "Why it happens" out of a Brief already drafted.
+
+Say what the task is now. Then carry on with what you were doing, or end.
 
 ## Speaking to the person
 

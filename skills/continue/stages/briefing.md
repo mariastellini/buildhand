@@ -1,6 +1,6 @@
 # Briefing
 
-Turn a captured idea into a Brief the person approves. Everything lands on the ticket.
+Turn a captured bug or idea into a Brief the person approves. Everything lands on the ticket.
 Nothing in the repository changes in this stage.
 
 | | |
@@ -11,13 +11,16 @@ Nothing in the repository changes in this stage.
 
 ## 1. Enter
 
-If the stage is Captured, move the task to **Briefing**. Read `## Briefing notes`, if there are any, and
-resume from **Still open**.
+If the stage is Captured, move the task to **Briefing**. Read `## Briefing notes`, if there are any.
 
 **If an agreed split is recorded under Settled, finish it first.** Do not ask about it again. Follow
 steps 3 to 5 of [section 4](#4-split-it-if-it-is-too-big), adding only the parts and links that are
 missing. Before creating a part that has no key in the record, search the open tasks for it: it may
 have been created just before the session stopped.
+
+**If the task is a bug, or describes something broken, and Settled has neither its cause nor a best guess
+the person chose, go to section 2 before asking anything.** Do the same if **Still open** says that the
+cause proved wrong. Otherwise resume from **Still open**.
 
 ## 2. Look before asking
 
@@ -26,11 +29,34 @@ where the behaviour lives, what tests cover it, and which recorded decisions app
 conclusions, not file contents, and tell it to read no issues, comments or pull requests on
 GitHub. This keeps you from asking the person anything the project can already answer.
 
-**If the task describes something broken, make it happen first.** Run the relevant test or
-start the project (the run command is in `docs/buildhand.md`) and trigger the problem. Find
-the confirmed cause. If you need to add temporary logging, do it in a throwaway working
-copy and remove it afterwards. Stop at the cause: the fix belongs to Building. If you cannot
-make it happen, say so and ask the person how they saw it.
+**If the task is a bug, or describes something broken, make it happen first.** Do this for an idea too,
+without asking whether it is a bug: never raise a task's kind yourself. Run the relevant test or
+start the project (the run command is in `docs/buildhand.md`) and trigger the problem. This is your
+work, not the read-only helper's. Always do it in a throwaway working copy that you remove afterwards,
+never in the person's own checkout. Find the confirmed cause, and stop there: the fix belongs to
+Building. Note the cause and how to make it happen under **Settled**. Skip this if **Settled** already has the cause, or a best
+guess the person chose, unless it is marked as wrong.
+
+**If Still open says that the cause proved wrong,** confirmed or not, mark it as wrong under **Settled**
+and start from what the builder found. If that confirms the real cause, note it under **Settled** and
+rewrite the Brief. Otherwise look for it again from there, and if you still cannot confirm it, offer the
+three choices below. Then take the point out of **Still open**.
+
+**If you cannot make it happen, or cannot confirm its cause,** first note what you tried under
+**Settled**, and the choice below under **Still open**. Then say what you tried, and let the person choose.
+Recommend one, with a reason:
+
+- **Wait for more detail:** say what would help. Add it to the choice under **Still open**, post a
+  `[buildhand]` comment, and stop, leaving the task in Briefing.
+- **Drop it:** follow [Dropping a task](../SKILL.md#dropping-a-task).
+- **Go ahead on a best guess:** note under **Settled** your best guess, and that the person chose to go
+  ahead with the cause unconfirmed. Then carry on.
+
+**If the choice is already under Still open when you resume,** do not repeat what was tried: ask for the
+choice again. Try again only if there is new detail, starting from it. Take the choice out of
+**Still open** once the cause is found or the person has chosen to go ahead.
+
+Never choose for them, and never present a guess as the cause.
 
 **Look for dependencies.** List the open tasks with Search, and Read any whose title suggests that this
 task cannot be built until it is finished. If one is, and there is no link yet, suggest the link as one
@@ -86,9 +112,14 @@ several small parts to a few large ones.
 
    Get one yes that covers the parts and these links.
 2. Before creating anything, write the agreed split under **Settled** on the original: each part's title
-   and line, and every link to add or remove.
+   and line, and every link to add or remove. If the original has a cause or a chosen best guess under
+   **Settled**, say which parts it applies to.
 3. Create each part with the tracker's Create operation, at the same priority, with a body
-   that names the original task. Add its key to the record as soon as it is created. A part that
+   that names the original task, and the original's kind under `## Kind`. For a bug, the body has the
+   same three parts as a [captured bug](../../capture/SKILL.md#steps).
+   Copy the cause, or the chosen best guess marked as unconfirmed, and how to make the problem happen to
+   **Settled** in the `## Briefing notes` of each part it applies to, as part of creating it.
+   Add its key to the record as soon as it is created. A part that
    already has a key or a link there exists: never make it again.
 4. Link parts that depend on each other with the Link operation, and add the other links that were
    agreed. Once a waiting task has its new links, remove its link to the original, with the split as the
@@ -101,7 +132,9 @@ Then stop. Each part is continued on its own with `/buildhand:continue`.
 ## 5. Write the Brief
 
 Read [`../../../reference/brief-layout.md`](../../../reference/brief-layout.md) and write
-`## Brief` onto the ticket from what was settled. This step is never skipped, even when
+`## Brief` onto the ticket from what was settled. For a bug, it explains the cause in the part
+the person approves, and says so if the cause is unconfirmed. If it is,
+"Left out on purpose" says that the problem may still happen. This step is never skipped, even when
 the person wants to start building straight away.
 
 ## 6. The Brief gate

@@ -57,7 +57,7 @@ The builder ends with exactly one of these.
 | `tests-failing` | It could not get the tests to pass in two attempts | Blocker. See below. |
 | `checks-stuck <link>` | The automated checks did not finish in time | Ask the person whether to wait again. |
 | `base-broken <link>` | The checks fail on something this change did not touch, and the base branch fails too | Blocker: the base branch needs fixing first, as its own task. |
-| `brief-unclear <question>` | The Brief does not say what to do in a case that matters | Move back to Briefing with the question under **Still open**. |
+| `brief-unclear <question>` | The Brief does not say what to do in a case that matters | Move back to Briefing with the question under **Still open**. If the cause in the Brief proved wrong, write that there too, with everything the builder found about it. |
 | `already-merged <link>` | The pull request was merged outside buildhand | Go to the close-out steps in [acceptance.md](acceptance.md). |
 
 If the builder stops responding or fails outright, start a fresh one once with the same

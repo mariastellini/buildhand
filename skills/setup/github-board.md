@@ -198,7 +198,7 @@ Read [the board's details](#reading-the-boards-details).
   done. If they would rather match a stage or priority to something already on the board,
   go to step 4 point 3.
 
-  A missing label `blocked`, or cards that do not show labels, are not listed here: step 5c of
+  A missing label `blocked`, or cards that do not show labels, are not listed here: step 5d of
   [`SKILL.md`](SKILL.md) settles them.
 
   If there is a **Board view** row, it says what was agreed about the view: follow it, and do not

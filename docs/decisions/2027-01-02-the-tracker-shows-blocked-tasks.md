@@ -27,7 +27,7 @@ waiting only when they asked buildhand.
 
 ## What follows from it
 
-- With a board, `blocked` is the one label buildhand uses besides its marker.
+- With a board, buildhand uses `blocked` besides its marker and the label `bug`.
   2027-01-01-github-tasks-are-always-issues.md and
   2027-01-01-setup-can-change-any-choice-but-the-tracker.md rule out labels and a board together. Both
   still stand for the stage and the priority, which this label does not show. The second also says that
