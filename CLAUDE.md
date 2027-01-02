@@ -2,12 +2,15 @@
 
 buildhand is a Claude Code plugin for anyone who wants to decide what gets built without
 running the engineering process themselves. It carries one task at a time from an idea to a merged change, and stops for the owner only
-twice: to approve the Brief, and to accept the result.
+twice: to approve the Brief, and to accept the result. Changes in an outside tool are live at once, so it also
+asks before each of those.
 
 ## How work is done here
 
 Changes to this repository go through buildhand: a task on the tracker, a Brief the owner
 approves, a pull request, and the owner's acceptance before anything is merged.
+A task that only changes settings in an outside tool has no pull request: the owner says yes to each
+change instead, and then accepts the result.
 
 - `/buildhand:cofounder` debates a direction with the owner until they commit to a decision.
 - `/buildhand:capture` files a bug or an idea as a task.
