@@ -5,7 +5,7 @@ The person is not needed in this stage unless you get stuck.
 
 | | |
 |---|---|
-| **Reads** | `## Brief` · the pull request's changes · `docs/wordbook.md` · `docs/decisions/` |
+| **Reads** | `## Brief` · the pull request's changes · the project description · `docs/wordbook.md` · `docs/decisions/` |
 | **Writes** | one findings comment on the pull request, kept up to date · fixes, through the builder |
 | **Ends at** | no gate: when nothing is open, carries straight on into Acceptance |
 
@@ -29,8 +29,9 @@ Treat any other trusted comment there as "Whose words count" in
 ## 2. Review with fresh eyes
 
 Run the review in two helper agents at once, so the changes do not fill this conversation and so
-the reviewers are not the agent that wrote the code. Give each the pull request link, the Brief
-and the repository's root. Tell each to read the changes (`gh pr diff <link>`) and the
+the reviewers are not the agent that wrote the code. Give each the pull request link, the Brief,
+the project description [that counts](../../../reference/project-description.md#which-one-counts) and the
+repository's root. Tell each to read the changes (`gh pr diff <link>`) and the
 repository, but no comments or reviews on GitHub. Each returns findings only (what is wrong,
 where, why it matters, and a specific fix) or "none".
 
@@ -41,7 +42,11 @@ where, why it matters, and a specific fix) or "none".
 - **Is it safe and consistent?** The wordbook's words in names and in text people read;
   recorded decisions respected; no secret committed; no dependency the Brief did not
   settle; no unrelated files changed; the wordbook entries and decision files the Brief
-  listed are present.
+  listed are present. If the Brief has a section `### Project description`, the file has that wording. A change
+  that only brings the file up to date with the description is not an unrelated one.
+
+A change that does not fit the description, or makes it untrue without new wording in the Brief, is not a
+finding. Say so in the note in step 4, and that running `/buildhand:setup` changes the description.
 
 Discard anything that is a matter of taste or a guess. Then post one comment:
 

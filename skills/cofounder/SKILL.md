@@ -21,7 +21,7 @@ Write without jargon. If a technical term is unavoidable, explain it in the same
 If the person gave no topic, ask what they want to decide, and wait.
 
 1. **Read what the project has written down.** Read whatever exists of `CLAUDE.md`, the
-   README, `docs/buildhand.md`, `docs/wordbook.md` and the past decisions in
+   README, `docs/project-description.md`, `docs/buildhand.md`, `docs/wordbook.md` and the past decisions in
    `docs/decisions/`, or wherever else the project keeps them. Open every decision that
    bears on the topic. Use the wordbook's words. Skip what is missing without remarking on
    it. Look outside the project only when the topic clearly needs it. Before reading anything on
@@ -109,5 +109,6 @@ to put the decision off. The one exception is the first ending in step 5.
 
 - File a task, or create or change any file. The result stays in the conversation, even when
   a past decision is to be replaced.
+- Ask for a project description. Setup and Briefing do that.
 - Test the details of a plan. Briefing settles those.
 - Scope or start the work.

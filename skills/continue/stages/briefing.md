@@ -5,8 +5,8 @@ Nothing in the repository changes in this stage.
 
 | | |
 |---|---|
-| **Reads** | the ticket · for a part, its parent's Brief and **Settled** · `docs/wordbook.md` · `docs/decisions/` · the other open tasks · the code the task touches (through a helper) |
-| **Writes** | `## Briefing notes` and `## Brief` on the ticket · links the person agreed to · new tasks when a task is split · `## Parts` on a task kept as their parent |
+| **Reads** | the ticket · for a part, its parent's Brief and **Settled** · the project description · `docs/wordbook.md` · `docs/decisions/` · the other open tasks · the code the task touches (through a helper) |
+| **Writes** | `## Briefing notes` and `## Brief` on the ticket · `## Project description`, once the person confirms it · links the person agreed to · new tasks when a task is split · `## Parts` on a task kept as their parent |
 | **Ends at** | the Brief gate, or the end of a split |
 
 ## 1. Enter
@@ -29,12 +29,32 @@ only with the person's yes, as [parents.md](../parents.md#the-plan-for-the-whole
 the person chose, go to section 2 before asking anything.** Do the same if **Still open** says that the
 cause proved wrong. Otherwise resume from **Still open**.
 
+## Before the first question: the project description
+
+**Do this before the first question about the task,** whichever section or file that question comes from, and
+each time Briefing starts or resumes. Only two things come before it: finishing an agreed split, and looking for
+a bug's cause. If the cause cannot be found, do this before offering the three choices in section 2.
+
+Find the description [that counts](../../../reference/project-description.md#which-one-counts). Then:
+
+1. **If a part is missing,** ask for it as [Asking for
+   it](../../../reference/project-description.md#asking-for-it) says. If the person skips it or a part of it,
+   note `Project description: skipped in this task` under **Settled** and carry on. With that note there, do not
+   ask again in this task. The next task's Briefing does.
+2. **If the task does not fit a settled part,** say so, and let the person choose. Recommend one, with a reason:
+   - **Change the task:** settle with them how it fits.
+   - **Change the description:** follow [Changing it](../../../reference/project-description.md#changing-it).
+   - **Drop the task:** follow [Dropping a task](../SKILL.md#dropping-a-task).
+
+   Note the answer under **Settled**, and do not raise the same point again. Look once more if an
+   answer in section 3 changes what the task is.
+
 ## 2. Look before asking
 
 Start a read-only helper agent to find out how the relevant part of the project works today:
-where the behaviour lives, what tests cover it, and which recorded decisions apply. Ask it for
-conclusions, not file contents, and tell it to read no issues, comments or pull requests on
-GitHub. This keeps you from asking the person anything the project can already answer.
+where the behaviour lives, what tests cover it, and which recorded decisions apply. Give it the
+project description, if there is one. Ask it for conclusions, not file contents, and tell it to read no
+issues, comments or pull requests on GitHub. This keeps you from asking the person anything the project can already answer.
 
 **If the task is a bug, or describes something broken, make it happen first.** Do this for an idea too,
 without asking whether it is a bug: never raise a task's kind yourself. Run the relevant test or
@@ -50,7 +70,9 @@ rewrite the Brief. Otherwise look for it again from there, and if you still cann
 three choices below. Then take the point out of **Still open**.
 
 **If you cannot make it happen, or cannot confirm its cause,** first note what you tried under
-**Settled**, and the choice below under **Still open**. Then say what you tried, and let the person choose.
+**Settled**, and the choice below under **Still open**. Settle [the project
+description](#before-the-first-question-the-project-description) next, if that is still to be done. Then say what
+you tried, and let the person choose.
 Recommend one, with a reason:
 
 - **Wait for more detail:** say what would help. Add it to the choice under **Still open**, post a
@@ -73,6 +95,9 @@ suggest a link again that the person turned down or had removed. Do the same if 
 brings up a dependency.
 
 ## 3. Ask until nothing is open
+
+First settle [the project description](#before-the-first-question-the-project-description), if that is still to be
+done.
 
 Ask the person one question at a time. Each question comes with the answer you would
 recommend and a one-line reason, so they can simply agree.
@@ -154,8 +179,8 @@ plan](../outside-changes.md#changes-made-before-this-briefing).
    same three parts as a [captured bug](../../capture/SKILL.md#steps).
    Copy every settled point to **Settled** in the `## Briefing notes` of each part it applies to, as part of
    creating it. For a bug, that includes the cause, or the chosen best guess marked as unconfirmed, and how to make
-   the problem happen. **Leave out what is only about the ticket itself,** such as the record of a split, a link or
-   a change to an Epic.
+   the problem happen. **Leave out what is only about the ticket itself,** such as the record of a split, a link,
+   a change to an Epic or a skipped project description.
    Add its key to the record as soon as it is created. A part that
    already has a key or a link there exists: never make it again.
 
@@ -194,6 +219,9 @@ Read [`../../../reference/brief-layout.md`](../../../reference/brief-layout.md) 
 the person approves, and says so if the cause is unconfirmed. If it is,
 "Left out on purpose" says that the problem may still happen. This step is never skipped, even when
 the person wants to start building straight away.
+
+**If the finished task would make a settled part of the project description untrue,** the Brief gives the new
+wording under `### Project description`. It changes together with the task, so leave `## Project description` alone.
 
 ## 6. The Brief gate
 

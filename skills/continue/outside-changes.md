@@ -38,7 +38,8 @@ same as for any task.
   left of the task, offer to drop it.
 - **Files as well as outside settings:** one task never does both. Say so, and
   [split it](stages/briefing.md#4-split-it-if-it-is-too-big) into a part for the files and a part for the
-  outside settings. A wordbook entry or a decision to record is a change to a file too.
+  outside settings. A wordbook entry or a decision to record is a change to a file too. New wording for the
+  project description is not: it is kept on the ticket until another task's change brings it to the file.
 - **Only outside settings:** look up each one now, only by reading. Settle what it should become, and whether
   you can change it yourself. The Brief lists every change under `### Outside changes`. If the task is a bug,
   find its cause only by reading too.
@@ -196,6 +197,11 @@ On **Accept**:
    blocked, leave it in Ready to accept, say why, and stop.
 2. Write `## Acceptance` with the table in [acceptance.md](stages/acceptance.md#6-merge-and-close-out), and
    under it `Accepted on <date>. No pull request.`
+
+   If the Brief has a section `### Project description`, also write `## Project description`: the one [that
+   counts](../../reference/project-description.md#which-one-counts), with that wording put in and the current time
+   in UTC as Confirmed. If a change that the wording rests on was skipped or is not as the Brief says, leave that
+   wording out, and say so.
 3. Move the task to **Done**.
 4. Follow points 6 and 7 of that same section: update the tasks that waited for this one, blocked marks
    included, and look whether a parent can close.

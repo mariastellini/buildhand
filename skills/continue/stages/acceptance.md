@@ -20,6 +20,9 @@ their word.
 2. Look at the pull request's checks. If any is failing or still running, do not go on:
    a failing check goes back to Checking as a finding, and a running one is waited for.
 3. If the pull request is already merged, skip to step 6.
+4. If the Brief has a section `### Project description`, look up the one
+   [that counts](../../../reference/project-description.md#which-one-counts). If it is newer than the one in the
+   change, that is a finding: go back to Checking, and give the builder the newer one, so that neither is lost.
 
 ## 2. Gather evidence first
 
