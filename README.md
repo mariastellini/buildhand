@@ -272,7 +272,7 @@ that the instructions fit together, not that they work when followed. What to kn
 - Keeping a split task as the parent of its parts is new, and has not been tried with a real Jira project.
 - Flagging blocked tasks in Jira follows how Jira describes its flag, and has not been tried on a real
   project.
-- Tasks that change settings in an outside tool are new, and have not been tried with a tool other than GitHub.
+- Tasks that change settings in an outside tool are new, and have not been tried yet with any tool.
 - Moving tasks to another tracker is new, and has not been tried with a real Jira project.
 - In a repository you cannot write to, cofounder cannot see who has write access. It relies on
   GitHub's own note of who is a member, which is a weaker check. Someone who keeps their membership of
