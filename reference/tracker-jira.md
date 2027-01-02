@@ -1,6 +1,6 @@
 # Jira
 
-How to carry out the eight tracker operations in Jira, through the Atlassian connector.
+How to carry out the nine tracker operations in Jira, through the Atlassian connector.
 
 ## Before the first call
 
@@ -10,7 +10,7 @@ How to carry out the eight tracker operations in Jira, through the Atlassian con
   it is not recorded there, call `getAccessibleAtlassianResources` once and use the site the
   settings name.
 - **The settings.** From `docs/buildhand.md` you need: the project key, the task marker
-  (a label, or a work type), the stage map and the priority map.
+  (a label, or a work type), the blocked flag, the stage map and the priority map.
 
 ## The marker
 
@@ -52,7 +52,8 @@ the Jira priority from the priority map, and the marker. When the marker is a la
 the project's ordinary task work type. Return the key and the browse link.
 
 **Read.** `getJiraIssue` for the key, asking for description, status, priority, labels,
-work type and links (the `evidence` view has the links). If the ticket has comments, fetch the
+work type and links (the `evidence` view has the links),
+and for the flag field named in the settings. If the ticket has comments, fetch the
 latest few: they say where the last session stopped.
 
 **Edit description.** `editJiraIssue` with the full description. Always read first and
@@ -75,6 +76,29 @@ tool and the connector's tool for deletions to run it. Edit neither ticket. This
 not a buildhand task. If the connector cannot delete links, ask the person to remove it in Jira, then
 read B again to confirm.
 
+**Mark blocked.** The mark is Jira's own flag on the card. The row **Blocked flag** in
+`docs/buildhand.md` gives its field and option. People use the flag too, so the ticket records when it
+is buildhand's: a section `## Blocked mark`, after all the others, with the line
+`Flag set by buildhand, <date>`.
+
+| The task is | Flagged | `## Blocked mark` | Do |
+|---|---|---|---|
+| blocked | no | missing | set the flag and add the section |
+| blocked | no | there | set the flag again: someone removed it |
+| blocked | yes | either | nothing. Without the section, the flag is someone else's: do not add it |
+| not blocked, or Done or Dropped | yes | there | clear the flag and remove the section |
+| not blocked, or Done or Dropped | no | there | remove the section |
+| not blocked, or Done or Dropped | either | missing | nothing |
+
+**Never clear a flag without that section.** Change the flag and the section in one `editJiraIssue`
+call, so that neither is saved without the other: in `fields`, the field's id with the value
+`[{"name": "<option>"}]` to set it or `null` to clear it, and the full description. Then read the ticket
+again and check both.
+
+If the row is missing, say that the mark is not set up, and suggest running `/buildhand:setup` again. If
+it says `none`, say that the card cannot be flagged and give the reason in the row. In both cases, say it
+only if there is a blocked task, and change nothing.
+
 **What a task waits for.** On B, the links of type `Blocks` that read "is blocked by". Each one gives the
 other ticket's key, title and status:
 
@@ -96,8 +120,9 @@ Add `AND statusCategory != Done` for open tasks and `ORDER BY priority DESC, cre
 for "what is next". For the tasks waiting for a given task, add
 `AND statusCategory != Done AND issue in linkedIssues("<its key>", "blocks")`.
 
-Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created` and
-`issuelinks`, in the `full` view: the smaller views leave out the links. Fetch every page.
+Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created`,
+`issuelinks` and, if the settings name one, the flag field, in the `full` view: the smaller views leave
+out the links. Fetch every page.
 
 Jira cannot search by buildhand stage when several stages share one status: search by status, then
 read `## Stage` on each result.

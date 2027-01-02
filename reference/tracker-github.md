@@ -1,6 +1,6 @@
 # GitHub Issues
 
-How to carry out the eight tracker operations with GitHub Issues, through the GitHub
+How to carry out the nine tracker operations with GitHub Issues, through the GitHub
 command-line tool (`gh`). Tasks are issues in the same repository as the code.
 
 ## Before the first call
@@ -34,6 +34,7 @@ These hold for both displays:
 |---|---|
 | The marker | the label `buildhand` |
 | "A blocks B" | a line `- #A` under `## Blocked by` in B's description |
+| The blocked mark | the label `blocked`, next to any other labels |
 | The open stages (Captured to Ready to accept) | the issue is open |
 | Done | the issue is closed as completed |
 | Dropped | the issue is closed as not planned |
@@ -66,8 +67,8 @@ Every stage has its own label, so the issue list always shows the exact stage.
 ### With a board
 
 From `docs/buildhand.md` you also need the board's owner and number, the stage field, the
-priority field, the stage map and the priority map. The marker is the only label buildhand
-uses: never add a stage or priority label.
+priority field, the stage map and the priority map. The marker and `blocked` are the only
+labels buildhand uses: never add a stage or priority label.
 
 **The issue is the truth, for the stage and for the priority.** buildhand writes both to the
 card and never takes either from it: several stages or priorities may share an option, and a
@@ -107,8 +108,8 @@ the board link. Show it next to the link to the tracker, never instead of it.
 
 ## The operations
 
-Edit description, Comment, Link and Unlink are the same for both displays. Create, Read, Move and
-Search differ, and are described once for each.
+Edit description, Comment, Link, Unlink and Mark blocked are the same for both displays. Create, Read,
+Move and Search differ, and are described once for each.
 
 **Read and Search look up the author before any text.** Anyone can open an issue or comment on a
 public repository, and [github-authors.md](github-authors.md) says how to tell whose words count.
@@ -132,6 +133,16 @@ take its line out of `## Blocked by`,** and do it only on the person's yes.
 
 **Unlink.** To record that A no longer blocks B, take the line `- #A` out of `## Blocked by` in B's
 description, using Edit description. If it was the last one, take out the heading too.
+
+**Mark blocked.** Work out whether the task is blocked from its `## Stage` and what it waits for, as below
+for a Search. Compare that with its labels, ignoring capitals, and act only if they differ:
+
+- blocked, without the label: `gh issue edit <number> --add-label "blocked"`
+- not blocked, or Done or Dropped, with the label: `gh issue edit <number> --remove-label "blocked"`
+
+The label is buildhand's own on its tasks, so one added by hand to a task that is not blocked comes off.
+If the repository has no such label, GitHub refuses and changes nothing: say that the mark is missing
+and suggest running `/buildhand:setup` again. Do not create the label from here.
 
 **What each task in a Search waits for.** Read the `- #A` lines under `## Blocked by` in each `body`.
 If A is in the list of open tasks, it blocks. If it is not, it may be finished, a stranger's, or not a
@@ -232,7 +243,7 @@ issues of the trusted ones only:
 
 ```
 gh issue list --label buildhand --state open --limit 1000 --json number,author,url --jq '.[] | [.number, .author.login // "-", .author.is_bot, .url] | @tsv'
-gh issue list --label buildhand --state open --limit 1000 --json number,title,body,createdAt,url,author --jq '[.[] | select(.author.login | IN("<trusted login>", "<trusted login>"))]'
+gh issue list --label buildhand --state open --limit 1000 --json number,title,body,labels,createdAt,url,author --jq '[.[] | select(.author.login | IN("<trusted login>", "<trusted login>"))]'
 ```
 
 Without `--limit` only the first 30 are returned. If exactly 1000 come back, raise it and

@@ -70,6 +70,7 @@ itself is always written on the ticket under `## Priority`.
 | Site id (`cloudId`) | `<filled in by setup>` |
 | Project key | `<KEY>` |
 | Task marker | label `buildhand` |
+| Blocked flag | field `<customfield_...>`, option `Impediment`; or `none: <why>` |
 
 **Stage map.** Which status on the board shows each stage. Several stages may share a
 status; the exact stage is always written on the ticket under `## Stage`.

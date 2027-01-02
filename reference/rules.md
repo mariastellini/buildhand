@@ -113,6 +113,7 @@ heading. A section appears once it has content.
 | `## Brief` | The approved Brief |
 | `## Change` | The pull request link, and any later ones |
 | `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date |
+| `## Blocked mark` | One line: buildhand set the mark, and the date. Only where the tracker's file asks for it |
 | `## Blocked by` | The tasks this one waits for. Only where the tracker's file asks for it |
 
 To change a section: read the whole description, change only that section, and write the
@@ -133,6 +134,9 @@ Always do all three, in this order:
 2. Rewrite `## Stage` on the ticket.
 3. Use the tracker's Move operation so the board shows the new stage. Once `## Stage` is
    rewritten, always carry this through: a ticket that says Done while it is still open is stuck.
+
+After a move to Done or Dropped, update the marks it changes, as [The blocked mark](#the-blocked-mark)
+says.
 
 If the status, label or column the tracker needs for that stage does not exist, stop and say
 so. Do not pick another one yourself.
@@ -166,6 +170,28 @@ the GitHub tracker's file describes.
 A linked ticket that is not a buildhand task blocks too. The tracker's file says when it counts as
 finished. Name it, and say that it is not a buildhand task. Never change, move or comment on it, and
 never create a link to one.
+
+### The blocked mark
+
+The tracker shows a blocked task with the **blocked mark**, at every open stage. The mark displays the
+links and is never their source: one added by hand blocks nothing. It does not say what the task waits
+for. Only buildhand tasks carry it.
+
+Use the tracker's Mark blocked operation, which changes a mark only where it is wrong:
+
+- **After adding or removing a link,** on the task that waits.
+- **After a move to Done or Dropped,** on that task, which loses its mark, and on each task that was
+  waiting for it.
+- **After every Search or Read,** on each buildhand task it returned, now that you know what it waits
+  for. Say in one line which marks you corrected, such as "I corrected the blocked mark on #4 and #7".
+  This needs no yes and no comment on the ticket. Setup alone does it at
+  [a step of its own](../skills/setup/SKILL.md#2-fix-what-is-missing), not after each Search or Read.
+
+A link that cannot be looked up counts as blocking, so the mark stays.
+
+**If a mark cannot be set or removed,** say so and why, once in a session, and carry on. The links still
+decide whether the task is blocked. If what the mark needs is missing, suggest running
+`/buildhand:setup` again.
 
 ### Adding a link
 

@@ -14,7 +14,8 @@ found, so changing one also means updating every open task. That is a **switch**
 These rules hold throughout:
 
 - **Nothing is changed before the person says yes** to a list of everything that will
-  change: no file, no task, no board.
+  change: no file, no task, no board. The one exception is the blocked mark, which is not a choice:
+  setup corrects it afterwards, in step 5c of [`SKILL.md`](SKILL.md).
 - **Only open tasks that carry the task marker are updated.** On GitHub, an issue a stranger
   opened is not a task, even with the label `buildhand`: leave it as it is, and say how many
   there are. Finished and dropped tasks stay exactly as they are, with one exception: if the
@@ -156,7 +157,9 @@ On the yes, in this order:
 
 1. Finish closing the tickets they agreed to close, leaving `## Stage` as it is. On GitHub, take
    off any stage label, then close the issue: `gh issue close <number> --reason completed` for
-   Done, `--reason "not planned"` for Dropped. In Jira, use Move for that stage.
+   Done, `--reason "not planned"` for Dropped. In Jira, use Move for that stage. Then
+   use Mark blocked on each, which takes off its mark. Step 5c of [`SKILL.md`](SKILL.md) corrects the
+   tasks that were waiting for it.
 2. Change the rows of the choices marked "its row only", and the test workflow if they agreed
    to that. Touch nothing else.
 3. If the person is keeping the same board and only a match changed: write `## Priority` on any
@@ -259,7 +262,7 @@ nothing that belongs to the old way yet, except where a ticket can only hold one
   row for a new board. It creates or completes the board, sets a card for every open task and
   removes the **Board setup** and **Board view** rows. If they are already gone, only set the cards
   again.
-- **To labels:** read the repository's labels and create those of the eleven that are missing,
+- **To labels:** read the repository's labels and create those of the twelve that are missing,
   as in step 5a of [`SKILL.md`](SKILL.md). Then give each open task the label for its stage and
   the label for its priority, and take off any other stage or priority label it carries.
 - **In Jira,** for each open ticket and only for what is changing:
@@ -280,8 +283,8 @@ right. If one cannot be made right, stop, say which and why, and leave the secti
 Check each item before removing it, and skip what is already gone.
 
 - **From labels:** on each open task, take off the stage and priority labels it carries, and
-  only those: `gh issue edit <number> --remove-label "<label>"`. Keep `buildhand` and every other
-  label. Do not delete the labels from the repository: finished tasks still carry them.
+  only those: `gh issue edit <number> --remove-label "<label>"`. Keep `buildhand`, `blocked` and every
+  other label. Do not delete the labels from the repository: finished tasks still carry them.
 - **To labels:** remove the `## Priority` section from each open task. The label holds the
   priority from now on, and the section would go out of date.
 - **Cards on the old board is `remove`:** follow

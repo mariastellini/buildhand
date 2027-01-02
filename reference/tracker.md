@@ -1,6 +1,6 @@
 # The tracker seam
 
-buildhand's skills never call an issue tracker directly. They use the eight operations
+buildhand's skills never call an issue tracker directly. They use the nine operations
 below. Each supported tracker has one file that says how to carry them out.
 
 | Tracker named in `docs/buildhand.md` | File to read |
@@ -11,7 +11,7 @@ below. Each supported tracker has one file that says how to carry them out.
 Read that file before the first operation. If the repository names a tracker with no file
 here, stop and say that buildhand does not support it yet.
 
-## The eight operations
+## The nine operations
 
 | Operation | Given | Returns |
 |---|---|---|
@@ -22,6 +22,7 @@ here, stop and say that buildhand does not support it yet.
 | **Comment** | a task key, one line of text | nothing |
 | **Link** | two task keys, "A blocks B" | nothing |
 | **Unlink** | two task keys, "A no longer blocks B" | nothing |
+| **Mark blocked** | a task key | whether the blocked mark was changed; an open task that is blocked now carries it, and any other does not |
 | **Search** | a filter: open tasks, by stage, by priority, waiting for a given task | a list of tasks, each with its stage, its priority and the unfinished tasks it waits for |
 
 Every operation applies only to tickets that carry the task marker. **Create** adds the
@@ -33,7 +34,9 @@ reading them, **Search** leaves out strangers' issues, and the others refuse the
 
 **Unlink** needs the marker, and on GitHub a trusted author, only on B, the task that was waiting. A is
 not changed, so it can be any ticket. Before **Link**, **Unlink** or dropping a task, follow
-"Dependencies" in [rules.md](rules.md).
+"Dependencies" in [rules.md](rules.md). "The blocked mark" [there](rules.md#the-blocked-mark) says when
+to use **Mark blocked**: after **Link**, **Unlink**, a **Move** to Done or Dropped, and every
+**Search** or **Read**.
 
 **Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a
 section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the
@@ -48,12 +51,13 @@ Each tracker's file also says how to form the link a person opens to see the who
 tracker: every ticket in the repository or project, not only those with the task marker.
 Setup shows this link. If the tracker's tasks are also displayed on a separate board, the
 file says how to form the link to that too, and setup shows both. Neither is one of the
-eight operations, and neither is the **Link** operation, which joins two tasks.
+nine operations, and neither is the **Link** operation, which joins two tasks.
 
 ## Adding a tracker
 
-Write one file, `tracker-<name>.md`, that explains each of the eight operations for that
-tracker, including how it shows a stage, how it stores the marker and how it records "blocks".
+Write one file, `tracker-<name>.md`, that explains each of the nine operations for that
+tracker, including how it shows a stage, how it stores the marker, how it records "blocks" and how it
+shows the blocked mark.
 Say how it finds out who wrote a ticket or a comment, or that it does not check. Also explain
 how to form the link to the whole tracker. Add a row to the table above. No skill needs to
 change.

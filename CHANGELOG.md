@@ -3,6 +3,13 @@
 What changed in each version of buildhand, newest first. The README says
 [how to get a new version](README.md#updates).
 
+## Unreleased
+
+- The tracker shows which tasks are blocked: with a "blocked" label on GitHub, and with the flag on the
+  card in Jira. buildhand keeps this up to date, and corrects it whenever it reads the open tasks. In
+  Jira, it never removes a flag that someone else set.
+- Run setup again in a repository that already uses buildhand, to add the label or find Jira's flag.
+
 ## 0.2.0
 
 - Cofounder checks who wrote an issue, comment or pull request on GitHub before reading it, and

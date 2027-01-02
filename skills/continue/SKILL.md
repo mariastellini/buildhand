@@ -94,8 +94,9 @@ Search the open tasks for "what is next", and show two lists, both in priority o
 If a list is empty, say so. If blocked tasks wait on each other, follow
 "Loops" in [rules.md](../../reference/rules.md#loops).
 
-Then ask which one to take. They can pick a blocked task for its Briefing. If it is already at Ready to
-build or later, step 3 above stops it.
+Say which blocked marks were corrected, or that the mark is missing, as [The blocked
+mark](../../reference/rules.md#the-blocked-mark) says. Then ask which one to take. They can pick a
+blocked task for its Briefing. If it is already at Ready to build or later, step 3 above stops it.
 
 ## Where each stage goes
 

@@ -114,7 +114,7 @@ def check_github_reference():
         check(f"`priority: {priority.lower()}`" in labels, f"there is a label for {priority}")
 
     operations = section(reference, "## The operations")
-    for operation in ("Edit description", "Comment", "Link", "Unlink"):
+    for operation in ("Edit description", "Comment", "Link", "Unlink", "Mark blocked"):
         check(f"**{operation}.**" in operations, f"{operation} is described for GitHub")
     for name in ("### With labels", "### With a board"):
         for operation in ("Create", "Read", "Move", "Search"):
@@ -194,8 +194,8 @@ def check_board_setup():
           and "projectV2View { number" in query,
           "the request that adds a view adds a board, and answers with its number")
     check(view.get("variables", {}).get("fieldIds")
-          == ["<Title id>", "<column field id>", "<priority field id>"],
-          "the view's cards show the title, the stage and the priority")
+          == ["<Title id>", "<column field id>", "<priority field id>", "<Labels id>"],
+          "the view's cards show the title, the stage, the priority and the labels")
     check("projectsV2/" not in setup and "html_url" not in setup and "databaseId" not in setup,
           "the address that did not work for a personal board is gone")
 
@@ -218,7 +218,7 @@ def check_changing_choices():
     not_choices = {
         "Tracker", "Repository", "GitHub repository",     # where tasks and code are kept
         "Site", "Site id (`cloudId`)", "Project key",     # where tasks are kept
-        "Automated checks",                               # found by setup, not chosen
+        "Automated checks", "Blocked flag",               # found by setup, not chosen
     }
     starter = read("skills/setup/starter/buildhand.md")
     github = section(starter, "### GitHub Issues")
@@ -360,7 +360,7 @@ KEY_SENTENCES = [
     ("nothing is removed before the check", CHOICES, "### Step D. Check every open task",
      "**Never go on while a task is not shown the new way.**"),
     ("only stage and priority labels come off", CHOICES, "### Step E. Remove the old way",
-     "- **From labels:** on each open task, take off the stage and priority labels it carries, and only those: `gh issue edit <number> --remove-label \"<label>\"`. Keep `buildhand` and every other label."),
+     "- **From labels:** on each open task, take off the stage and priority labels it carries, and only those: `gh issue edit <number> --remove-label \"<label>\"`. Keep `buildhand`, `blocked` and every other label."),
     ("the priority section goes with labels", CHOICES, "### Step E. Remove the old way",
      "- **To labels:** remove the `## Priority` section from each open task."),
     ("cards come off only when chosen", CHOICES, "### Step E. Remove the old way",
@@ -395,7 +395,7 @@ KEY_SENTENCES = [
      "1. Read `docs/buildhand.md` again. If it now has a section `## Unfinished switch` or a row Board setup, stop here, before changing anything on the ticket,"),
     ("a stage that is rewritten is carried through", "reference/rules.md", "## Moving a task to a new stage",
      "Once `## Stage` is rewritten, always carry this through"),
-    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The eight operations",
+    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The nine operations",
      "**Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the person to finish the change by running `/buildhand:setup` again."),
     ("nothing is merged during an unfinished change", "skills/continue/stages/acceptance.md", "## 6. Merge and close out",
      "Then read `docs/buildhand.md` again: if it has a section `## Unfinished switch` or a row Board setup, do not merge."),
@@ -648,7 +648,7 @@ def check_author_filters():
 
 def check_author_words():
     words = section(read("docs/wordbook.md"), "## Words")
-    for word in ("Collaborator", "Stranger", "Dependency", "Blocked task", "Ready task"):
+    for word in ("Collaborator", "Stranger", "Dependency", "Blocked task", "Blocked mark", "Ready task"):
         check(f"\n| {word} | " in words, f"the wordbook explains {word}")
 
 
@@ -864,7 +864,7 @@ DEPENDENCY_SENTENCES = [
     ("the tasks waiting for a task can be found in Jira", JIRA, "## The operations",
      'For the tasks waiting for a given task, add `AND statusCategory != Done AND issue in linkedIssues("<its key>", "blocks")`.'),
     ("a search in Jira asks for the links", JIRA, "## The operations",
-     "Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created` and `issuelinks`, in the `full` view: the smaller views leave out the links."),
+     "Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created`, `issuelinks` and, if the settings name one, the flag field, in the `full` view: the smaller views leave out the links."),
     ("capture records a dependency the person mentions", CAPTURE, "## Steps",
      "**If the person said that it waits for another task, or that another task waits for it,** find that task in the same list."),
     ("capture does not ask about dependencies", CAPTURE, "## Steps",
@@ -934,7 +934,7 @@ DEPENDENCY_SENTENCES = [
      "Name it, and say that it is not a buildhand task."),
     ("a link is found and deleted in Jira", JIRA, "## The operations",
      "Find the link's own id among B's links, and delete that link, using `discover` to find the tool and the connector's tool for deletions to run it."),
-    ("removing a link looks only at the task that was waiting", "reference/tracker.md", "## The eight operations",
+    ("removing a link looks only at the task that was waiting", "reference/tracker.md", "## The nine operations",
      "**Unlink** needs the marker, and on GitHub a trusted author, only on B, the task that was waiting."),
 ]
 
@@ -956,6 +956,93 @@ def check_dependencies():
     check("\n## When one task waits for another\n" in read("README.md"), "the README explains dependencies")
     rows = re.findall(r"^\| `(## [^`]+)` \|", section(read(RULES), "## The ticket is the state store"), re.M)
     check(rows[-1:] == ["## Blocked by"], "the ticket's sections end with what it waits for")
+
+
+# Whole sentences, as for cofounder, about how the tracker shows a blocked task.
+MARK = "### The blocked mark"
+BLOCKED_STEP = "## 2. Fix what is missing"
+BLOCKED_MARK_SENTENCES = [
+    ("the links decide, not the mark", RULES, MARK,
+     "The mark displays the links and is never their source: one added by hand blocks nothing."),
+    ("only tasks are marked", RULES, MARK, "Only buildhand tasks carry it."),
+    ("a changed link updates the mark", RULES, MARK,
+     "**After adding or removing a link,** on the task that waits."),
+    ("a finished or dropped task updates its own mark and those waiting", RULES, MARK,
+     "**After a move to Done or Dropped,** on that task, which loses its mark, and on each task that was waiting for it."),
+    ("reading the tasks corrects their marks", RULES, MARK,
+     "**After every Search or Read,** on each buildhand task it returned, now that you know what it waits for."),
+    ("corrected marks are said", RULES, MARK,
+     'Say in one line which marks you corrected, such as "I corrected the blocked mark on #4 and #7".'),
+    ("a link that cannot be looked up keeps the mark", RULES, MARK,
+     "A link that cannot be looked up counts as blocking, so the mark stays."),
+    ("a mark that cannot be set holds nothing up", RULES, MARK,
+     "**If a mark cannot be set or removed,** say so and why, once in a session, and carry on."),
+    ("a task without its mark is still blocked", RULES, MARK,
+     "The links still decide whether the task is blocked."),
+    ("a move to Done or Dropped leads to the marks", RULES, "## Moving a task to a new stage",
+     "After a move to Done or Dropped, update the marks it changes, as [The blocked mark](#the-blocked-mark) says."),
+    ("acceptance updates the marks", STAGE_FILES + "acceptance.md", "## 6. Merge and close out",
+     "Update the blocked mark on this task and on each of them,"),
+    ("what is next says which marks were corrected", CONTINUE, "## What is next",
+     "Say which blocked marks were corrected, or that the mark is missing,"),
+    ("a missing label is said and not created while working", GITHUB, "## The operations",
+     "If the repository has no such label, GitHub refuses and changes nothing: say that the mark is missing and suggest running `/buildhand:setup` again. Do not create the label from here."),
+    ("a board allows the marker and blocked, and no other label", GITHUB, "### With a board",
+     "The marker and `blocked` are the only labels buildhand uses: never add a stage or priority label."),
+    ("a flag set by someone else stays", JIRA, "## The operations", "**Never clear a flag without that section.**"),
+    ("the flag and its record are saved together", JIRA, "## The operations",
+     "Change the flag and the section in one `editJiraIssue` call, so that neither is saved without the other:"),
+    ("a Jira project without the setting keeps working", JIRA, "## The operations",
+     "If the row is missing, say that the mark is not set up, and suggest running `/buildhand:setup` again."),
+    ("setup looks for the label", SETUP, BLOCKED_STEP,
+     "**GitHub Issues:** the label `blocked`, in any capitals,"),
+    ("setup checks that cards show labels", SETUP, BLOCKED_STEP,
+     "**A project board, as well:** the cards have to show labels."),
+    ("setup corrects the marks", SETUP, BLOCKED_STEP,
+     "Otherwise list the open tasks with Search, use Mark blocked on each, and say in one line which were corrected."),
+    ("setup says what an administrator has to do", SETUP, "## Finding Jira's flag",
+     'If the field is not on the edit screen, say that a Jira administrator has to add "Flagged" to the edit screen of the project, and that running setup again then picks it up.'),
+    ("closing a stuck task takes off its mark", CHOICES, "## 3. Say what will change, and get one yes",
+     "Then use Mark blocked on each, which takes off its mark."),
+]
+
+
+def check_blocked_mark():
+    for name, path, heading, sentence in BLOCKED_MARK_SENTENCES:
+        check(has_sentence(section(read(path), heading), sentence), name)
+
+    listed = re.findall(r"^\| \*\*(.+?)\*\* \|", section(read("reference/tracker.md"), "## The nine operations"), re.M)
+    check(len(listed) == 9 and "Mark blocked" in listed, "the tracker's nine operations include Mark blocked")
+    github = section(read(GITHUB), "## The operations").partition("**Mark blocked.**")[2].partition("**What each")[0]
+    check('- blocked, without the label: `gh issue edit <number> --add-label "blocked"`' in github
+          and '- not blocked, or Done or Dropped, with the label: `gh issue edit <number> --remove-label "blocked"`' in github,
+          "on GitHub, the label is added to a blocked task and taken off any other")
+    board = section(section(read(GITHUB), "## The operations"), "### With a board").partition("**Search.**")[2]
+    fetched = re.findall(r"--json (\S+) --jq [^\n]*select\(\.author", board)
+    check(len(fetched) == 1 and "labels" in fetched[0].split(","), "with a board, Search fetches the labels")
+
+    # Flagged or not, blocked or not, recorded or not: what happens to the flag in Jira.
+    rows = [[cell.strip() for cell in line.strip("|").split("|")]
+            for line in section(read(JIRA), "## The operations").splitlines()
+            if re.match(r"\| (not )?blocked", line)]
+    actions = {}
+    for task, flagged, record, action in rows:
+        for flag in (("yes", "no") if flagged == "either" else (flagged,)):
+            for kept in (("there", "missing") if record == "either" else (record,)):
+                actions.setdefault((task.startswith("blocked"), flag, kept), []).append(action)
+    check(len(actions) == 8 and all(len(found) == 1 for found in actions.values()),
+          "in Jira, every case of a flag has exactly one answer")
+    clears = [case for case, found in actions.items() if found[0].startswith("clear")]
+    sets = {case for case, found in actions.items() if found[0].startswith("set")}
+    check(clears == [(False, "yes", "there")], "in Jira, only buildhand's own flag is cleared")
+    check(sets == {(True, "no", "missing"), (True, "no", "there")}, "in Jira, a blocked task without a flag gets one")
+
+    jira = dict(table(section(read("skills/setup/starter/buildhand.md"), "### Jira"), "Setting", "Value"))
+    check("Blocked flag" in jira, "the settings starter has a place for Jira's flag")
+    labels = read(SETUP).partition("*Labels.*")[2].partition("*A project board.*")[0]
+    check("`blocked`" in labels, "setup creates the label with the others")
+    check("- the labels `buildhand` and `blocked` in the repository" in section(read(BOARD), "## 3. Agree a new board"),
+          "a new board comes with the label")
 
 
 def check_every_skill_is_listed():
@@ -1130,6 +1217,7 @@ check_author_words()
 check_cofounder()
 check_session_name()
 check_dependencies()
+check_blocked_mark()
 check_every_skill_is_listed()
 check_no_choice_is_final()
 check_links()
