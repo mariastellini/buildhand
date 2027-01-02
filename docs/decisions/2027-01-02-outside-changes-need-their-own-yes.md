@@ -1,7 +1,7 @@
 # A task can end without a pull request, and each outside change needs its own yes
 
 - **Date:** 2027-01-02
-- **Standing:** in force
+- **Standing:** in force, except for releases, where one yes covers every step: see 2027-01-02-a-release-needs-one-yes-and-takes-everything-accepted.md
 - **Replaces:** only the part of 2027-01-01-work-is-carried-by-buildhand.md that says the owner decides twice
   for each task, and only for outside changes
 

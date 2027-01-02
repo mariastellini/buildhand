@@ -1,7 +1,7 @@
 # Work on this project is carried by buildhand, with two decisions per task
 
 - **Date:** 2027-01-01
-- **Standing:** in force, except that outside changes need a yes each and are not merged: see 2027-01-02-outside-changes-need-their-own-yes.md
+- **Standing:** in force, except that outside changes need a yes each and are not merged: see 2027-01-02-outside-changes-need-their-own-yes.md; and that a release needs no task and one yes: see 2027-01-02-a-release-needs-one-yes-and-takes-everything-accepted.md
 
 ## What we decided
 
