@@ -1,6 +1,6 @@
 # GitHub Issues
 
-How to carry out the nine tracker operations with GitHub Issues, through the GitHub
+How to carry out the eleven tracker operations with GitHub Issues, through the GitHub
 command-line tool (`gh`). Tasks are issues in the same repository as the code.
 
 ## Before the first call
@@ -35,6 +35,7 @@ These hold for both displays:
 | The marker | the label in the **Task marker** row of the settings. It is `buildhand`, unless a move chose another to keep two projects' tasks apart |
 | The mark of a bug | the label `bug` |
 | "A blocks B" | a line `- #A` under `## Blocked by` in B's description |
+| A parent and its parts | `## Parts` and `## Part of`, shown as sub-issues of the parent |
 | The open stages (Captured to Ready to accept) | the issue is open |
 | Done | the issue is closed as completed |
 | Dropped | the issue is closed as not planned |
@@ -112,7 +113,8 @@ the board link. Show it next to the link to the tracker, never instead of it.
 
 ## The operations
 
-Edit description, Set kind, Comment, Link and Unlink are the same for both displays. Create, Read, Move and
+Edit description, Set kind, Comment, Link, Unlink, Mark parent and Set parent are the same for both displays.
+Create, Read, Move and
 Search differ, and are described once for each.
 
 **Read and Search look up the author before any text.** Anyone can open an issue or comment on a
@@ -151,6 +153,28 @@ ticket cannot be looked up and the person says the work is finished.
 **Unlink.** To record that A no longer blocks B, take the line `- #A` out of `## Blocked by` in B's
 description, using Edit description. Take out a line with a full link, left by a move, in the same way. If it
 was the last one, take out the heading too.
+
+**Mark parent.** Nothing to do: GitHub shows an issue as a parent, with how many parts are finished, once it
+has sub-issues.
+
+**Set parent.** GitHub's sub-issues show which parts a parent has. Both issues have to be tasks. Adding and
+removing need the part's id, which is not its number:
+
+```
+gh api "repos/<owner/name>/issues/<part>" --jq .id
+gh api --method POST "repos/<owner/name>/issues/<parent>/sub_issues" -F sub_issue_id=<id> --silent
+gh api --method DELETE "repos/<owner/name>/issues/<parent>/sub_issue" -F sub_issue_id=<id> --silent
+```
+
+First see what is there: `gh api "repos/<owner/name>/issues/<part>/parent" --jq .number` gives the issue the
+part is under now, and answers "No parent issue found" if there is none. Do nothing if it is already right. If
+it is under an issue that is not the given parent, someone put it there: leave it, and say so. With no parent
+given, remove it only from the parent it was a part of. GitHub allows 100 sub-issues under one issue.
+
+**The parts of a parent.** Read the numbers under `## Parts`. Those in the list of open tasks are open. For
+any other, look up [who opened it](github-authors.md#who-opened-an-issue) before reading it, then its
+`## Stage`. Never take a part from GitHub's list of sub-issues: a stranger's issue can be among them, and
+GitHub's count then includes it.
 
 **What each task in a Search waits for.** Read every line under `## Blocked by` in each `body`, both `- #A`
 and full links. If A is in the list of open tasks, it blocks. If it is not, it may be finished, a

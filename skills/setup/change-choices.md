@@ -25,6 +25,8 @@ These rules hold throughout. A move has its own beside them:
   there are. Finished and dropped tasks stay exactly as they are, with one exception: if the
   person chooses to take buildhand's cards off a board left behind, theirs come off too. Every
   ticket that is not buildhand's stays as it is.
+- **A switch keeps parents and their parts together.** Leave `## Parts`, `## Part of` and the sub-issues as
+  they are, and never change the work type of a parent that is an Epic.
 - **A switch or a move that has started is finished before anything else.** Until then no task can be
   filed or continued.
 - **Tasks on GitHub stay in the repository that holds the code.** Moving them to another repository
@@ -103,6 +105,7 @@ Notes on single choices:
   [`SKILL.md`](SKILL.md), starting from the current map, and point out any status added since
   last time. Never match an open stage (the first six) to a status in Jira's Done category,
   nor Done or Dropped to one outside it: buildhand would lose track of which tasks are open.
+  If an open parent is an Epic, the statuses for Building, Done and Dropped have to exist for Epics too.
 - **The task marker.** It is never the label `bug`, which marks bugs. If that is the current
   marker, say so and recommend another instead of keeping it: as long as it stays, bugs are not marked.
   A new marker must not already be in use for anything else, or buildhand
@@ -112,6 +115,8 @@ Notes on single choices:
   explain why and ask for another. Finished or dropped ones with `## Stage` are fine: they may be
   this project's own, from before an earlier change. Search again just before step A. Say that
   finished tasks keep the old marker, so buildhand will no longer list them.
+  **Refuse a work type as the new marker while an open parent is an Epic:** that parent could not carry it.
+  Name the parents, and say that a label works now, or a work type once they are closed.
 - **Run and test commands.** Try a new command before recording it, and say what happened. If
   the automated test workflow runs the old test command, say so and offer to update it too.
 - **The base branch.** Check that the new one exists on GitHub. If the automated test workflow

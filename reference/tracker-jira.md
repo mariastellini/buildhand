@@ -1,6 +1,6 @@
 # Jira
 
-How to carry out the nine tracker operations in Jira, through the Atlassian connector.
+How to carry out the eleven tracker operations in Jira, through the Atlassian connector.
 
 ## Before the first call
 
@@ -35,8 +35,32 @@ shows it. Setup works out which way the project can use:
 | work type `Bug` | has Jira's work type Bug | has any other work type, normally the project's ordinary task one |
 | label `bug` | has the label `bug` | does not have it |
 
-Use only the way in the settings. **When the marker is a work type, never change a ticket's work type
+Use only the way in the settings.
+
+**A parent that is an Epic stays one,** whether it is a bug or an idea. With the work type `Bug` in the
+settings it then has no mark, which is not a mistake to correct or a missing mark: `## Kind` still says that
+it is a bug.
+
+**When the marker is a work type, never change a ticket's work type
 to mark a bug:** buildhand would no longer find the ticket.
+
+## Parents as Epics
+
+A parent is shown as an Epic with its parts inside it, if Jira allows that. Otherwise it is an **ordinary
+parent:** it keeps its work type, and only `## Parts` and `## Part of` show what belongs together. Nothing
+else differs. Never make a new Epic in its place. `## Parts` makes a ticket a parent, never the work type:
+someone's own Epic is not one.
+
+The original can become an Epic only if all of these are true. Look them up first, only by reading:
+
+- the task marker is a label. If it is a work type, buildhand finds its tasks by that type, and an Epic cannot
+  have another;
+- the project has the work type Epic, and Jira offers it for this ticket (`getJiraIssue` with
+  `includeEditableFields`, for the field `issuetype`);
+- the ticket is not inside an Epic already: Jira has no Epic in an Epic, and that one is not buildhand's to
+  change;
+- an Epic can have a priority and the statuses the stage map gives for Building, Done and Dropped. An Epic's
+  statuses can differ from a task's: `listJiraStatuses`, found with `discover`, gives them for one work type.
 
 ## Who wrote a ticket
 
@@ -91,6 +115,8 @@ change is missing. Never settle for a different status.
 **Set kind.** `editJiraIssue`, as [The mark of a bug](#the-mark-of-a-bug) says. Change only what is not
 already right:
 
+- **A parent that is an Epic:** never change its work type. With the label `bug` in the settings, add or take
+  off that label.
 - **Marked with the work type `Bug`:** give a bug that type. If an idea has it, give it the project's
   ordinary task work type. Take off the label `bug` if the ticket has it.
 - **Marked with the label `bug`:** add or take off that label. When the marker is a label too, a ticket
@@ -114,6 +140,20 @@ tool and the connector's tool for deletions to run it. Edit neither ticket. Only
 `## Blocked by`, left by a move, is taken out of B's description instead. This also works when A is
 not a buildhand task. If the connector cannot delete links, ask the person to remove it in Jira, then
 read B again to confirm.
+
+**Mark parent.** If the ticket is an Epic already, do nothing. Otherwise check what
+[Parents as Epics](#parents-as-epics) asks for, then change the work type to `Epic` with `editJiraIssue`, and
+read the ticket back: the work type, the marker, the priority, the status and the description. If the status
+changed, use Move for the stage in `## Stage`. If a check fails or Jira refuses, it stays an ordinary parent:
+**say which, in plain words.** Do not try another way, and do not ask the person to choose.
+
+**Set parent.** Only if the parent is an Epic; for an ordinary parent there is nothing to show. Set the part's
+field `parent` to the parent's key with `editJiraIssue`, or clear it when no parent is given, and read it
+back. If the part is inside another Epic, someone put it there: leave it, and say so. If Jira refuses, say so:
+the tickets still say what belongs together.
+
+**The parts of a parent.** Read the keys under `## Parts`. Those in the list of open tasks are open. For any
+other, look up its marker and `## Stage`. Never take a part from what Jira shows inside the Epic.
 
 **What a task waits for.** On B, the links of type `Blocks` that read "is blocked by". Each one gives the
 other ticket's key, title and status:
