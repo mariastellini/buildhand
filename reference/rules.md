@@ -117,7 +117,7 @@ heading. A section appears once it has content.
 | `## Change` | The pull request link, and any later ones. When the task has moved, or a pull request was refused, also the branch and the working copy to use |
 | `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date |
 | `## Moved from` | Only after a move: a list of links, first the original, then the tickets the task had before that |
-| `## Moved to` | Only on an original: the link to the task's new ticket |
+| `## Moved to` | Only on an original, and always at its very end: the link to the task's new ticket |
 | `## Blocked by` | What this one waits for. Only where the tracker's file asks for it, or for a ticket that stayed behind in a move |
 
 To change a section: read the whole description, change only that section, and write the
@@ -223,9 +223,9 @@ and note it as in [Removing a link](#removing-a-link).
 
 **A closed original is not finished work.** Another project's task can still wait for one. Before counting a
 closed ticket as finished, look whether its description has a section `## Moved to`; on GitHub, only if a
-trusted person opened it. If it has, what counts is the ticket it links to, and so on. If you cannot look that
-up, it still blocks: ask the person. On their word that the work is finished, take the line out and note it in
-the same way.
+trusted person opened it. This is the one exception to reading nothing else of it. If it has, what counts is
+the ticket it links to, and so on. If you cannot look that up, it still blocks: ask the person. On their
+word that the work is finished, take the line out and note it in the same way.
 
 ## Tasks that have moved
 

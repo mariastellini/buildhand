@@ -29,7 +29,8 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
 
    **The key may be from before a move.** Look for a ticket with that key in the tracker in use. Also search
    the tasks, open and closed, for one with any link under `## Moved from` that has that key as its whole
-   last part: a link ending in `/112` does not match `12`.
+   last part: a link ending in `/112` does not match `12`. In Jira, a bare number is the old GitHub number if
+   a task moved from it. If it could also be a key in the project, ask.
    - **Only a ticket with that key:** go on with step 2, whoever opened it. Step 3 leads from an original to
      its new ticket.
    - **Only one task with such a link,** and no ticket with that key except the one the link leads to: say the

@@ -116,7 +116,10 @@ This only reads. Take the old place's settings from `## Tracker` in `docs/buildh
      the changes offered on tickets that are already there, in the status a new ticket starts in and in
      those on the way.
    - **If they leave a Jira project:** whether each original can reach the status for Dropped, or else the
-     one for Done. Look at the changes offered on it now.
+     one for Done. Look at the changes offered on it now, and on other tickets in the project, in the
+     statuses on the way.
+
+   Follow the routes found here in steps 3, 5 and 8, and look for them again after a stop.
 
    If a new ticket has no way to a stage's status, have the person choose another status for that stage,
    within the limits in section 1, or change the project themselves, before going on. If an original has no
@@ -327,6 +330,8 @@ Only now does every task have a new key. For each row:
    the original's full link. **An agreed split under Settled** names the parts already made, and the tasks
    whose links change: replace every one of those keys, so that no part is made twice. If the two Jira
    projects have the same key, on two sites, write the new ticket's full link instead of its key.
+   **Leave a link to a comment on an original as it is.** In a link with its own text, replace only the
+   address, with the new ticket's full link, and never the text.
 
 ### Step 5. Check every new ticket
 
@@ -339,7 +344,8 @@ with the record alone.) Compare:
   as in step 3;
 - the stage, in `## Stage` and as the new place shows it, and the priority;
 - everything it waits on, in either form step 4 allows: a link between the tickets, or the full link under
-  `## Blocked by`. Then the link under `## Moved from`;
+  `## Blocked by`. What is Done or Dropped is left out, as in section 2. If what it waits on has changed since
+  the record was written, correct **Waits on** and the links. Then the link under `## Moved from`;
 - the marker, and that the ticket is open.
 
 Put right what is not. Then check the whole:
@@ -398,14 +404,19 @@ Then take the rows one at a time. **Only a row with a new key:** never close an 
 row whose **Original closed** is not `-`. Find the original by its key, which also works after its marker is
 gone. On GitHub, if it is no longer a trusted person's issue, leave it, write `left open` and say so.
 
-1. **Read it and its comments that count once more.** Bring over to the new ticket whatever a person added or
-   changed since step 5, as in step 3. If a lookup fails, stop and say so. **If Public copy agreed is `no`,
-   copy nothing.** If there was something to bring over, write `yes, not all copied` in point 5.
+1. **Read it and its comments that count once more.** Compare them with the new ticket, and bring over, as
+   in step 3, whatever a person added or changed that is not there yet. If a lookup fails, stop and say so.
+   **If Public copy agreed is `no`, copy nothing.** If there was something to bring over, write
+   `yes, not all copied` in point 5. **If a comment is brought over to a task that is Ready to build or later,**
+   name it now and again in step 9, and say that it may change the approved Brief.
 2. Add `## Moved to` at the end of its description, with the full link to the new ticket. Change nothing
    else in the text.
 3. **Close it,** unless it is closed already. On GitHub, take off the stage and priority labels it carries,
    then `gh issue close <number> --reason "not planned"`. In Jira, move it to the status the old stage map
    gives for Dropped, without adding a label. If there is no way to that one, use the status for Done.
+   **If it was closed already on GitHub, check the reason**
+   (`gh issue view <number> --json stateReason`). Unless it is `NOT_PLANNED`, reopen it, then close it with
+   the right one, as Move in [`../../reference/tracker-github.md`](../../reference/tracker-github.md) says.
 4. **Take the marker off, last.** On GitHub, and in Jira when it is a label, remove that label and no
    other. When it is a Jira work type, change the ticket to the project's ordinary task work type.
 5. Read it back, and write `yes` under **Original closed**.
@@ -418,20 +429,25 @@ Check that `## Tracker` describes only the new place and, unless **Old tasks** s
 row with a new key has `-` under **Original closed**.
 
 Tell the person how many tasks moved, each one's old and new key, the link to the new tracker, and what
-stayed behind, with the number of finished and dropped tasks. **List the originals that are still open,** by
-key and with their new tickets if they have one. **Before closing one that has a new ticket, the person has to
-add `## Moved to` with the link to it** at the end of its description, if it is not there: without it, tasks
-waiting for it would be released too early. **Name those marked `yes, not all copied`,** with
-their links: what was added there late is only on the original. Say that
-`/buildhand:continue <new key>` carries on with a task.
+stayed behind, with the number of finished and dropped tasks. Count those again in the old place, by its
+marker and without the originals (not with `leave behind`). **List the originals that are still open,** by
+key and with their new tickets if they have one. **Before closing one that has a new ticket, the person has
+to add `## Moved to` with the link to it** at the end of its description, if it is not there: without it,
+tasks waiting for it would be released too early. **Name those marked `yes, not all copied`,** with their
+links: what was added there late is only on the original. Say that `/buildhand:continue <new key>` carries
+on with a task. On GitHub, name the strangers' issues and comments that were left out, with how many and a
+link, as [github-authors.md](../../reference/github-authors.md) says. Tell them all this before the record
+is removed, without waiting for a reply.
 
 Then, last of all, remove the whole `## Unfinished switch` section, and go to
 [After a move](SKILL.md#after-a-move), which says what comes next.
 
 ## 5. Finish a move that stopped
 
-The person already said yes to this move. Say from where to where, how many tasks have their new ticket,
-and what is left. Ask none of the choices again. Read the record. **Old tasks** says what to do:
+The person already said yes to this move, and that covers finishing it: once the checklist is shown, go on
+without asking again, except where this section or a step asks. Say from where to where, how many tasks have
+their new ticket, and what is left. Ask none of the choices again. Read the record. **Old tasks** says what
+to do:
 
 - **`call off`:** go to [Calling the move off](#calling-the-move-off), and do nothing else here.
 - **`leave behind`:** check that the new place can be used, as in point 1 of section 1. Then go to point 3.
@@ -444,9 +460,12 @@ to try again or to follow [If the move cannot go on](#if-the-move-cannot-go-on).
 1. If the tasks go from Jira to GitHub and **Next step** is 8 or lower, look up again who can read the
    repository. If it says `PUBLIC` or the lookup fails, and **Public copy agreed** is not `yes`, give the
    warning in section 3, say that the tickets already made can be read too, and wait for a clear yes before
-   copying anything more. If it is not public and that row says `no`, write `not needed` there: step 8 then
+   copying anything more. If it says `INTERNAL`, say that everyone in the organisation will be able to read
+   them, and go on. If it is not public and that row says `no`, write `not needed` there: step 8 then
    copies as usual.
-2. If you had to ask: on that yes, write `yes` in that row. **Without it, copy nothing more from Jira:**
+2. If you had to ask: on that yes, write `yes` in that row. Then take the writers' names out of what was
+   already copied, as in step 3, and leave them out of what step 8 brings over. **Without it, copy nothing
+   more from Jira:**
    - **Next step is 5 or lower:** stop here. Offer to go on once the repository is no longer public, or to
      call the move off.
    - **Next step is 6, 7 or 8:** write `no` in that row and go on. Step 8 then closes the originals without

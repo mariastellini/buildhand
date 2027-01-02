@@ -46,7 +46,9 @@ Run every check before asking for anything, so the person sees the whole picture
 checks only read: ask no question and change nothing until the checklist has been shown.
 
 If `docs/buildhand.md` has a section `## Unfinished switch`, do not check the labels, the board or
-the Jira maps for check 5: mark it "unfinished", and say that a switch stopped part-way.
+the Jira maps for check 5: mark it "unfinished", and say that a switch stopped part-way. If its
+row Kind says `move`, mark check 4 "unfinished" too, and show the link to the tracker that `## Tracker` names
+now.
 
 | # | Check | How |
 |---|---|---|
@@ -280,6 +282,8 @@ Finish this way on every run, including when setup stops early or the person ask
    repository, and this one on a branch without the new settings, still looks for tasks the old
    way until the change is merged. Recommend merging it before filing or continuing a task
    anywhere else, and do not move this checkout off the new settings before then.
+   **If the settings are the same as the committed ones after a move,** say that there is nothing to commit,
+   and leave this advice out.
    If a switch or a move is unfinished, offer no commit: say that running setup again finishes it.
 3. Say what is still theirs to do, if anything, as a numbered list.
 4. When everything is done, tell them the two commands they will use:
