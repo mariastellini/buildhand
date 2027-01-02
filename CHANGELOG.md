@@ -3,7 +3,7 @@
 What changed in each version of buildhand, newest first. The README says
 [how to get a new version](README.md#updates).
 
-## Unreleased
+## 0.2.0
 
 - Cofounder checks who wrote an issue, comment or pull request on GitHub before reading it, and
   ignores what strangers wrote. Ask it to debate something a stranger wrote, and it treats the text as
