@@ -14,9 +14,18 @@ What changed in each version of buildhand, newest first. The README says
   you choose: wait for more detail, drop it, or go ahead on a best guess.
 - Ask what is next, and bugs are marked. You can also ask for only the bugs. Priority alone still sets the
   order, and tasks filed before this count as ideas until you say that one is a bug.
+- When a task is split, you can keep the original open as the parent of its parts, or drop it as before.
+  buildhand always offers both and recommends one. A parent holds a short Brief for the whole, which you
+  approve once.
+- On GitHub a parent shows its parts as sub-issues, with how many are finished. In Jira it is an Epic with the
+  parts inside it, or an ordinary ticket that lists them where Jira does not allow that.
+- Continue a parent to see its plan and choose a part. You can add a part, make one a separate task, or drop
+  the parent and decide about each part. It closes by itself when no part is open, with a note that repeats
+  the checks.
 - Setup can move your open tasks from GitHub Issues to Jira, from Jira to GitHub Issues, or from one
   Jira project to another. Each gets a new ticket with the same stage, priority and pull request, a bug
-  stays a bug, and the original is closed with a link. Finished and dropped tasks stay in the old tracker.
+  stays a bug, parents keep their parts, and the original is closed with a link. Finished and dropped tasks
+  stay in the old tracker.
 
 ## 0.2.0
 
