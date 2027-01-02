@@ -27,12 +27,15 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    [Changing what a task waits for](#changing-what-a-task-waits-for) after step 2, unless the ticket
    does not carry the task marker or its stage is already Done or Dropped.
 
-   **The key may be from before a move.** If it does not fit the tracker in use, or no such task is
-   there, search the tasks, open and closed, for one with any link under `## Moved from` that has that key as
-   its whole last part: a link ending in `/112` does not match `12`. If there is one, say its new key, and
-   carry on with it. If more than one task could be meant, ask which. **If there is none, say so and stop:** no
-   task here has or had that key. If it was finished or dropped before a move, it stayed in the old tracker.
-   Never pick another task instead.
+   **The key may be from before a move.** Look for a ticket with that key in the tracker in use. Also search
+   the tasks, open and closed, for one with any link under `## Moved from` that has that key as its whole
+   last part: a link ending in `/112` does not match `12`.
+   - **Only a ticket with that key,** or the link leads to that same ticket: go on with step 2, whoever
+     opened it. Step 3 leads from an original to its new ticket.
+   - **Only a task with such a link:** say its new key, and carry on with it.
+   - **Both, or more than one such task:** ask which, and give the link to each.
+   - **Neither:** say so and stop. No task here has or had that key. If it was finished or dropped before a
+     move, it stayed in the old tracker. Never pick another task instead.
 
 2. **Read the ticket** with the tracker's Read operation, including recent comments. On GitHub this
    starts with who opened the issue. **If it was a stranger, go no further,** whatever its label or

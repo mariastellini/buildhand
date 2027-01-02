@@ -3,7 +3,8 @@
 - **Date:** 2027-01-01
 - **Standing:** in force
 - **Replaces:** the part of 2027-01-01-setup-can-change-any-choice-but-the-tracker.md that says where
-  tasks are kept cannot be changed. The rest stands.
+  tasks are kept cannot be changed. The rest stands. Also, for the two cases below, the parts of
+  2027-01-01-dependencies-are-shown-not-planned-around.md about when a link is removed.
 
 ## What we decided
 
@@ -37,5 +38,8 @@ about a task is on its ticket, so it can be written on a new one and carried on 
   again and finishes it, no task can be filed or continued.
 - On GitHub the task marker can be a label other than `buildhand`, when the repository already holds
   another project's tasks.
+- Two cases add to the decision on dependencies. When tasks already in the new place wait for a task that
+  moves, one yes to the move covers replacing those links. And when a ticket that stayed behind cannot be
+  looked up, buildhand asks, and takes the link out if the owner says that ticket is finished.
 - If the old tracker is shut down, the history of finished and dropped tasks goes with it.
 - Copying Jira tasks to a public repository needs a separate, clear yes, because anyone can read them.

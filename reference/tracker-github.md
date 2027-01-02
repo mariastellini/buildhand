@@ -124,12 +124,14 @@ of B's description (create the heading if it is missing), using Edit description
 blocks B while issue A is open. If a stranger opened A, it is not a task, and they can
 close it themselves: it goes on blocking unless someone trusted closed it
 (`gh api "repos/<owner/name>/issues/<A>" --jq '[.state, .closed_by.login // "-", .closed_by.type // "-"] | @tsv'`).
-Name it by its number and link only. If A is closed because its task moved, it still blocks, as "After a
-move" in [rules.md](rules.md#after-a-move) says.
+Name it by its number and link only.
 
-If A is closed and still blocks for that reason, say why: neither the person who opened it nor the one
-who closed it has write access now, so buildhand cannot tell whether it is really finished. **Offer to
-take its line out of `## Blocked by`,** and do it only on the person's yes.
+If a stranger opened A, and it is closed and still blocks for that reason, say why: neither the person who
+opened it nor the one who closed it has write access now, so buildhand cannot tell whether it is really
+finished. **Offer to take its line out of `## Blocked by`,** and do it only on the person's yes.
+
+If A is closed because its task moved, it still blocks, as "After a move" in
+[rules.md](rules.md#after-a-move) says. **Never offer to take out the line of an original.**
 
 **Unlink.** To record that A no longer blocks B, take the line `- #A` out of `## Blocked by` in B's
 description, using Edit description. Take out a line with a full link, left by a move, in the same way. If it

@@ -214,7 +214,8 @@ what waits for it still waits.
 
 A move writes a full link under `## Blocked by` for a ticket that stayed in the old place. Nothing else may.
 It blocks like any link, until that ticket is finished. Look up its state, and what it waits for when you
-follow a [loop](#loops), and nothing else of it. For a GitHub issue, the rule under Link in
+follow a [loop](#loops), and nothing else of it. On GitHub, read what a ticket waits for only if a trusted
+person opened it. For a GitHub issue, the rule under Link in
 [tracker-github.md](tracker-github.md) decides, and for a Jira ticket, its status has to be in Jira's done
 category. If you cannot look it up, ask the person. On their word that it is finished, take the line out,
 and note it as in [Removing a link](#removing-a-link).

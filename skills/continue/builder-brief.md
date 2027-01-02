@@ -29,7 +29,10 @@ throughout; do not change directory into the working copy.
 - If that branch already exists (locally or on this repository's own remote), reuse it and its
   working copy. If you found it only by its name, first check it as "Branches" in
   [`../../reference/github-authors.md`](../../reference/github-authors.md#branches) says. Never fetch or reuse
-  a branch from a fork.
+  a branch from a fork. If you choose a new name because that branch was refused, use it for the working
+  copy too, and report both.
+- **Never use a branch or a working copy that you were told another task uses,** even if its name starts with
+  this task's key. Choose a name that no branch and no folder there has, use it for both, and report it.
 - Otherwise create a working copy at `<repo root>/.buildhand/work/<task key>`, or under the name settled
   above, from the fetched base branch, on the new branch.
 - If the pull request you were given passed that check and is already merged, report
@@ -101,7 +104,8 @@ minutes.
 ## 7. Report
 
 End with a short summary in plain language (what you built, what you tested, anything the
-person should know) followed by exactly one of these lines:
+person should know, and the branch and the working copy if section 1 says to report them)
+followed by exactly one of these lines:
 
 ```
 change-ready <pull request link>
