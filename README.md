@@ -279,8 +279,8 @@ numbered version.
 
 ## What buildhand will not do
 
-- Merge without your explicit acceptance, or while a check is failing. The one exception is a release's own
-  change, such as a new version number, which your yes to the release covers.
+- Merge without your explicit acceptance, or while a check is failing. For a release's own change, such as a new
+  version number, your yes to the release takes the place of the acceptance. Its checks must still pass.
 - Release anything without your yes, by itself, or while the project's checks are failing. It releases all
   accepted changes or none, and does not undo a release.
 - Change or undo a setting in an outside tool for a task without your yes to that one change, or enter a
