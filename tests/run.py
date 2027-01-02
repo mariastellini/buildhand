@@ -402,7 +402,7 @@ KEY_SENTENCES = [
      "1. Read `docs/buildhand.md` again. If it now has a section `## Unfinished switch` or a row Board setup, stop here, before changing anything on the ticket,"),
     ("a stage that is rewritten is carried through", "reference/rules.md", "## Moving a task to a new stage",
      "Once `## Stage` is rewritten, always carry this through"),
-    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The ten operations",
+    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The twelve operations",
      "**Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the person to finish the change by running `/buildhand:setup` again."),
     ("nothing is merged during an unfinished change", "skills/continue/stages/acceptance.md", "## 6. Merge and close out",
      "Then read `docs/buildhand.md` again: if it has a section `## Unfinished switch` or a row Board setup, do not merge."),
@@ -793,7 +793,7 @@ MOVE_SENTENCES = [
      "**If only the recorded tracker cannot be reached,** follow [When the old tracker cannot be reached]"),
     ("an original is never a task", "reference/rules.md", "## Tasks that have moved",
      "A ticket with a section `## Moved to` is an original, **never a task, even if it still carries the task marker**."),
-    ("search leaves out originals", "reference/tracker.md", "## The ten operations",
+    ("search leaves out originals", "reference/tracker.md", "## The twelve operations",
      "**Search** leaves out every ticket with a section `## Moved to`."),
     ("comments brought along are still weighed", "reference/rules.md", "## Whose words count",
      "Treat each line as such a comment that is not yet reflected, then take it off the list."),
@@ -1407,10 +1407,10 @@ DEPENDENCY_SENTENCES = [
     ("Briefing adds a link only on a yes", BRIEFING, "## 2. Look before asking",
      'Add it only on a yes, as "Dependencies" in [rules.md](../../../reference/rules.md#dependencies) says.'),
     ("a split says which parts a waiting task waits for", BRIEFING, SPLIT,
-     "for each task waiting for the original (find them with Search), which parts it will wait for now. If you cannot tell, suggest all of them;"),
-    ("one yes covers the parts and the links", BRIEFING, SPLIT, "Get one yes that covers the parts and these links."),
+     "for each task waiting for it (find them with Search), which parts it will wait for now, or, if it is kept, whether that task will wait for the whole parent instead."),
+    ("one yes covers the parts and the links", BRIEFING, SPLIT, "Get one yes that covers the parts, the choice and these links."),
     ("a split task is dropped only after the links are in place", BRIEFING, SPLIT,
-     'Only when all the links are in place, comment on the original task listing the parts, then move it to **Dropped** with the reason "split into parts".'),
+     '**If the split task is dropped:** only when all the links are in place, comment on it listing the parts, then move it to **Dropped** with the reason "split into parts".'),
     ("what is next shows up to five ready tasks", CONTINUE, "## What is next",
      "**Ready:** the first five tasks that are not blocked, whatever their stage."),
     ("what is next shows every blocked task", CONTINUE, "## What is next",
@@ -1420,7 +1420,7 @@ DEPENDENCY_SENTENCES = [
     ("a blocked task can be picked for its Briefing", CONTINUE, "## What is next",
      "They can pick a blocked task for its Briefing."),
     ("continue stops at a blocked task that would be built", CONTINUE, "## Start",
-     "it is blocked and its stage is Ready to build or later."),
+     "it is blocked and its stage is Ready to build or later, unless it is a parent."),
     ("a drop asks about each waiting task", CONTINUE, "## Dropping a task",
      "Find the tasks waiting for it with Search. Name them, and ask about each one:"),
     ("nothing is released before the answers", CONTINUE, "## Dropping a task",
@@ -1432,19 +1432,21 @@ DEPENDENCY_SENTENCES = [
     ("what is next is in priority order", CONTINUE, "## What is next",
      'Search the open tasks for "what is next", and show two lists, both in priority order:'),
     ("a waiting task keeps its old link until it has its new ones", BRIEFING, SPLIT,
-     "Once a waiting task has its new links, remove its link to the original, with the split as the reason."),
+     "Once a waiting task has its new links, remove its link to the split task, with the split as the reason."),
     ("a split says which parts wait for what the original waited for", BRIEFING, SPLIT,
-     "if the original waits for anything, which parts will wait for it."),
+     "if it waits for anything itself, which parts will wait for it."),
     ("an agreed split is recorded before anything is created", BRIEFING, SPLIT,
-     "Before creating anything, write the agreed split under **Settled** on the original: each part's title and line, and every link to add or remove."),
+     "Before creating anything, write the agreed split under **Settled** on the split task: whether it is kept or dropped, its parent if it is a part, each part's title and line, and every link to add or remove."),
     ("each part's key is recorded as it is created", BRIEFING, SPLIT,
      "Add its key to the record as soon as it is created."),
     ("a split that stopped is finished first", BRIEFING, "## 1. Enter",
      "**If an agreed split is recorded under Settled, finish it first.**"),
     ("finishing a split adds only what is missing", BRIEFING, "## 1. Enter",
-     "Follow steps 3 to 5 of [section 4](#4-split-it-if-it-is-too-big), adding only the parts and links that are missing."),
-    ("a part is not created twice", BRIEFING, "## 1. Enter",
-     "Before creating a part that has no key in the record, search the open tasks for it: it may have been created just before the session stopped."),
+     "Follow steps 3 to 6 of [section 4](#4-split-it-if-it-is-too-big), adding only the parts and links that are missing."),
+    ("a part is not created twice, whichever way the split is finished", BRIEFING, SPLIT,
+     "**After a stop, before creating a part that has no key in the record, search all tasks for it,** open and closed: it may have been created just before."),
+    ("a part made before a stop is recognised", BRIEFING, SPLIT,
+     "It has the part's title and names the split task or, if it gets a parent, has that parent under `## Part of`."),
     ("a blocked task is not built after its Brief is approved", BRIEFING, "## 6. The Brief gate",
      "Read the task again for what it waits for. If it is blocked, name each task it waits for and stop."),
     ("a link that was turned down or removed is not suggested again", BRIEFING, "## 2. Look before asking",
@@ -1465,7 +1467,7 @@ DEPENDENCY_SENTENCES = [
      "Name it, and say that it is not a buildhand task."),
     ("a link is found and deleted in Jira", JIRA, "## The operations",
      "Find the link's own id among B's links, and delete that link, using `discover` to find the tool and the connector's tool for deletions to run it."),
-    ("removing a link looks only at the task that was waiting", "reference/tracker.md", "## The ten operations",
+    ("removing a link looks only at the task that was waiting", "reference/tracker.md", "## The twelve operations",
      "**Unlink** needs the marker, and on GitHub a trusted author, only on B, the task that was waiting."),
 ]
 
@@ -1501,7 +1503,7 @@ BLOCKED_MARK_SENTENCES = [
      "The tracker shows a blocked task with the **blocked mark**, at every open stage."),
     ("setup corrects marks at its own step", RULES, MARK,
      "Setup alone does it at [a step of its own](../skills/setup/SKILL.md#2-fix-what-is-missing), not after each Search or Read."),
-    ("the tracker's operations lead to the mark", "reference/tracker.md", "## The ten operations",
+    ("the tracker's operations lead to the mark", "reference/tracker.md", "## The twelve operations",
      '"The blocked mark" [there](rules.md#the-blocked-mark) says when to use **Mark blocked**:'),
     ("on GitHub, only a wrong label is changed", GITHUB, "## The operations",
      "Work out whether the task is blocked from what it waits for, as below for a Search. Compare that with its labels, ignoring capitals, and act only if they differ:"),
@@ -1670,8 +1672,8 @@ def check_blocked_mark():
     for name, path, heading, sentence in BLOCKED_MARK_SENTENCES:
         check(has_sentence(section(read(path), heading), sentence), name)
 
-    listed = re.findall(r"^\| \*\*(.+?)\*\* \|", section(read("reference/tracker.md"), "## The ten operations"), re.M)
-    check(len(listed) == 10 and "Mark blocked" in listed, "the tracker's ten operations include Mark blocked")
+    listed = re.findall(r"^\| \*\*(.+?)\*\* \|", section(read("reference/tracker.md"), "## The twelve operations"), re.M)
+    check(len(listed) == 12 and "Mark blocked" in listed, "the tracker's twelve operations include Mark blocked")
     github = section(read(GITHUB), "## The operations").partition("**Mark blocked.**")[2].partition("**What each")[0]
     github = " ".join(github.split())
     check('- blocked, and the issue and its `## Stage` still open, without the label: `gh issue edit <number> --add-label "blocked"`' in github
@@ -1748,7 +1750,7 @@ BUG_SENTENCES = [
      "**If a bug cannot be marked,** never hold up the task for it."),
     ("a missing mark is said, and setup suggested", RULES, KINDS,
      "Write `## Kind` all the same, say that the mark is missing and why, and suggest running `/buildhand:setup` again, which adds it."),
-    ("the kind is read from the ticket, not from the mark", "reference/tracker.md", "## The ten operations",
+    ("the kind is read from the ticket, not from the mark", "reference/tracker.md", "## The twelve operations",
      "**The kind is always read from `## Kind` in the description,** by Read and by Search, and never from the mark."),
     ("a bug's label is checked before it is used on GitHub", GITHUB, "## The operations",
      "If either is missing, leave only that label out, and say that the mark is missing,"),
@@ -1801,9 +1803,9 @@ BUG_SENTENCES = [
     ("without a confirmed cause the choices are offered again", BRIEFING, LOOK,
      "Otherwise look for it again from there, and if you still cannot confirm it, offer the three choices below."),
     ("a split keeps the cause or the chosen guess", BRIEFING, SPLIT,
-     "Copy the cause, or the chosen best guess marked as unconfirmed, and how to make the problem happen to **Settled** in the `## Briefing notes` of each part it applies to, as part of creating it."),
+     "For a bug, that includes the cause, or the chosen best guess marked as unconfirmed, and how to make the problem happen."),
     ("the parts of a bug are bugs", BRIEFING, SPLIT,
-     "Create each part with the tracker's Create operation, at the same priority, with a body that names the original task, and the original's kind under `## Kind`."),
+     "Create each part with the tracker's Create operation, at the same priority, with a body that names the split task, and the split task's kind under `## Kind`."),
     ("the Brief explains a bug's cause in the approved part", BRIEFING, "## 5. Write the Brief",
      "For a bug, it explains the cause in the part the person approves, and says so if the cause is unconfirmed."),
     ("the cause is explained for every bug", "reference/brief-layout.md", "### Builder's notes",
@@ -1968,6 +1970,224 @@ def check_bugs():
     sections = re.findall(r"^\| `(## [^`]+)` \|", section(read(RULES), "## The ticket is the state store"), re.M)
     check(sections[:2] == ["## Kind", "## Stage"], "the kind stands just before the stage on a ticket")
     check("\n## Bugs and ideas\n" in read("README.md"), "the README explains bugs and ideas")
+
+
+# Whole sentences, as for cofounder, about parents and their parts.
+PARENTS = "skills/continue/parents.md"
+PARENT_RULES = "## Parents and parts"
+OPERATIONS = "## The operations"
+CLOSING = "## Closing a parent"
+HALF_DONE = "## What a stop left half done"
+PARENT_SENTENCES = [
+    ("every split offers both choices and recommends one", BRIEFING, SPLIT,
+     "Always offer both choices, and recommend one with a reason that comes from these parts:"),
+    ("a part that is split gets no such choice", BRIEFING, SPLIT, "**If the task is itself a part, do not offer this:** there is no parent inside a parent."),
+    ("the smaller parts go under the same parent", BRIEFING, SPLIT, "Say that its smaller parts take its place under the same parent;"),
+    ("no part is made before the Brief for the whole is approved", BRIEFING, SPLIT, "Create no part before the approval."),
+    ("a kept task names its parts only after the approval", BRIEFING, SPLIT,
+     "in one edit, note the approval and its date under **Settled**, and add `## Parts` with the single line `Not all parts are made yet.`;"),
+    ("an approved parent goes to Building", BRIEFING, SPLIT, "move the split task to **Building**, and use Mark parent."),
+    ("a part names its parent from the start", BRIEFING, SPLIT,
+     "**If the part gets a parent,** the split task or the one that task was a part of, its description has `## Part of` with the parent's key from the start."),
+    ("a finished split is marked as complete", BRIEFING, SPLIT,
+     "**If the split task is kept:** only when all the links are in place, take the line `Not all parts are made yet.` out of `## Parts`, and comment on it listing the parts."),
+    ("only the parts section makes a parent", RULES, PARENT_RULES, "A task with a section `## Parts` is a parent, and nothing else makes it one."),
+    ("a ticket put under a parent by hand is not a part", RULES, PARENT_RULES,
+     "The tracker also shows this, with Mark parent and Set parent, but that is only a display: a ticket that someone put under a parent by hand is not a part."),
+    ("a parent stays in Building", RULES, PARENT_RULES,
+     "**A parent goes from Briefing to Building when its Brief is approved, and stays there until it closes.**"),
+    ("a parent is never marked as blocked", RULES, PARENT_RULES, "It is never blocked, and never carries the [blocked mark](#the-blocked-mark)."),
+    ("only a part's stage says that it is finished", RULES, PARENT_RULES, "**A part is finished only when its `## Stage` says Done or Dropped.**"),
+    ("a loop through a parent is found", RULES, "### Adding a link",
+     "**A parent cannot close before its parts,** so from a parent, follow each of its unfinished parts too."),
+    ("a parent is never built", STAGE_FILES + "building.md", "## 1. Enter", "If it has a section `## Parts`, it is a parent, which is never built:"),
+    ("the tracker's view of parents is never read as the truth", "reference/tracker.md", "## The twelve operations",
+     "**Parents and parts are always read from `## Parts` and `## Part of`,** by Read and by Search, and never from what the tracker shows."),
+    ("a stranger's sub-issue is not a part", GITHUB, OPERATIONS, "Never take a part from GitHub's list of sub-issues:"),
+    ("who opened a part is looked up first", GITHUB, OPERATIONS,
+     "For any other, look up [who opened it](github-authors.md#who-opened-an-issue) before reading it, then its `## Stage`."),
+    ("Jira has an ordinary parent", JIRA, "## Parents as Epics", "Otherwise it is an **ordinary parent:** it keeps its work type, and only `## Parts` and `## Part of` show what belongs together."),
+    ("no new Epic is made", JIRA, "## Parents as Epics", "Never make a new Epic in its place."),
+    ("an Epic needs a marker that is a label", JIRA, "## Parents as Epics", "the task marker is a label."),
+    ("an Epic's own statuses are checked", JIRA, "## Parents as Epics",
+     "an Epic can have a priority and the statuses the stage map gives for Building, Done and Dropped."),
+    ("the person hears why a ticket cannot be an Epic", JIRA, OPERATIONS,
+     "If something is not so, change nothing: the ticket stays an ordinary parent. **Say why, in plain words.**"),
+    ("a bug's Epic is not turned back", JIRA, "## The mark of a bug", "**A parent that is an Epic stays one,** whether it is a bug or an idea."),
+    ("changing the kind leaves an Epic", JIRA, OPERATIONS, "**A parent that is an Epic:** never change its work type."),
+    ("what is next leaves parents out", CONTINUE, "## What is next", "**Leave out every parent:** it has nothing to take."),
+    ("what is next closes a parent that was left open", CONTINUE, "## What is next",
+     "If none of its parts is among the open tasks, first see whether it can [close](parents.md#closing-a-parent)."),
+    ("what is next names a part's parent", CONTINUE, "## What is next", "For a part, add its parent's name."),
+    ("continue takes a parent to its own steps", CONTINUE, "## Start", "**If the ticket has a section `## Parts`, it is a parent.**"),
+    ("continuing a parent shows the plan", PARENTS, "## Continuing a parent", "**Show the plan:** the Brief for the whole, shortened, then every part with its key, title and stage,"),
+    ("continuing a parent asks for a part", PARENTS, "## Continuing a parent", "**Ask which part to take.**"),
+    ("adding a part needs a yes", PARENTS, "## Adding a part", "**Change nothing before a yes to all of it.**"),
+    ("taking a part out needs a yes", PARENTS, "## Making a part a separate task", "**Change nothing before a yes.**"),
+    ("taking out the last open part says that the parent closes", PARENTS, "## Making a part a separate task",
+     "**If no other part is open, say that this also closes the parent, and whether as Done or as Dropped.**"),
+    ("dropping the last open part says that the parent closes", CONTINUE, "## Dropping a task",
+     "**If it is a part, and no other part of its parent will stay open,** say before asking for the yes that the drop also closes the parent, and whether as Done or as Dropped."),
+    ("closing follows an acceptance", STAGE_FILES + "acceptance.md", "## 6. Merge and close out",
+     "If the task is a part, look whether its parent can close now, as [Closing a parent](../parents.md#closing-a-parent) says."),
+    ("closing follows a drop", CONTINUE, "## Dropping a task", "For each dropped task that was a part, follow [Closing a parent](parents.md#closing-a-parent)."),
+    ("closing follows taking a part out", PARENTS, "## Making a part a separate task", "Post a `[buildhand]` comment on both, and follow Closing."),
+    ("dropping a parent asks about each unfinished part", PARENTS, "## Dropping a parent", "Find the unfinished parts. **Ask about each one:**"),
+    ("a drop that stopped is carried on", PARENTS, "## Dropping a parent", "Note under **Settled** on the parent that it is being dropped, with the reason and every answer."),
+    ("a parent closes as Done or Dropped", PARENTS, CLOSING,
+     "Work out how it closes: **Done** if at least one part is Done. **Dropped** if every part was dropped, or none is left."),
+    ("the closing note names dropped parts and repeats the checks", PARENTS, CLOSING,
+     "Write `## Closing note` on the parent: each part and whether it was finished or dropped, with the dropped ones named, and, if it closes as Done, the checks for the whole, copied from its Brief."),
+    ("tasks waiting for the parent are told", PARENTS, CLOSING,
+     "On each task that was waiting for the parent, update the [blocked mark](../../reference/rules.md#the-blocked-mark), and post a `[buildhand]` comment that the parent is closed,"),
+    ("an interrupted split is finished", PARENTS, HALF_DONE,
+     "**A parent's split:** `## Parts` says `Not all parts are made yet.`. Move the parent to Building and use Mark parent, if that is still to be done, then follow steps 4 to 6 of [the split](stages/briefing.md#4-split-it-if-it-is-too-big), adding only what is missing."),
+    ("an interrupted drop is finished", PARENTS, HALF_DONE,
+     "**A parent's drop:** **Settled** on an open parent says that it is being dropped. Carry on from step 5 of [Dropping a parent](#dropping-a-parent), with the answers noted there."),
+    ("every part is looked up", PARENTS, "## Continuing a parent",
+     "**Look up every part,** as \"Parents and parts\" in [rules.md](../../reference/rules.md#parents-and-parts) says, and correct the list if it does not match."),
+    ("a parent with no open part closes when it is continued", PARENTS, "## Continuing a parent", "If no part is open, follow Closing, and stop."),
+    ("a parent stays open while a part is open", PARENTS, CLOSING,
+     "**Stop here, and leave the parent open,** if one is open, if a lookup fails, if a line leads to a ticket that is not a task and the person has not yet said to take it out, if `## Parts` says `Not all parts are made yet.`, or if the parent is being dropped."),
+    ("a parent moves to its closing stage", PARENTS, CLOSING, "Move the parent to that stage, and post a `[buildhand]` comment."),
+    ("a drop asks about the tasks waiting for the parent and its parts", PARENTS, "## Dropping a parent",
+     "Find the tasks waiting for the parent, and for each part that will be dropped. Ask about each as in [Dropping a task](SKILL.md#dropping-a-task),"),
+    ("a part that is kept leaves the dropped parent", PARENTS, "## Dropping a parent",
+     "[Take each part that is kept out of the parent](#taking-a-part-out-of-its-parent), and post a `[buildhand]` comment on it."),
+    ("parts and waiting tasks are dropped with the parent", PARENTS, "## Dropping a parent",
+     "Move every other unfinished part, and every waiting task that is dropped too, to Dropped. Start with the ones that wait for the others,"),
+    ("the parent itself is dropped", PARENTS, "## Dropping a parent", "Move the parent to Dropped, and add a `[buildhand]` comment with the reason."),
+    ("another parent can close after the drop", PARENTS, "## Dropping a parent",
+     "For each dropped task that was a part of another parent, follow Closing for that parent."),
+    ("a part is taken out in a safe order", PARENTS, "### Taking a part out of its parent",
+     "In this order, so that a stop leaves nothing unclear: take `## Part of` off the part, use Set parent with no parent, and take the part's line out of `## Parts` and out of the list in the Brief for the whole."),
+    ("a split part gives its place to the smaller parts", BRIEFING, SPLIT,
+     "**If the split task was a part,** do the same, but before the move to Dropped, add the smaller parts to the list in the parent's Brief, then [take the split task out of its parent](../parents.md#taking-a-part-out-of-its-parent)."),
+    ("dropping a parent has its own steps", CONTINUE, "## Dropping a task",
+     "**If the task is a parent,** follow [Dropping a parent](parents.md#dropping-a-parent) instead."),
+    ("the part's own ticket decides", RULES, PARENT_RULES, "**If the two tickets disagree, the part is right.**"),
+    ("a loop through a parent made by hand is found", RULES, "### Loops",
+     "Whenever you find a task blocked, follow what it waits for, and from a parent, each of its unfinished parts."),
+    ("what is next leaves out what a stop left half done", CONTINUE, "## What is next",
+     "**If a stop left something [half done](parents.md#what-a-stop-left-half-done),** leave it and every task it covers out of both lists."),
+    ("what is next names what a stop left half done", CONTINUE, "## What is next", "Name it apart from them, say what is not finished, and offer to finish it."),
+    ("a task that something half done covers waits for that", CONTINUE, "## Start",
+     "**If the task is covered by something [half done](parents.md#what-a-stop-left-half-done),** say so and finish that first."),
+    ("a split without a parent is finished too", PARENTS, HALF_DONE,
+     "**Any other split:** a task in Briefing has an agreed split under **Settled**, and a part of it exists already."),
+    ("something half done covers parts and tasks to drop", PARENTS, HALF_DONE,
+     "**It also covers other tasks:** the parts that exist, and every waiting task that the drop says to drop."),
+    ("a covered task is not listed or continued", PARENTS, HALF_DONE, "Until it is finished, never list or continue one of them:"),
+    ("continuing a parent finishes what a stop left", PARENTS, "## Continuing a parent",
+     "Finish [what a stop left half done](#what-a-stop-left-half-done). After a drop, stop. After a split, carry on with point 2."),
+    ("a split that was finished late goes back", BRIEFING, SPLIT,
+     "Then stop, unless [parents.md](../parents.md) or [Start](../SKILL.md#start) sent you here to finish the split: then go back there."),
+    ("a change to an Epic is finished before the checks", CONTINUE, "## Start",
+     "**If Settled says `Changing to an Epic`,** finish [Mark parent](../../reference/tracker-jira.md#the-operations) before any check below, and read the ticket again."),
+    ("only an interrupted change to an Epic excuses a lost marker", JIRA, "## The marker",
+     "**The one exception** is a ticket with `## Parts` whose own **Settled** says `Changing to an Epic`:"),
+    ("the rules name the exception for a lost marker", RULES, "## Rules that hold everywhere",
+     "Setup finishing a move may also finish an original whose marker is already off, and Jira's file names [one exception](tracker-jira.md#the-marker)."),
+    ("the operations name the exception for a lost marker", "reference/tracker.md", "## The twelve operations",
+     "**Create** adds the marker; **Search** filters on it; the others refuse a ticket without it, with one exception in [Jira's file](tracker-jira.md#the-marker)."),
+    ("only Mark parent uses that exception", JIRA, "## The marker", "Only Mark parent may edit or move it, to finish."),
+    ("an interrupted change to an Epic is carried on", JIRA, OPERATIONS, "If it says `Changing to an Epic`, a stop interrupted this:"),
+    ("the old details are recorded before the change to an Epic", JIRA, OPERATIONS,
+     "**Before the change, add a line under Settled:** `Changing to an Epic. Before: <work type>, <marker>, <priority>`."),
+    ("a refused change to an Epic is recorded", JIRA, OPERATIONS, "If Jira refuses, the ticket stays an ordinary parent: replace the line with `Not shown as an Epic: <why>`, and say why."),
+    ("a failed change to an Epic is recorded", JIRA, OPERATIONS, "**Replace the line with `Not shown as an Epic: <what happened>`.**"),
+    ("only reading back shows that the change worked", JIRA, OPERATIONS, "Read the ticket back: only that shows whether the change worked."),
+    ("the record of a change to an Epic is taken out", JIRA, OPERATIONS, "When all is right, take the line out."),
+    ("an Epic's fields are looked up", JIRA, "## Parents as Epics",
+     "Find these with `discover`: `listJiraProjectIssueTypesMetadata` gives the id of the work type Epic, `getJiraIssueTypeMetaWithFields` its fields (with `requiredFieldsOnly: false`), and `listJiraStatuses` its statuses."),
+    ("a parent that closes as Done repeats the checks as a reminder", PARENTS, CLOSING,
+     "**Only if it closed as Done,** also give the checks as they are in the closing note, marks included, so that they can try them."),
+    ("a part starts from its parent's plan", BRIEFING, "## 1. Enter",
+     "**If the task is a part, read `## Brief` and Settled on its parent before asking anything.** Do not ask again about what is settled there."),
+    ("a part that conflicts with the plan is raised", BRIEFING, "## 1. Enter",
+     "If the part conflicts with it, say so and ask which is right: the plan for the whole changes only with the person's yes, as [parents.md](../parents.md#the-plan-for-the-whole) says."),
+    ("adding a part is compared with the plan", PARENTS, "## Adding a part", "[Compare it with the plan for the whole](#the-plan-for-the-whole) too."),
+    ("taking a part out is compared with the plan", PARENTS, "## Making a part a separate task", "[Compare it with the plan for the whole](#the-plan-for-the-whole) too."),
+    ("the plan for the whole keeps fitting its parts", PARENTS, "### The plan for the whole",
+     "**If something there no longer fits, propose the new wording under the same yes,** and write it together with the change to the list of parts."),
+    ("a task can still wait through another part", PARENTS, "## Making a part a separate task",
+     "If tasks wait for the parent, name them and say that they will no longer wait for this one, or, if another open part waits for it, that they still do, through that part."),
+    ("a parent's Brief is shown without notes for the build", BRIEFING, SPLIT,
+     "Leave out the sentence about notes for the build: this Brief has none."),
+    ("capture hands over a request about a part", CAPTURE, "## Steps",
+     "**If they want to add a part to a task that exists, or to make a part a separate task,** file nothing from here."),
+    ("what an Epic lost is put back", JIRA, OPERATIONS, "**Put back whatever was lost** of the marker, the priority and the description."),
+    ("an Epic that cannot be put right is turned back", JIRA, OPERATIONS,
+     "**If something cannot be put right, change the work type back** to the one in the line, read the ticket again, put right what you can, and say what happened."),
+    ("parts are not put in an Epic that went wrong", JIRA, OPERATIONS, "Only if the parent is an Epic, and its **Settled** does not say `Not shown as an Epic`;"),
+    ("the person hears before the yes whether it becomes an Epic", BRIEFING, SPLIT,
+     "Say that the ticket will become an Epic if Jira allows the change and keeps its details, or that it stays an ordinary ticket, and why."),
+    ("the person hears before the yes that a bug loses its type", BRIEFING, SPLIT,
+     "If it is a bug marked with the work type `Bug`, say that an Epic loses that type, and that the ticket still says it is a bug."),
+    ("the closing note marks checks that cannot be tried", PARENTS, CLOSING,
+     "**Copy every check, and mark each one that cannot be tried,** naming the task it needs: a part that was dropped, or one that was made a separate task and is not Done."),
+    ("only a check that can be tried becomes a new task", PARENTS, CLOSING,
+     "If a check that can be tried fails, offer to capture it as a new task, because a closed parent is not reopened."),
+    ("a marked check is never captured", PARENTS, CLOSING, "**Never offer that for a marked one.**"),
+    ("a part's Briefing can change the plan", PARENTS, "### The plan for the whole",
+     "When a part is added or made a separate task, or its Briefing changes the plan, compare that with the goal,"),
+    ("settled points follow a changed plan", PARENTS, "### The plan for the whole",
+     "**Do the same with every line under Settled that no longer fits,** on the parent, in that same edit, and on its open parts."),
+    ("a changed plan leaves the record of the split alone", PARENTS, "### The plan for the whole",
+     "Never change the record of the agreed split, or any other line that these instructions look for there."),
+    ("every part gets the settled points", BRIEFING, SPLIT,
+     "Copy every settled point to **Settled** in the `## Briefing notes` of each part it applies to, as part of creating it."),
+    ("a part gets no record of another ticket", BRIEFING, SPLIT,
+     "**Leave out what is only about the ticket itself,** such as the record of a split, a link or a change to an Epic."),
+    ("a part without a Brief takes the settled points along", PARENTS, "### Taking a part out of its parent",
+     "**If the part has no Brief of its own and is not being dropped or split,** first copy the parent's settled points into it,"),
+    ("a drop names the tasks it frees", CONTINUE, "## Dropping a task", "If as Done, name the waiting tasks that this frees."),
+    ("taking a part out names the tasks it frees", PARENTS, "## Making a part a separate task", "If as Done, name the waiting tasks that this frees."),
+    ("a switch keeps parents together", CHOICES, "# Changing the choices", "**A switch keeps parents and their parts together.**"),
+    ("the marker cannot become one an Epic lacks", CHOICES, "## 2. Go through every choice",
+     "**Refuse a work type as the new marker while an open parent is an Epic:** that parent could not carry it."),
+    ("a move lists finished parts by link", MOVE, "### Step 3. Make a ticket for every task",
+     "Write the full link to it instead, and how it ended: `- <full link>: Done`."),
+    ("a move changes the keys of parents and parts", MOVE, "### Step 4. Set the links",
+     "**Under `## Parts` and `## Part of`,** replace every key that has a new ticket, and leave the links to finished parts as they are."),
+    ("a move shows parents in the new place", MOVE, "### Step 4. Set the links",
+     "**Parents.** Once points 1 to 3 are done for every row, use Mark parent for each parent, then Set parent for each of its parts that has a new ticket."),
+    ("a move checks parents and parts", MOVE, "### Step 5. Check every new ticket", "`## Parts` and `## Part of`: every part of the original is there,"),
+    ("a move looks for no branch for a parent", MOVE, "## 2. Find out what moves", "A parent never has one: do not look for it."),
+    ("the person hears which tasks are parents before a move", MOVE, MOVE_YES,
+     "which tasks are parents, that their parts stay with them, and that parts already finished stay behind and are listed with a link."),
+]
+
+
+def check_parents():
+    for name, path, heading, sentence in PARENT_SENTENCES:
+        check(has_sentence(section(read(path), heading), sentence), name)
+    split = section(read(BRIEFING), SPLIT)
+    choices = re.findall(r"^ {5}- \*\*(.+?):\*\*", split, re.M)
+    check(choices == ["Keep it as the parent of its parts", "Drop it"], "a split offers to keep or drop the task")
+    order = [split.find(text) for text in ("write the agreed split", "have the Brief for the whole approved",
+                                           "Create each part with", "Link parts that", "**If the split task is kept:** only")]
+    check(0 <= order[0] and order == sorted(order), "a split is recorded, approved, made, linked and only then complete")
+    for path in (GITHUB, JIRA):
+        operations = section(read(path), OPERATIONS)
+        for text in ("**Mark parent.**", "**Set parent.**", "**The parts of a parent.**"):
+            check(text in operations, f"{path} describes: {text.strip('*.')}")
+    listed = section(read("reference/tracker.md"), "## The twelve operations")
+    check("| **Mark parent** |" in listed and "| **Set parent** |" in listed, "the tracker's operations include those for parents")
+    adding = section(read(GITHUB), OPERATIONS)
+    check('--method POST "repos/<owner/name>/issues/<parent>/sub_issues" -F sub_issue_id=<id>' in adding
+          and '--method DELETE "repos/<owner/name>/issues/<parent>/sub_issue" -F sub_issue_id=<id>' in adding,
+          "a sub-issue is added and removed on GitHub by its id")
+    answers = re.findall(r"^ +- \*\*(.+?)\*\*", section(read(PARENTS), "## Dropping a parent"), re.M)
+    check(answers == ["Drop it too.", "Keep it"], "an unfinished part can be dropped too or kept")
+    sections = re.findall(r"^\| `(## [^`]+)` \|", section(read(RULES), "## The ticket is the state store"), re.M)
+    check({"## Part of", "## Parts", "## Closing note"} <= set(sections), "the ticket's sections include those of parents and parts")
+    plan = code_blocks(section(read("reference/brief-layout.md"), "## The Brief for a parent"), "markdown")[0]
+    check(re.findall(r"^### (.+)$", plan, re.M) == ["The goal", "Why it happens", "Left out on purpose", "The parts",
+                                                    "How we will know the whole works"], "a parent's Brief covers only the whole")
+    words = re.findall(r"^\| (\w+) \|", section(read("docs/wordbook.md"), "## Words"), re.M)
+    check({"Part", "Parent"} <= set(words), "the wordbook explains part and parent")
+    check("\n## When a task is too big\n" in read("README.md"), "the README explains parents and parts")
 
 
 def check_every_skill_is_listed():
@@ -2149,6 +2369,7 @@ check_session_name()
 check_dependencies()
 check_blocked_mark()
 check_bugs()
+check_parents()
 check_every_skill_is_listed()
 check_no_choice_is_final()
 check_links()

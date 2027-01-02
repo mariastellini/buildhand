@@ -78,7 +78,7 @@ A task is always in exactly one stage.
 | Captured | Filed with a priority, nothing else | Nobody yet |
 | Briefing | Questions are being asked and the Brief written | The person and buildhand |
 | Ready to build | The Brief is approved; nothing is built | buildhand |
-| Building | The change is being made | buildhand |
+| Building | The change is being made. A [parent](#parents-and-parts) is here until it closes | buildhand |
 | Checking | buildhand is reviewing and fixing its own work | buildhand |
 | Ready to accept | Evidence is ready; waiting for the person | The person |
 | Done | Accepted and merged | Nobody |
@@ -86,7 +86,7 @@ A task is always in exactly one stage.
 
 There are two gates, and only two, where you stop and wait for the person:
 
-- **The Brief gate**, between Briefing and Ready to build.
+- **The Brief gate**, between Briefing and Ready to build, or Building for a [parent](#parents-and-parts).
 - **The Acceptance gate**, between Ready to accept and Done.
 
 Between the gates you keep going without asking, unless there is a blocker. A blocker is
@@ -117,6 +117,9 @@ heading. A section appears once it has content.
 | `## Brief` | The approved Brief |
 | `## Change` | The pull request link, and any later ones. When the task has moved, or a pull request was refused, also the branch and the working copy to use |
 | `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date |
+| `## Part of` | Only on a part: one line, the parent's key |
+| `## Parts` | Only on a parent: its parts, one on each line |
+| `## Closing note` | Only on a closed parent: what became of each part, and the checks for the whole |
 | `## Blocked mark` | One line: buildhand set the mark, and the date. Only where the tracker's file asks for it |
 | `## Moved from` | Only after a move: a list of links, first the original, then the tickets the task had before that |
 | `## Moved to` | Only on an original, and always at its very end: the link to the task's new ticket |
@@ -185,6 +188,42 @@ operation. Never sort tasks that have no `## Kind` by yourself.
 refuses the mark. Write `## Kind` all the same, say that the mark is missing and why, and suggest
 running `/buildhand:setup` again, which adds it.
 
+## Parents and parts
+
+A task that is split can stay open as the **parent** of its **parts**. The parent holds the plan for the
+whole. Each part is a task like any other, with its own Brief, pull request and acceptance.
+[parents.md](../skills/continue/parents.md) says how to continue, change, drop and close them.
+
+**What is written on the tickets is the truth.** A task with a section `## Parts` is a parent, and nothing
+else makes it one. A part names its parent's key under `## Part of`. The tracker also shows this, with Mark
+parent and Set parent, but that is only a display: a ticket that someone put under a parent by hand is not a
+part. If the tracker refuses to show it, say so and carry on.
+
+```markdown
+## Parts
+- #13
+- #14
+```
+
+- **If the two tickets disagree, the part is right.** Take the line of a task that does not name this parent
+  out of `## Parts`, and add a line for an open task that names it. Then make the tracker show the same.
+- **A line can be a full link,** left by a move. If it leads to a ticket in the tracker in use, treat it as
+  that ticket's key. Otherwise `: Done` or `: Dropped` after it says how that part ended: look nothing up.
+- **A line that leads to no task,** such as a full link with nothing after it, or an issue whose author is now
+  a stranger: say so, and ask whether to take the line out. Until then the parent stays open.
+- **A part is finished only when its `## Stage` says Done or Dropped.** If someone closed its ticket by hand at
+  another stage, it still counts as open: say so.
+- **Only a split makes a parent,** and no existing task is gathered under one. A part is never a parent: if it
+  is split, its smaller parts take its place. A closed parent is not reopened: anything new is a task of its
+  own.
+- **A parent goes from Briefing to Building when its Brief is approved, and stays there until it closes.** It
+  is never built, checked or accepted. Where another rule would take it back to Briefing, change its Brief
+  where it stands, and have the person approve it again.
+- **Its parts are not recorded as what it waits for,** and no link is added that makes a parent wait: ask
+  which parts should wait instead. A link someone made by hand does not hold up the parent or its parts.
+  It is never blocked, and never carries the [blocked mark](#the-blocked-mark).
+- **A task can wait for a parent.** It is blocked until the parent closes.
+
 ## Dependencies
 
 A **dependency** means that one task cannot be built until another task or ticket is finished. A
@@ -230,7 +269,9 @@ decide whether the task is blocked. If what the mark needs is missing, suggest r
 
 Add a link only after the person says yes to it. Before asking, check that it makes no loop: start
 from A and follow what each unfinished task or ticket waits for. If that leads to B, or A and B are
-the same task, the link would make tasks wait on each other. When several links are proposed
+the same task, the link would make tasks wait on each other. **A parent cannot close before its parts,** so
+from a parent, follow each of its unfinished parts too. A part must not wait for its own parent, or for a task
+that waits for that parent. When several links are proposed
 together, check each with the others counted as added.
 
 A move only carries over links that are already there, so setup does not ask about each one.
@@ -241,9 +282,9 @@ If a new link would make a loop, **refuse it**. Show the loop, such as "#3 waits
 would wait for #3", and ask which link is wrong. If it is one that already exists, remove it, and
 then add the new one if the person still wants it.
 
-Someone can also make a loop by hand. Whenever you find a task blocked, follow what it waits for. If
-that leads back to a task already passed, show the loop and ask which link is wrong in the same way.
-Until it is removed, none of those tasks can be built.
+Someone can also make a loop by hand. Whenever you find a task blocked, follow what it waits for, and from
+a parent, each of its unfinished parts. If that leads back to a task already passed, show the loop and ask
+which link is wrong in the same way. Until it is removed, none of those tasks can be built.
 
 ### Removing a link
 
@@ -257,11 +298,13 @@ missing, and post a `[buildhand]` comment that says the same.
 Dropping a task releases every task that waits for it. So before the move to Dropped, use Search to
 find the tasks waiting for it, settle with the person what each one waits for instead, and change
 their links. [continue](../skills/continue/SKILL.md#dropping-a-task) says how when a task is dropped
-for good, and [Briefing](../skills/continue/stages/briefing.md#4-split-it-if-it-is-too-big) when it
+for good, [parents.md](../skills/continue/parents.md#dropping-a-parent) when it is a parent, and
+[Briefing](../skills/continue/stages/briefing.md#4-split-it-if-it-is-too-big) when it
 is split. If a link cannot be changed, say so and do not drop the task.
 
 **Closing a ticket in a move drops no task,** whether it is an original, a second ticket for the same task, or
-a new ticket when the move is called off. Ask nothing about waiting tasks then: the task itself goes on, and
+a new ticket when the move is called off. It closes no parent either. Ask nothing about waiting tasks then:
+the task itself goes on, and
 what waits for it still waits.
 
 ### After a move
@@ -290,7 +333,7 @@ it still carries the task marker**. Do not change, continue or count it: the tas
 
 - Only ever touch tickets that carry the task marker named in `docs/buildhand.md` and, on GitHub,
   were opened by the owner or a collaborator. Setup finishing a move may also finish an original whose
-  marker is already off.
+  marker is already off, and Jira's file names [one exception](tracker-jira.md#the-marker).
 - All building happens in a separate working copy on its own branch. Never build in the
   person's main checkout.
 - Merge only after the person's explicit acceptance in the current session, and only when

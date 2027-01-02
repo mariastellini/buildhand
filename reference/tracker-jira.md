@@ -1,6 +1,6 @@
 # Jira
 
-How to carry out the ten tracker operations in Jira, through the Atlassian connector.
+How to carry out the twelve tracker operations in Jira, through the Atlassian connector.
 
 ## Before the first call
 
@@ -25,6 +25,9 @@ Refuse to edit, move, comment on or link a ticket that does not carry the marker
 ticket and why. If a task should wait for such a ticket, the person can add the link in Jira
 themselves, and buildhand then respects it.
 
+**The one exception** is a ticket with `## Parts` whose own **Settled** says `Changing to an Epic`: it may have lost
+the marker in that change. Only Mark parent may edit or move it, to finish.
+
 ## The mark of a bug
 
 `## Kind` on the ticket says whether a task is a bug. The setting **Bugs marked with** says how Jira
@@ -35,8 +38,34 @@ shows it. Setup works out which way the project can use:
 | work type `Bug` | has Jira's work type Bug | has any other work type, normally the project's ordinary task one |
 | label `bug` | has the label `bug` | does not have it |
 
-Use only the way in the settings. **When the marker is a work type, never change a ticket's work type
+Use only the way in the settings.
+
+**A parent that is an Epic stays one,** whether it is a bug or an idea. With the work type `Bug` in the
+settings it then has no mark, which is not a mistake to correct or a missing mark: `## Kind` still says that
+it is a bug.
+
+**When the marker is a work type, never change a ticket's work type
 to mark a bug:** buildhand would no longer find the ticket.
+
+## Parents as Epics
+
+A parent is shown as an Epic with its parts inside it, if Jira allows that. Otherwise it is an **ordinary
+parent:** it keeps its work type, and only `## Parts` and `## Part of` show what belongs together. Nothing
+else differs. Never make a new Epic in its place. `## Parts` makes a ticket a parent, never the work type:
+someone's own Epic is not one.
+
+The split task can become an Epic only if all of these are true. Look them up first, only by reading:
+
+- the task marker is a label. If it is a work type, buildhand finds its tasks by that type, and an Epic cannot
+  have another;
+- the project has the work type Epic, and Jira offers it for this ticket (`getJiraIssue` with
+  `includeEditableFields`, for the field `issuetype`);
+- the ticket is not inside an Epic already: Jira has no Epic in an Epic, and that one is not buildhand's to
+  change;
+- an Epic can have a priority and the statuses the stage map gives for Building, Done and Dropped. Both can differ
+  from a task's. Find these with `discover`: `listJiraProjectIssueTypesMetadata` gives the id of the work type
+  Epic, `getJiraIssueTypeMetaWithFields` its fields (with `requiredFieldsOnly: false`), and `listJiraStatuses` its
+  statuses.
 
 ## Who wrote a ticket
 
@@ -93,6 +122,8 @@ change is missing. Never settle for a different status.
 **Set kind.** `editJiraIssue`, as [The mark of a bug](#the-mark-of-a-bug) says. Change only what is not
 already right:
 
+- **A parent that is an Epic:** never change its work type. With the label `bug` in the settings, add or take
+  off that label.
 - **Marked with the work type `Bug`:** give a bug that type. If an idea has it, give it the project's
   ordinary task work type. Take off the label `bug` if the ticket has it.
 - **Marked with the label `bug`:** add or take off that label. When the marker is a label too, a ticket
@@ -143,6 +174,31 @@ description says. Then read the ticket and check both.
 If the row is missing, or its value is still in angle brackets, say that the mark is not set up, and
 suggest running `/buildhand:setup` again. If it says `none`, say that the card cannot be flagged and
 give the reason in the row. In both cases, say it only if there is a blocked task, and change nothing.
+
+**Mark parent.** Look under **Settled** on the parent first. If it says `Not shown as an Epic`, do nothing. If it
+says `Changing to an Epic`, a stop interrupted this: carry on from point 3 if the ticket is an Epic, otherwise
+from point 2 with the line that is there. If it says neither and the ticket is an Epic, do nothing. Do not try
+another way than this, and do not ask the person to choose.
+
+1. Check what [Parents as Epics](#parents-as-epics) asks for. If something is not so, change nothing: the ticket
+   stays an ordinary parent. **Say why, in plain words.**
+2. **Before the change, add a line under Settled:** `Changing to an Epic. Before: <work type>, <marker>, <priority>`.
+   Then change the work type to `Epic` with `editJiraIssue`. If Jira refuses, the ticket stays an ordinary parent:
+   replace the line with `Not shown as an Epic: <why>`, and say why.
+3. Read the ticket back: only that shows whether the change worked. **Put back whatever was lost** of the marker, the
+   priority and the description. If the status does not fit `## Stage`, use Move. When all is right, take the line
+   out.
+4. **If something cannot be put right, change the work type back** to the one in the line, read the ticket again, put
+   right what you can, and say what happened. **Replace the line with `Not shown as an Epic: <what happened>`.** If
+   Jira does not change it back either, say what the person has to change in Jira.
+
+**Set parent.** Only if the parent is an Epic, and its **Settled** does not say `Not shown as an Epic`; for an
+ordinary parent there is nothing to show. Set the part's field `parent` to the parent's key with
+`editJiraIssue`, or clear it when no parent is given, and read it back. If the part is inside another Epic,
+someone put it there: leave it, and say so. If Jira refuses, say so: the tickets still say what belongs together.
+
+**The parts of a parent.** Read the keys under `## Parts`. Those in the list of open tasks are open. For any
+other, look up its marker and `## Stage`. Never take a part from what Jira shows inside the Epic.
 
 **What a task waits for.** On B, the links of type `Blocks` that read "is blocked by". Each one gives the
 other ticket's key, title and status:

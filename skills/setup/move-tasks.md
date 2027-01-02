@@ -98,12 +98,16 @@ This only reads. Take the old place's settings from `## Tracker` in `docs/buildh
    it is. On GitHub, the rule under Link in
    [`../../reference/tracker-github.md`](../../reference/tracker-github.md) says whether a closed issue
    still blocks: one that a stranger opened and closed themselves does.
+
+   **Parents and parts** move like any other task and stay together. Write down how each part ended that is
+   already Done or Dropped: it stays where it is.
 6. **Comments that count and are not yet in the description.** Read every comment that counts, not only
    the latest: on GitHub those of the owner and collaborators, as
    [Comments](../../reference/github-authors.md#comments) says, and in Jira everyone's. Leave out those
    starting with `[buildhand]` and those the description already reflects. If a lookup fails, stop and
    say so.
-7. **The branch** of each open task that has one. If `## Change` has a pull request,
+7. **The branch** of each open task that has one. A parent never has one: do not look for it. If `## Change`
+   has a pull request,
    [check whose it is](../../reference/github-authors.md#pull-requests) first. If a lookup fails, stop and
    say so. **If it may not be used, the task has no branch,** whatever `## Change` says. Otherwise, if there
    is a **Branch** line, keep it. If not, take the branch of the pull request from
@@ -154,6 +158,9 @@ Then show one list of everything that will change, and **wait for a yes:**
   tracker: if that is ever shut down, it is gone;
 - that each gets a new key, and keeps its title, description, stage, priority and the tasks it waits on,
   and that a bug stays a bug;
+- which tasks are parents, that their parts stay with them, and that parts already finished stay behind and
+  are listed with a link. If the tasks go to Jira, say of each parent whether it can be an Epic there, and if
+  not, why;
 - that comments stay on the original, and how many will be added to descriptions first;
 - what stays behind, from point 8 above, any task that waits on a ticket that does not move, and any change
   of status in Jira that could not be checked;
@@ -274,6 +281,10 @@ each:
      stage in the record with today's date.
    - `## Priority`: only if the new place is a board, straight after `## Stage`, with the priority from
      the record. Otherwise leave it out.
+   - `## Part of`: as it is. Step 4 changes the key.
+   - `## Parts`: as it is, except for each part that is Done or Dropped, which gets no new ticket. Write the
+     full link to it instead, and how it ended: `- <full link>: Done`. Keep the line
+     `Not all parts are made yet.` if it is there.
    - `## Blocked by`: leave it out. Step 4 writes what the task waits on.
    - `## Blocked mark`: leave it out. It is about the flag on the original.
    - **Comments** that count and are not yet reflected: add each as one line under
@@ -346,10 +357,16 @@ Only now does every task have a new key. For each row:
    the original's full link. **An agreed split under Settled** names the parts already made, and the tasks
    whose links change: replace every one of those keys, so that no part is made twice. If the two Jira
    projects have the same key, on two sites, write the new ticket's full link instead of its key.
+   **Under `## Parts` and `## Part of`,** replace every key that has a new ticket, and leave the links to
+   finished parts as they are. If a part's parent was left behind, take `## Part of` out: the part is now a
+   task of its own.
    **Leave a link to a comment on an original as it is.** In a link with its own text, replace only the
    address, with the new ticket's full link, and never the text.
 3. **The blocked mark.** Use Mark blocked on the new ticket. **With `leave behind`,** a full link to the old place
    counts as blocking, here and in step 5: do not look it up, and ask nothing.
+4. **Parents.** Once points 1 to 3 are done for every row, use Mark parent for each parent, then Set parent
+   for each of its parts that has a new ticket. If the new place cannot show one, it stays an ordinary ticket
+   that lists its parts: say why, and go on. Both skip what is already right, so this can be repeated.
 
 ### Step 5. Check every new ticket
 
@@ -367,6 +384,9 @@ with the record alone.) Compare:
 - everything it waits on, in either form step 4 allows: a link between the tickets, or the full link under
   `## Blocked by`. What is Done or Dropped is left out, as in section 2. If what it waits on has changed since
   the record was written, correct **Waits on** and the links. Then the link under `## Moved from`;
+- `## Parts` and `## Part of`: every part of the original is there, with its new key, or with a full link and
+  how it ended. A parent is in Building and has no pull request. What the tracker refuses to show does not
+  stop the move;
 - the blocked mark, now that its links are right;
 - the marker, and that the ticket is open.
 
@@ -378,7 +398,8 @@ Put right what is not. Then check the whole:
   in the record. Tell the person, close the other as dropped, or with the status for Done if there is no way
   to that one, then take the marker off it, **even if it cannot be closed**. If the row says `left behind`,
   write the ticket's key there instead, and do step 4 and this check for it. Do step 4 again for every row
-  that waits on it too, and then take out the full link to its original.
+  that waits on it too, and then take out the full link to its original. Do the same for its parent and its
+  parts, and give a part back the `## Part of` that step 4 took out.
 - **No open task is missing from the record.** (Not with `leave behind`.) Search the old place again. If one
   appeared since, show it, with the warning in section 3 if it applies, and ask for a yes. On a yes, add a row
   for it and do steps 3 to 5 for it. On a no, add a row that says `left behind`, and name it at the end.

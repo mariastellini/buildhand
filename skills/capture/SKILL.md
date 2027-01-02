@@ -19,6 +19,10 @@ Before anything else, look in `docs/buildhand.md` for a section `## Unfinished s
 Board setup. If either is there, say that the change to the setup has to be finished first, by
 running `/buildhand:setup` again, and stop. File nothing, and ask nothing about what they describe.
 
+**If they want to add a part to a task that exists, or to make a part a separate task,** file nothing from here.
+Take the request to [Start](../continue/SKILL.md#start) in continue, which leads to
+[parents.md](../continue/parents.md).
+
 1. **Understand it in one pass.** From the person's words, work out what they want to be
    able to do, or what is going wrong. If you cannot say that in two sentences, ask one
    question. Ask at most two questions in total; the rest belongs to Briefing.

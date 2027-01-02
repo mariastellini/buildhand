@@ -26,7 +26,9 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    If they want to drop a task, or to change what one waits for, go to
    [Dropping a task](#dropping-a-task) or
    [Changing what a task waits for](#changing-what-a-task-waits-for) after step 2, unless the ticket
-   does not carry the task marker or its stage is already Done or Dropped. If they say that it is really
+   does not carry the task marker or its stage is already Done or Dropped. If they want to add a part to a
+   task, or to make a part a separate task, go in the same way to [parents.md](parents.md). If they say that
+   it is really
    a bug, or an idea after all, go to
    [Changing whether a task is a bug](#changing-whether-a-task-is-a-bug) after step 2, whatever its
    stage, unless it does not carry the task marker or is an original.
@@ -49,6 +51,12 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    [`../capture/SKILL.md`](../capture/SKILL.md#from-a-strangers-issue), and then stop. If comments
    were ignored, say so in one line, with how many and a link.
 
+   **If Settled says `Changing to an Epic`,** finish
+   [Mark parent](../../reference/tracker-jira.md#the-operations) before any check below, and read the ticket again.
+
+   **If the task is covered by something [half done](parents.md#what-a-stop-left-half-done),** say so and finish that
+   first. Look for it among the open tasks. Then read this task again, and carry on if it is still open.
+
 3. **Stop if any of these is true**, and say why in one sentence:
    - it is an original: it has a section `## Moved to`. Give the link to the task's new ticket, and
      offer to continue that one instead. If that ticket has moved on as well, follow its own
@@ -56,13 +64,17 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    - the ticket does not carry the task marker;
    - it has no priority (send it back through `/buildhand:capture`);
    - its stage is Done or Dropped;
-   - it is blocked and its stage is Ready to build or later. Name each task it waits for.
+   - it is blocked and its stage is Ready to build or later, unless it is a parent. Name each task it waits
+     for.
 
 4. **Work out the stage.** Read `## Stage` on the ticket. If the section is missing, the
    task is Captured. If the stage and the board's status disagree with the stage map, trust
    the stage, fix the status, and mention it. In the same way, if the ticket has a `## Kind` and its mark
    does not fit, trust `## Kind`, use Set kind, and mention it. Skip this if the settings do not say
    how bugs are marked.
+
+   **If the ticket has a section `## Parts`, it is a parent.** Do steps 5 and 8, then follow
+   [Continuing a parent](parents.md#continuing-a-parent) instead of the rest of this page.
 
 5. **Take collaborators' comments into account.** Do what "Whose words count" in
    [rules.md](../../reference/rules.md) says with each trusted comment that is not yet reflected on
@@ -101,16 +113,24 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    exception to reporting a skipped step. If the tools are not there, as in the terminal, skip it.
 
 9. **Say where things stand** in two or three plain sentences: what the task is, whether
-   it is a bug or an idea, which stage it is in, and what happens next. Then go to the stage's file.
+   it is a bug or an idea, its parent's name if it is a part, which stage it is in, and what happens next.
+   Then go to the stage's file.
 
 ## What is next
+
+**Leave out every parent:** it has nothing to take. If none of its parts is among the open tasks, first see
+whether it can [close](parents.md#closing-a-parent).
+
+**If a stop left something [half done](parents.md#what-a-stop-left-half-done),** leave it and every task it covers
+out of both lists. Name it apart from them, say what is not finished, and offer to finish it.
 
 Search the open tasks for "what is next", and show two lists, both in priority order:
 
 1. **Ready:** the first five tasks that are not blocked, whatever their stage. Give each one's key,
-   title, priority and stage, and write **Bug** next to each bug.
+   title, priority and stage, and write **Bug** next to each bug. For a part, add its parent's name.
 2. **Blocked:** every blocked task, however many there are. Give the same, and each unfinished task it
-   waits for, with that task's priority. For a ticket that is not a buildhand task, say that instead of
+   waits for, with that task's priority. If it waits for a parent, say how many of its parts are still open.
+   For a ticket that is not a buildhand task, say that instead of
    a priority.
 
 Bugs are not listed first: only the priority sets the order. **If the person asked for only the bugs,**
@@ -124,6 +144,8 @@ mark](../../reference/rules.md#the-blocked-mark) says. Then ask which one to tak
 blocked task for its Briefing. If it is already at Ready to build or later, step 3 above stops it.
 
 ## Where each stage goes
+
+A parent goes to [parents.md](parents.md), whatever its stage.
 
 | Stage on the ticket | Read and follow |
 |---|---|
@@ -143,6 +165,12 @@ The person can stop at any time. When a session ends with the ticket changed, po
 
 ## Dropping a task
 
+**If the task is a parent,** follow [Dropping a parent](parents.md#dropping-a-parent) instead.
+
+**If it is a part, and no other part of its parent will stay open,** say before asking for the yes that the
+drop also closes the parent, and whether as Done or as Dropped. If as Done, name the waiting
+tasks that this frees. If as Dropped, ask in step 1 about the tasks waiting for the parent too.
+
 If the person says to drop a task:
 
 1. Find the tasks waiting for it with Search. Name them, and ask about each one:
@@ -155,6 +183,7 @@ If the person says to drop a task:
    Add any new link first, then remove the old one, with the drop as the reason.
 4. Move the task to Dropped, and add a `[buildhand]` comment with their reason. If others are dropped
    with it, do this for each, starting with the ones that wait for the others.
+5. For each dropped task that was a part, follow [Closing a parent](parents.md#closing-a-parent).
 
 If a pull request is open, ask whether to close it; never delete a branch without asking.
 
@@ -173,6 +202,7 @@ not argue or ask for a second yes. Follow "Bugs and ideas" in
 [rules.md](../../reference/rules.md#bugs-and-ideas), then post a `[buildhand]` comment that says what the
 task is now. The stage, the priority and the rest of the ticket stay as they are, except:
 
+- **A parent:** nothing more. Each part has its own kind, which stays as it is.
 - **An idea that is really a bug,** if it is not finished or dropped: ask once for whichever is missing
   of what happened, what was expected and how to make it happen again. Add all three below the task's
   text, above `## Kind`, with "Not known." for what the person does not know. Then, by its stage:

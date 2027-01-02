@@ -57,6 +57,30 @@ thinks it is when you capture it, and you can correct it then or at any time lat
 Tasks filed before buildhand marked bugs count as ideas until you say that one is a bug. If your repository
 was set up before then, run `/buildhand:setup` again to have bugs marked on the tracker.
 
+## When a task is too big
+
+If a task is more than one change you can try on its own, buildhand suggests splitting it into parts during
+Briefing. It offers two choices each time, and recommends one with a reason:
+
+- **Keep the task as the parent of its parts.** You approve a short Brief for the whole once: the goal,
+  what is left out, the parts, and how to know the whole works. Each part still gets its own Brief and
+  acceptance.
+- **Drop the task,** so that only the parts remain.
+
+If a part turns out too big as well, its smaller parts take its place under the same parent.
+
+A parent stays in Building until it closes. Continue it to see its plan and where each part stands, and to
+choose a part. While it is open, you can add a part or make a part a separate task. If you drop the parent,
+buildhand asks about each unfinished part.
+
+A parent closes by itself when no part is open. Its closing note names the parts that were dropped and repeats
+the checks for the whole, so that you can try them. You are not asked to accept the whole.
+
+On GitHub, a parent shows its parts as sub-issues, with how many are finished. In Jira it becomes an Epic with
+the parts inside it. Where Jira does not allow that, it stays an ordinary ticket that lists its parts, and
+buildhand says why. A bug that becomes an Epic loses Jira's Bug type, but its ticket still says that it is a
+bug, and its parts are bugs too.
+
 ## When one task waits for another
 
 Some tasks cannot be built until another is finished. buildhand calls this a dependency, and records it
@@ -77,7 +101,7 @@ as a link between the two.
 - **While a task is blocked,** you can still go through its Briefing. It cannot be built until the task
   it waits for is finished, and there is no way to override that.
 - **When a task is split or dropped,** buildhand settles with you what happens to the tasks waiting for
-  it, before any of them is released.
+  it, before any of them is released. A task can wait for a whole parent, or only for certain parts.
 - **If a link is wrong,** ask for it to be removed. buildhand notes your reason on the task.
 - **Tasks cannot wait on each other.** buildhand refuses a link that would cause that, shows you the
   loop and asks which link is wrong.
@@ -119,7 +143,7 @@ Setup can move your tasks from GitHub Issues to Jira, from Jira to GitHub Issues
 project to another. It first shows what will move and where, and waits for your yes.
 
 - Every open task moves, with its title, description, stage, priority and the tasks it waits on. A bug stays
-  a bug, and is marked the way the new tracker marks bugs.
+  a bug, and is marked the way the new tracker marks bugs. A parent and its open parts stay together.
 - Finished and dropped tasks stay where they are, unchanged. Their history stays only in the old tracker, so
   it goes if you shut that tracker down.
 - Each task gets a new ticket with a new key and a link to the original. The original is closed with a
@@ -220,6 +244,7 @@ that the instructions fit together, not that they work when followed. What to kn
 
 - buildhand is built with buildhand, on GitHub Issues with a project board. Do not assume that every
   other combination, Jira in particular, has been tried from start to finish.
+- Keeping a split task as the parent of its parts is new, and has not been tried with a real Jira project.
 - Flagging blocked tasks in Jira follows how Jira describes its flag, and has not been tried on a real
   project.
 - Moving tasks to another tracker is new, and has not been tried with a real Jira project.

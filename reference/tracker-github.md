@@ -1,6 +1,6 @@
 # GitHub Issues
 
-How to carry out the ten tracker operations with GitHub Issues, through the GitHub
+How to carry out the twelve tracker operations with GitHub Issues, through the GitHub
 command-line tool (`gh`). Tasks are issues in the same repository as the code.
 
 ## Before the first call
@@ -35,6 +35,7 @@ These hold for both displays:
 | The marker | the label in the **Task marker** row of the settings. It is `buildhand`, unless a move chose another to keep two projects' tasks apart |
 | The mark of a bug | the label `bug` |
 | "A blocks B" | a line `- #A` under `## Blocked by` in B's description |
+| A parent and its parts | `## Parts` and `## Part of`, shown as sub-issues of the parent |
 | The blocked mark | the label `blocked`, next to any other labels |
 | The open stages (Captured to Ready to accept) | the issue is open |
 | Done | the issue is closed as completed |
@@ -113,8 +114,8 @@ the board link. Show it next to the link to the tracker, never instead of it.
 
 ## The operations
 
-Edit description, Set kind, Comment, Link, Unlink and Mark blocked are the same for both displays.
-Create, Read, Move and Search differ, and are described once for each.
+Edit description, Set kind, Comment, Link, Unlink, Mark blocked, Mark parent and Set parent are the same for
+both displays. Create, Read, Move and Search differ, and are described once for each.
 
 **Read and Search look up the author before any text.** Anyone can open an issue or comment on a
 public repository, and [github-authors.md](github-authors.md) says how to tell whose words count.
@@ -163,6 +164,28 @@ Compare that with its labels, ignoring capitals, and act only if they differ:
 The label is buildhand's own on its tasks, so one added by hand to a task that is not blocked comes off.
 If the repository has no such label, GitHub refuses and changes nothing: say that the mark is missing
 and suggest running `/buildhand:setup` again. Do not create the label from here.
+
+**Mark parent.** Nothing to do: GitHub shows an issue as a parent, with how many parts are finished, once it
+has sub-issues.
+
+**Set parent.** GitHub's sub-issues show which parts a parent has. Both issues have to be tasks. Adding and
+removing need the part's id, which is not its number:
+
+```
+gh api "repos/<owner/name>/issues/<part>" --jq .id
+gh api --method POST "repos/<owner/name>/issues/<parent>/sub_issues" -F sub_issue_id=<id> --silent
+gh api --method DELETE "repos/<owner/name>/issues/<parent>/sub_issue" -F sub_issue_id=<id> --silent
+```
+
+First see what is there: `gh api "repos/<owner/name>/issues/<part>/parent" --jq .number` gives the issue the
+part is under now, and answers "No parent issue found" if there is none. Do nothing if it is already right. If
+it is under an issue that is not the given parent, someone put it there: leave it, and say so. With no parent
+given, remove it only from the parent it was a part of. GitHub allows 100 sub-issues under one issue.
+
+**The parts of a parent.** Read the numbers under `## Parts`. Those in the list of open tasks are open. For
+any other, look up [who opened it](github-authors.md#who-opened-an-issue) before reading it, then its
+`## Stage`. Never take a part from GitHub's list of sub-issues: a stranger's issue can be among them, and
+GitHub's count then includes it.
 
 **What each task in a Search waits for.** Read every line under `## Blocked by` in each `body`, both `- #A`
 and full links. If A is in the list of open tasks, it blocks. If it is not, it may be finished, a

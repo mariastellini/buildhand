@@ -56,6 +56,31 @@ These become the checks at Acceptance, so each must be something a person can tr
 Leave out any builder's note that has nothing to say. Leave out "Why it happens" for an idea, and never
 for a bug: the cause is part of what the person approves.
 
+## The Brief for a parent
+
+When a split task is kept as the parent of its parts, its Brief covers only the whole. Each part gets a full
+Brief of its own later. Keep it short, without builder's notes:
+
+```markdown
+## Brief
+
+### The goal
+What people will be able to do once every part is finished.
+
+### Why it happens
+For a bug only. The cause in a sentence or two, as above.
+
+### Left out on purpose
+What none of the parts will do.
+
+### The parts
+The title of each part and one line about it, in the order they are needed.
+
+### How we will know the whole works
+A short numbered list of things to try once every part is finished. buildhand repeats them when the parent
+closes, as a reminder.
+```
+
 ## A good check
 
 | Weak | Strong |

@@ -208,7 +208,9 @@ even in the first checklist.
 
 Compare this with the settings. If the row is missing, the repository was set up before bugs were marked.
 If the row, the label or the mark of an open bug is missing or different, list what will be done, with the
-number of tasks, and **wait for a yes**. In a first setup, ask for it together with the labels or the board.
+number of tasks, and **wait for a yes**. A parent that is an Epic lacks the work type `Bug` rightly, as
+[the mark of a bug](../../reference/tracker-jira.md#the-mark-of-a-bug) says. In a first setup, ask for it
+together with the labels or the board.
 Then, in this order:
 
 1. Create the label if it is needed and missing.

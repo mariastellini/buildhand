@@ -15,7 +15,8 @@ The person is not needed in this stage.
 2. **Read the ticket again** with the tracker's Read operation, which checks who wrote it.
    Always, even if this session wrote the Brief: an edit made in the tracker wins over anything
    in the conversation. If there is no `## Brief`, move the task back to Briefing and follow
-   [briefing.md](briefing.md).
+   [briefing.md](briefing.md). If it has a section `## Parts`, it is a parent, which is never built: follow
+   [parents.md](../parents.md#continuing-a-parent) instead.
 3. Tell the person once, in one sentence, that you are building and will come back when
    there is something for them to try.
 
