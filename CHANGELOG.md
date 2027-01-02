@@ -24,6 +24,12 @@ What changed in each version of buildhand, newest first. The README says
 - In the Claude desktop app, a session's name now starts with the repository's name on GitHub, such as
   "buildhand | 12: Debate a direction with a cofounder". A session that buildhand named before gets the new
   format the next time you continue a task in it. A name you chose yourself stays as it is.
+- Setup ends with two choices for the files it wrote: merge them now, on one yes, or review them first. It says that
+  nothing can be built until they are merged. In a brand-new project they become its first version on GitHub.
+- A build no longer starts without setup's files. It waits, and buildhand says why and offers to merge them. Your
+  other files are never taken.
+- In a project without tests, the automated test workflow that setup writes now passes, and says that there are no
+  tests yet, until the first ones are added.
 
 ## 0.3.0
 

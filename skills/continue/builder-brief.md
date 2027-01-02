@@ -77,6 +77,8 @@ and report `brief-unclear` with the one question. Do not guess at product behavi
   - The Brief has a section `### Project description`: follow [Putting a Brief's new wording
     in](../../reference/project-description.md#putting-a-briefs-new-wording-in), again each time you bring the
     base branch in.
+- If your change adds the project's first tests, and the automated test workflow has a step named `No tests yet`,
+  put the test command there instead.
 - Never add a dependency the Brief did not settle. Never commit a secret.
 
 ## 4. Test locally

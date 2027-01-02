@@ -21,6 +21,7 @@ person and what the stages are.
 | Write the starter files in the repository, and the project description once the person confirms it | Create a repository on GitHub |
 | Write a first automated test workflow | Connect the Atlassian connector |
 | Add `.buildhand/` to `.gitignore` | Change the Jira project: its statuses, work types, priorities or board |
+| Merge its own files into the project on GitHub, on one yes, as [Setup's files](../../reference/setup-files.md) says | |
 | Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
 | Create a project board, or add columns, priorities, a view and cards to one, on a yes (GitHub Issues only) | |
 | When a choice changes, update buildhand's own open tasks to match, on a yes: the stage and priority written on the ticket, labels, cards, and in Jira the status, priority and marker | |
@@ -37,14 +38,15 @@ carry the task marker, or the originals of moved tasks, and only to follow a cho
 to mark a bug or to correct the blocked mark. Give exact steps, wait, then check again. The only things setup adds to their
 GitHub account are the buildhand labels, an issue for each task that moves there and, if they choose a
 project board, either a new board or what their own board lacks (columns, priorities, a priority field, a
-view), with cards for their tasks. It adds them only after they say yes. The only things it takes away are
+view), with cards for their tasks. In the repository itself, it adds its own files. It adds all of these only
+after they say yes. The only things it takes away are
 its own: from open tasks, the stage and priority labels, the `## Priority` section, the old Jira marker
 and an old mark of a bug;
 from any task, a blocked mark that is out of date; and its cards on a board left behind, those of finished
 tasks included.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
-cover all the starter files together.
+cover all the starter files together. That yes is for writing them: merging them has [one of its own](#3-finish).
 
 ## 1. Check everything, then show the checklist
 
@@ -257,9 +259,11 @@ holds up the rest.
 [`starter/test-workflow.yml`](starter/test-workflow.yml) to the project's language and its
 test command, and explain in one sentence what it does: every proposed change is tested
 before it can be accepted. Change a workflow that already runs the tests only when the person
-changed the test command or the base branch and said yes to updating it. If the project has no tests at all, say so plainly and write the
-workflow anyway with the test command the project will use; the first task built will add
-the first tests.
+changed the test command or the base branch and said yes to updating it.
+If the project has no tests at all, or its test command is not known yet, say so plainly and write the workflow anyway. In place of the test command, give it one step
+named `No tests yet` that prints `No tests yet. The first change that adds tests puts the test command here.` and
+passes: a step that fails would keep setup's own files from being merged. The first task built will add the first
+tests. Keep the line `Written by buildhand's setup` at the top of the file.
 
 **7. Run and test commands.** Work them out from the project (its package file, its
 README, its build files). Try each one. Show what you found and ask the person to confirm,
@@ -392,9 +396,16 @@ Finish this way on every run, including when setup stops early or the person ask
    again, and the board's if there is one. If it is not, show no link and say what is
    still needed: a tracker still needs to be chosen, or the chosen one still needs a
    named step, such as switching issues on or adding the Atlassian connector.
-2. If files were written, offer to commit them on a branch and open a pull request, or to
-   leave them for the person to review first. Do not commit without a yes. **After a switch
-   or a move,**
+2. **See whether setup's files are merged,** as [Are they merged?](../../reference/setup-files.md#are-they-merged)
+   says, if any are in the folder. Do this on every run, also when this one wrote nothing. If any are not,
+   [make the offer](../../reference/setup-files.md#make-the-offer), with these two choices:
+   - **Merge them now** (recommended): on a yes, follow [Merge them](../../reference/setup-files.md#merge-them).
+     Then say that they are merged, or what stopped it.
+   - **Review them first:** change nothing. Say that **nothing can be built until these files are merged**, that
+     they can already file and brief tasks, and that buildhand will offer again before the first build.
+3. If this run changed files that are merged already, such as the settings, offer to commit those changes on a
+   branch and open a pull request, or to leave them for the person to review first. Do not commit without a yes.
+   **After a switch or a move,** whichever offer was made,
    say that the new settings and the open tasks now belong together: any other copy of the
    repository, and this one on a branch without the new settings, still looks for tasks the old
    way until the change is merged. Recommend merging it before filing or continuing a task
@@ -402,9 +413,9 @@ Finish this way on every run, including when setup stops early or the person ask
    **If the settings are the same as the committed ones after a move,** say that there is nothing to commit,
    and leave this advice out.
    If a switch or a move is unfinished, offer no commit: say that running setup again finishes it.
-3. Say what is still theirs to do, if anything, as a numbered list.
-4. When everything is done, or only the project description is not settled, tell them the two commands they will use:
-   `/buildhand:capture` to file a bug or an idea, and `/buildhand:continue <key>` to work on one.
+4. Say what is still theirs to do, if anything, as a numbered list. If setup's files are not merged, that is on it.
+5. When everything is done, or only the project description is not settled or setup's files are not merged,
+   tell them the two commands they will use: `/buildhand:capture` to file a bug or an idea, and `/buildhand:continue <key>` to work on one.
 
 ## Running setup again
 

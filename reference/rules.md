@@ -97,7 +97,8 @@ There are two gates, and only two, where you stop and wait for the person:
 Between the gates you keep going without asking, unless there is a blocker or an
 [outside change](#outside-changes) to ask about. A blocker is
 something only the person can resolve, such as a collaborator's comment that would change an approved
-Brief. State it plainly, record it on the ticket, and stop.
+Brief, or [setup's files](setup-files.md) that are not merged when a build is due. State it
+plainly, record it on the ticket, and stop.
 
 Each tracker shows a stage in its own way: a status in Jira (following the stage map in
 `docs/buildhand.md`), and in GitHub Issues a label or a column on a project board,
@@ -364,6 +365,10 @@ it still carries the task marker**. Do not change, continue or count it: the tas
   person's main checkout.
 - Merge only after the person's explicit acceptance in the current session, and only when
   every check on the pull request is green.
+- **One exception to the two rules above: setup's own files.** They belong to no task, so there is no Brief and no
+  acceptance for them. On one yes, [setup-files.md](setup-files.md) merges them, never with a failed check, and in
+  a brand-new project makes them the first version directly. It takes nothing else, and no build starts
+  without them.
 - Never commit a password, key, token or `.env` file.
 - Never write a file path or a line number into a task or a Brief: they go out of date.
 - Say what happened truthfully. If a step failed or was skipped, say so.

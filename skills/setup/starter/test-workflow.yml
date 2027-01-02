@@ -1,5 +1,7 @@
+# Written by buildhand's setup.
 # A starting point. Setup adapts the "Set up" and "Run the tests" steps to the
-# project's language and its test command before writing this file.
+# project's language and its test command before writing this file. It keeps the first
+# line and takes this explanation out.
 name: Tests
 
 on:
