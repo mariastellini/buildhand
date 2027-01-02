@@ -14,7 +14,8 @@ change instead, and then accepts the result.
 - `/buildhand:continue <key>` takes a task forward to the owner's next decision.
 - `/buildhand:setup` checks this repository's setup.
 
-Do not commit to the base branch directly for anything beyond a typo; capture a task.
+Do not commit to the base branch directly for anything beyond a typo; capture a task. The files that buildhand's
+setup wrote are the exception: buildhand merges them on the owner's one yes, without a task.
 
 ## Read these first
 

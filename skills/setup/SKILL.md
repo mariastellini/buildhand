@@ -65,7 +65,7 @@ the link to the tracker that `## Tracker` names now, as an exception to [Showing
 | 3 | The repository exists on GitHub | `gh repo view` |
 | 4 | A tracker is chosen and reachable | see step 4 below |
 | 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading. Both: how bugs are marked is recorded and still works, as in step 5c below, and what the blocked mark needs, as in point 1 of step 5d, is there, only reading |
-| 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
+| 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests. One with a step named `No test command yet` is marked "not testing yet" |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The project description is settled | no part is missing, as [Which one counts](../../reference/project-description.md#which-one-counts) says |
 | 9 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
@@ -117,6 +117,11 @@ handle their password or token.
 **3. The GitHub repository.** If there is none, explain in two sentences what it is for,
 then give the steps to create one on github.com (name, private or public, no starter
 files) and the two commands that connect this folder to it. Wait, then check again.
+
+**Then find the base branch,** unless `docs/buildhand.md` already records it. It goes into the settings and the
+automated test workflow, whenever they are written. It is the default branch on GitHub:
+`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`. If that prints nothing or `null`, the repository is empty:
+use the branch this folder is on (`git symbolic-ref --short HEAD`), or `main` if it is on none.
 
 **4. The tracker.** If `docs/buildhand.md` already names a tracker, use it. Otherwise ask
 where the person wants their tasks to live, and recommend one:
@@ -255,15 +260,18 @@ holds up the rest.
      `AND statusCategory = Done AND cf[<number in the field's id>] is not EMPTY`. Only flags with
      buildhand's note come off.
 
-**6. Automated tests.** If no workflow runs the tests, offer to write one. Adapt
+**6. Automated tests.** Do step 7 first: the test command goes in here. If no workflow runs the tests, offer to write
+one. Adapt
 [`starter/test-workflow.yml`](starter/test-workflow.yml) to the project's language and its
-test command, and explain in one sentence what it does: every proposed change is tested
+test command, put in the base branch, and explain in one sentence what it does: every proposed change is tested
 before it can be accepted. Change a workflow that already runs the tests only when the person
 changed the test command or the base branch and said yes to updating it.
-If the project has no tests at all, or its test command is not known yet, say so plainly and write the workflow anyway. In place of the test command, give it one step
-named `No tests yet` that prints `No tests yet. The first change that adds tests puts the test command here.` and
-passes: a step that fails would keep setup's own files from being merged. The first task built will add the first
-tests. Keep the line `Written by buildhand's setup` at the top of the file.
+Keep the line `Written by buildhand's setup` at the top of the file.
+
+**Only if the project has no tests, or step 7 finds no test command,** say so plainly and write the workflow anyway,
+with one step named `No test command yet` in place of the tests. It prints that nothing is tested yet, and
+passes: a step that fails would keep setup's own files from being merged. **Once a test command is known, put it
+there instead,** on a yes, in any later run.
 
 **7. Run and test commands.** Work them out from the project (its package file, its
 README, its build files). Try each one. Show what you found and ask the person to confirm,
@@ -414,8 +422,8 @@ Finish this way on every run, including when setup stops early or the person ask
    and leave this advice out.
    If a switch or a move is unfinished, offer no commit: say that running setup again finishes it.
 4. Say what is still theirs to do, if anything, as a numbered list. If setup's files are not merged, that is on it.
-5. When everything is done, or only the project description is not settled or setup's files are not merged,
-   tell them the two commands they will use: `/buildhand:capture` to file a bug or an idea, and `/buildhand:continue <key>` to work on one.
+5. When everything is done, or only the project description is not settled, nothing is tested yet or setup's files
+   are not merged, tell them the two commands they will use: `/buildhand:capture` to file a bug or an idea, and `/buildhand:continue <key>` to work on one.
 
 ## Running setup again
 

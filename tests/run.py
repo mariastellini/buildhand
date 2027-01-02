@@ -2536,9 +2536,44 @@ SETUP_FILES_SENTENCES = [
     ("the person's own edits in a shared file are left out", SETUP_FILES, FILES_MERGE,
      "Never copy `CLAUDE.md` or `.gitignore` whole when they hold anything of the person's:"),
     ("a project without checks is told so", SETUP_FILES, FILES_MERGE,
-     "If there is neither, the project has no automated checks: say so, and go on."),
+     "**If neither is true, the project has no automated checks for this:** say so, and go on with the merge."),
     ("checks that did not run are not a pass", SETUP_FILES, FILES_MERGE,
-     "If there is one, its checks did not run: that is not a pass."),
+     "If one is, its check did not run, which is not a pass."),
+    ("a workflow that runs only on a push does not count as a check", SETUP_FILES, FILES_MERGE, "One that runs only on a push does not apply."),
+    ("all checks have to pass", SETUP_FILES, FILES_WITH_BASE, "**All of them passed or were skipped:** go on."),
+    ("nothing is sent without a yes", SETUP_FILES, FILES_OFFER, "Without a yes, commit nothing and send nothing."),
+    ("the merge is confirmed on GitHub", SETUP_FILES, FILES_WITH_BASE, "Only if nothing is left are they merged."),
+    ("the first version is confirmed on GitHub", SETUP_FILES, FILES_BRAND_NEW, "Only if nothing is left are they merged."),
+    ("CLAUDE.md is merged only with buildhand's sections", SETUP_FILES, FILES_MERGED,
+     "**`CLAUDE.md`** is not merged if the one in the folder mentions `/buildhand:continue` and the one on the base branch does not, or is not there."),
+    (".gitignore is merged only with buildhand's line", SETUP_FILES, FILES_MERGED,
+     "**`.gitignore`** is not merged if the one in the folder has the line `.buildhand/` and the one on the base branch does not, or is not there."),
+    ("a branch with anything else in it is not merged", SETUP_FILES, "### Nothing else goes along",
+     "**The first may show only setup's files and additions, and the second no password, key or token.** If either shows anything else, do not send or merge this branch."),
+    ("the branch is checked before it is sent", SETUP_FILES, FILES_WITH_BASE,
+     "**Check that [nothing else goes along](#nothing-else-goes-along). Then send it,**"),
+    ("the branch is checked again before it is merged", SETUP_FILES, FILES_WITH_BASE,
+     "**Check again that [nothing else goes along](#nothing-else-goes-along). Then merge that pull request,**"),
+    ("a leftover with anything else in it is kept", SETUP_FILES, "### Look for an earlier attempt",
+     "Remove it only if this lists setup's files and nothing else. Otherwise leave it, and use another name:"),
+    ("the working copy has to be its own", SETUP_FILES, FILES_WITH_BASE,
+     "If it prints anything else, stop: a commit there would land in the person's folder."),
+    ("hooks are never skipped", SETUP_FILES, FILES_MERGE, "**Never skip a hook.**"),
+    ("a refused first version is tidied up first", SETUP_FILES, FILES_BRAND_NEW,
+     "[Tidy up](#tidy-up), start again at [Are they merged?](#are-they-merged), and make the offer again,"),
+    ("a working copy is removed only after its merge", SETUP_FILES, "### Tidy up",
+     "**The working copy and the branch,** only once its pull request is merged."),
+    ("files merged another way still bring the folder up to date", SETUP_FILES, FILES_MERGED,
+     "**If all of them are merged,** they may have been merged another way, or a session may have stopped straight after merging them."),
+    ("setup finds out the base branch", SETUP, FIX,
+     "It goes into the settings and the automated test workflow, whenever they are written."),
+    ("an empty repository gets the folder's branch", SETUP, FIX,
+     "If that prints nothing or `null`, the repository is empty: use the branch this folder is on (`git symbolic-ref --short HEAD`), or `main` if it is on none."),
+    ("the test command is known before the workflow is written", SETUP, FIX, "Do step 7 first: the test command goes in here."),
+    ("a workflow that tests nothing is replaced once a command is known", SETUP, FIX,
+     "**Once a test command is known, put it there instead,** on a yes, in any later run."),
+    ("a changed test command replaces the placeholder", CHOICES, "## 2. Go through every choice",
+     "If the automated test workflow runs the old test command, or has a step named `No test command yet`, say so and offer to put the new one there too."),
     ("a failed check stops the merge", SETUP_FILES, FILES_MERGE,
      "**One failed, or they are still running after fifteen minutes:** do not merge."),
     ("rules of the repository are not bypassed", SETUP_FILES, FILES_MERGE, "Never add `--admin`, `--auto` or `--delete-branch`."),
@@ -2546,9 +2581,11 @@ SETUP_FILES_SENTENCES = [
     ("a stopped merge says that builds wait", SETUP_FILES, FILES_STOPPED,
      "Say in plain words what happened, with the link to the pull request if there is one, and that **nothing can be built until the files are merged.**"),
     ("a project without tests can still merge setup's files", SETUP, FIX,
-     "In place of the test command, give it one step named `No tests yet` that prints `No tests yet. The first change that adds tests puts the test command here.` and passes: a step that fails would keep setup's own files from being merged."),
+     "It prints that nothing is tested yet, and passes: a step that fails would keep setup's own files from being merged."),
+    ("the placeholder is only for a project without tests or a command", SETUP, FIX,
+     "**Only if the project has no tests, or step 7 finds no test command,** say so plainly and write the workflow anyway,"),
     ("the first tests replace the placeholder", "skills/continue/builder-brief.md", "## 3. Build",
-     "If your change adds the project's first tests, and the automated test workflow has a step named `No tests yet`, put the test command there instead."),
+     "**If the automated test workflow has a step named `No test command yet`,** and you were given a test command or your change adds the first tests, put the command there instead."),
 ]
 
 
@@ -2574,6 +2611,17 @@ def check_setup_files():
     index = read("skills/setup/starter/project-index.md")
     for heading in re.findall(r"only the sections `(.+?)` and `(.+?)`", files)[0]:
         check(f"\n{heading}\n" in index, f"the project index has the section {heading}")
+    check('marked "not testing yet"' in section(read(SETUP), "## 1. Check everything, then show the checklist"),
+          "the checklist shows a workflow that tests nothing")
+    for path in ("first-decision.md", "project-index.md"):
+        check("merged on the owner's one yes" in " ".join(read(f"skills/setup/starter/{path}").split())
+              or "merges them on the owner's one yes" in " ".join(read(f"skills/setup/starter/{path}").split()),
+              f"the starter's {path} names the exception for setup's files")
+    check(read("docs/decisions/2027-01-01-work-is-carried-by-buildhand.md").count("2027-01-02-setups-files-are-merged-on-one-yes.md") == 1,
+          "the older decision names the one that replaces part of it")
+    merge = re.findall(r"^ *(gh pr merge .+)$", read(SETUP_FILES), re.M)
+    check(merge == ["gh pr merge <number> --repo <owner/name> --squash --match-head-commit <full id of the commit you sent>"],
+          "only the commit whose checks were seen is merged")
     line = "Written by buildhand's setup"
     check(line in files and read("skills/setup/starter/test-workflow.yml").startswith(f"# {line}"),
           "a workflow setup wrote can be told apart")
@@ -2585,19 +2633,24 @@ def check_setup_files():
 def check_setup_files_git_steps():
     """Carry out the git commands in the instructions, in throwaway repositories without a network."""
     text = read(SETUP_FILES)
-    merged, folder = section(text, FILES_MERGED), section(text, FILES_FOLDER)
-    listing, fetching, looking = code_blocks(merged, "bash")
-    adding, committing, sending = code_blocks(section(text, FILES_WITH_BASE), "bash")
-    first_commit, first_push = code_blocks(section(text, FILES_BRAND_NEW), "bash")
-    catching_up, comparing, following, starting = code_blocks(folder, "bash")
+
+    def blocks(heading):
+        return code_blocks(section(text, heading), "bash")
+
+    listing, fetching, looking = blocks(FILES_MERGED)
+    (unfinished,) = blocks(FILES_OFFER)
+    (leftovers,) = blocks("### Look for an earlier attempt")
+    (going_along,) = blocks("### Nothing else goes along")
+    adding, own_copy, committing, sending = blocks(FILES_WITH_BASE)
+    preparing, first_commit, first_push = blocks(FILES_BRAND_NEW)
+    (tidying,) = blocks("### Tidy up")
+    finding, catching_up, starting, following = blocks(FILES_FOLDER)
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     env.update({"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"})
-    for who in ("AUTHOR", "COMMITTER"):
-        env.update({f"GIT_{who}_NAME": "Test", f"GIT_{who}_EMAIL": "test@example.com"})
 
     def run(command, **values):
         for name, value in values.items():
-            command = command.replace(f"<{name.replace('_', ' ')}>", str(value))
+            command = command.replace(f"<{name}>", str(value))
         return subprocess.run(["sh", "-ec", command], env=env, capture_output=True, text=True)
 
     def out(command, **values):
@@ -2612,88 +2665,153 @@ def check_setup_files_git_steps():
             (folder / path).write_text(content, encoding="utf-8")
 
     def on_github(where, path):
-        return run('git -C "<github>" show "main:<path>"', github=where["github"], path=path).stdout
+        return run('git -C "<github>" show "main:<path>"', path=path, **where).stdout
 
-    def project(top, name):
-        root, github = top / name, top / f"{name}.git"
-        where = {"root": root, "base": "main", "copy": root / ".buildhand/work/setup-files", "github": github}
-        out('git init -q --bare "<github>"; git init -q "<root>"; git -C "<root>" symbolic-ref HEAD refs/heads/main;'
-            ' git -C "<root>" remote add origin "<github>"', **where)
+    def files_on_github(where):
+        return out('git -C "<github>" ls-tree -r --name-only main', **where).split()
+
+    def status(where):
+        return out('git -C "<root>" status --short --untracked-files=all', **where).split("\n")
+
+    who = 'git -C "<root>" config user.name Test; git -C "<root>" config user.email test@example.com;'
+
+    def project(name, files=None):
+        """A folder connected to an empty GitHub repository, with these files sent there if any are given."""
+        root = top / name
+        where = {"root": root, "base": "main", "name": "buildhand-setup-files", "github": top / f"{name}.git",
+                 "copy": root / ".buildhand/work/buildhand-setup-files", "paths": "docs/buildhand.md .gitignore"}
+        out('git init -q --bare "<github>"; git -C "<github>" symbolic-ref HEAD refs/heads/main; git init -q "<root>"; git -C "<root>" symbolic-ref HEAD refs/heads/main;'
+            + who + ' git -C "<root>" remote add origin "<github>"', **where)
+        if files:
+            write(root, files)
+            out('git -C "<root>" add .; git -C "<root>" commit -qm one; git -C "<root>" push -q origin main', **where)
         return where
 
-    def missing(where, path):
+    def missing(where, path="docs/buildhand.md"):
         out(fetching, **where)
-        return run(looking, path=path, **where).returncode != 0
+        return run(looking.replace("<path>", path), **where).returncode != 0
 
-    def merge_on_github(where):
-        """A squash merge, made in a separate clone as GitHub would."""
-        out('git clone -q -b main "<github>" "<root>-hub"; cd "<root>-hub";'
-            ' git merge -q --squash origin/buildhand-setup-files; git commit -qm "Set up buildhand"; git push -q origin main',
-            **where)
+    def someone_else(where, command):
+        """What happens on GitHub meanwhile, made in a clone of its own."""
+        hub = str(where["root"]) + "-hub"
+        shutil.rmtree(hub, ignore_errors=True)
+        out('git clone -q "<github>" "<root>"; git -C "<root>" symbolic-ref HEAD refs/heads/main;' + who
+            + ' cd "<root>"; ' + command + '; git push -q origin main', **{**where, "root": hub})
 
-    settings, paths = {"docs/buildhand.md": "settings\n"}, "docs/buildhand.md .gitignore"
+    def bring_up_to_date(where, has_commits=True):
+        merged = out(finding, **where)
+        out(catching_up if has_commits else starting, merged=merged, **where)
+        out(following, merged=merged, **where)
+
+    def prepare_first_version(where):
+        lines = preparing.strip().split("\n")
+        hooks, user, email = (out(line, **where) for line in lines[:3])
+        out("\n".join(lines[3:]), hooks=hooks, user=user, email=email, **where)
+        write(where["copy"], {**settings, ".gitignore": ".buildhand/\n"})
+
+    settings = {"docs/buildhand.md": "settings\n"}
+    squash = "git merge -q --squash origin/buildhand-setup-files; git commit -qm merged"
     with tempfile.TemporaryDirectory() as top:
         top = Path(top).resolve()
 
-        # A project with something merged, and the person's own unfinished work beside setup's files.
-        where = project(top, "existing")
+        # Something is merged already, and the person's own unfinished work is beside setup's files.
+        where = project("existing", {"app.txt": "app\n", ".gitignore": "*.log\n", "CLAUDE.md": "mine\n"})
         root, copy = where["root"], where["copy"]
-        write(root, {"app.txt": "app\n", ".gitignore": "*.log\n"})
-        out('git -C "<root>" add .; git -C "<root>" commit -qm one; git -C "<root>" push -q origin main', **where)
-        write(root, {**settings, ".gitignore": "*.log\nmine\n.buildhand/\n", "app.txt": "unfinished\n", "own.txt": "own\n"})
-        check("refs/heads/main" in out(listing, **where) and missing(where, "docs/buildhand.md"),
-              "uncommitted files count as not merged")
-        before = out('git -C "<root>" rev-parse origin/main', **where)
+        write(root, {**settings, ".gitignore": "*.log\nmine\n.buildhand/\n", "app.txt": "unfinished\n", "docs/own.txt": "own\n"})
+        check("refs/heads/main" in out(listing, **where) and missing(where), "uncommitted files count as not merged")
+        check("?? docs/own.txt" in out(unfinished, **where), "the person's own file in a new folder is found")
+        someone_else(where, "echo earlier > earlier.txt; git add .; git commit -qm earlier")
+        out(fetching, **where)
+        copy.mkdir(parents=True)
+        check(out(own_copy, **where) != str(copy), "a leftover folder is not taken for a working copy")
+        copy.rmdir()
         out(adding, **where)
-        write(copy, {**settings, ".gitignore": "*.log\n.buildhand/\n"})
-        out(committing, paths=paths, **where)
+        check(out(own_copy, **where) == str(copy), "the working copy is its own")
+        write(copy, {**settings, ".gitignore": "*.log\n.buildhand/\n", "CLAUDE.md": "mine\n/buildhand:continue\n"})
+        where["paths"] += " CLAUDE.md"
+        write(root, {"CLAUDE.md": "mine\nunfinished\n/buildhand:continue\n"})
+        out(committing, **where)
+        alongside = out(going_along, **where)
+        check("settings" in alongside and "unfinished" not in alongside, "what goes along can be read before it is sent")
         out(sending, **where)
-        merge_on_github(where)
-        check(not missing(where, "docs/buildhand.md"), "setup's files are found once they are merged")
+        someone_else(where, squash + "; echo later > later.txt; git add .; git commit -qm later")
+        check(not missing(where), "setup's files are found once they are merged")
         check(on_github(where, ".gitignore") == "*.log\n.buildhand/\n" and on_github(where, "app.txt") == "app\n"
-              and not on_github(where, "own.txt"), "none of the person's own work is merged")
-        out(catching_up, before=before, **where)
-        check(out(comparing, **where).split() == [".gitignore", "docs/buildhand.md"], "only setup's files are left to follow")
-        out(following, paths=paths, **where)
-        check(out('git -C "<root>" status --short', **where).split("\n") == [" M .gitignore", " M app.txt", "?? own.txt"],
+              and on_github(where, "CLAUDE.md") == "mine\n/buildhand:continue\n" and "docs/own.txt" not in files_on_github(where),
+              "none of the person's own work is merged")
+        bring_up_to_date(where)
+        check(status(where) == [" M .gitignore", " M CLAUDE.md", " M app.txt", "?? docs/own.txt"]
+              and (root / "earlier.txt").exists() and (root / "later.txt").exists(),
               "the folder is up to date, and only the person's own changes are left")
-        check((root / ".gitignore").read_text() == "*.log\nmine\n.buildhand/\n" and (root / "app.txt").read_text() == "unfinished\n",
-              "the person's own text is untouched")
+        check((root / "CLAUDE.md").read_text() == "mine\nunfinished\n/buildhand:continue\n"
+              and (root / "app.txt").read_text() == "unfinished\n", "the person's own text is untouched")
+        write(copy, {"unsaved.txt": "x\n"})
+        check(run(tidying, **where).returncode != 0 and (copy / "unsaved.txt").exists(),
+              "tidying up refuses a working copy with unsaved work")
+        (copy / "unsaved.txt").unlink()
+        before = status(where)
+        out(tidying, **where)
+        check(not copy.exists() and not out('git -C "<root>" branch --list "<name>"; git -C "<root>" ls-remote --heads origin "<name>"', **where)
+              and status(where) == before, "tidying up removes the working copy and its branch, and nothing else")
+
+        # An earlier attempt that carries other work, with a key in a commit that was undone later.
+        where = project("earlier", {"app.txt": "app\n"})
+        out(fetching + adding, **where)
+        write(where["copy"], {"key.txt": "secret-key\n"})
+        out('cd "<copy>"; git add .; git commit -qm key; git rm -q key.txt; echo changed > app.txt; git add .; git commit -qm undo', **where)
+        change, commits = (out(line, **where) for line in going_along.strip().split("\n"))
+        check("changed" in change, "other work on an earlier branch is seen")
+        check("secret-key" not in change and "secret-key" in commits, "a key in an older commit is seen")
 
         # Committed in the folder, but never sent to GitHub.
-        where = project(top, "unsent")
-        write(where["root"], {"app.txt": "app\n"})
-        out('git -C "<root>" add .; git -C "<root>" commit -qm one; git -C "<root>" push -q origin main', **where)
+        where = project("unsent", {"app.txt": "app\n"})
         write(where["root"], settings)
         out('git -C "<root>" add .; git -C "<root>" commit -qm two', **where)
-        check(missing(where, "docs/buildhand.md"), "files committed but not sent to GitHub count as not merged")
+        check(missing(where), "files committed but not sent to GitHub count as not merged")
 
-        # A brand-new project, with a file of the person's that is already staged.
-        where = project(top, "new")
+        # A brand-new project, with a staged file of the person's and a hook.
+        where = project("new")
         root, copy = where["root"], where["copy"]
         write(root, {**settings, ".gitignore": "mine\n.buildhand/\n", "own.txt": "own\n"})
         out('git -C "<root>" add own.txt', **where)
         check(out(listing, **where) == "" and run(fetching, **where).returncode != 0,
               "a brand-new project lists no branch, and has none to fetch")
-        write(copy, {**settings, ".gitignore": ".buildhand/\n"})
-        where["git_folder"], where["tree"], where["commit"] = root / ".git", "", ""
-        lines = first_commit.strip().split("\n")
-        where["git_folder"] = out(lines[0], **where)
-        out(lines[1], **where)
-        where["tree"] = out(lines[2], **where)
-        where["commit"] = out(lines[3], **where)
+        prepare_first_version(where)
+        check(out(own_copy, **where) == str(copy), "the first version is prepared apart from the person's repository")
+        hook = root / ".git/hooks/pre-commit"
+        write(root, {".git/hooks/pre-commit": "#!/bin/sh\nexit 1\n"})
+        hook.chmod(0o755)
+        check(run(first_commit, **where).returncode != 0, "the person's hook can stop the first version")
+        hook.unlink()
+        check(out(first_commit, **where).split() == [".gitignore", "docs/buildhand.md"], "the first version holds only setup's files")
+        where["address"] = where["github"]
         out(first_push, **where)
-        check(not missing(where, "docs/buildhand.md"), "setup's files become the first version")
-        check(out('git -C "<github>" ls-tree -r --name-only main', **where).split() == [".gitignore", "docs/buildhand.md"]
-              and on_github(where, ".gitignore") == ".buildhand/\n", "the first version holds only setup's files")
-        out(starting, paths=paths, **where)
-        check(out('git -C "<root>" status --short', **where).split("\n") == [" M .gitignore", "A  own.txt"],
-              "after the first version, the person's own files are as they were")
-        out(adding.replace("buildhand-setup-files", "a-build").replace("<copy>", "<root>/.buildhand/work/1"), **where)
+        check(not missing(where) and files_on_github(where) == [".gitignore", "docs/buildhand.md"]
+              and on_github(where, ".gitignore") == ".buildhand/\n", "setup's files become the first version")
+        bring_up_to_date(where, has_commits=False)
+        check(status(where) == [" M .gitignore", "A  own.txt"], "after the first version, the person's own files are as they were")
+        build = {**where, "name": "a-build", "copy": root / ".buildhand/work/1"}
+        out(adding, **build)
         check((root / ".buildhand/work/1/docs/buildhand.md").exists(), "a build then has buildhand's settings")
-        again = out('git -C "<root>" commit-tree <tree> -m other', **where)
-        check(run(first_push, **{**where, "commit": again}).returncode != 0,
-              "a second first version is refused")
+
+        # Someone sends a first version of their own just before.
+        where = project("refused")
+        copy = where["copy"]
+        write(where["root"], {**settings, ".gitignore": ".buildhand/\n"})
+        prepare_first_version(where)
+        out(first_commit, **where)
+        someone_else(where, "echo theirs > theirs.txt; git add .; git commit -qm theirs")
+        check(run(first_push, address=where["github"], **where).returncode != 0 and files_on_github(where) == ["theirs.txt"],
+              "a first version never replaces another")
+        out(fetching, **where)
+        check(run(adding, **{**where, "name": "another"}).returncode != 0, "the leftover would stop the next attempt")
+        check(sorted(out(leftovers, **where).split("\n")) == [str(copy / ".gitignore"), str(copy / "docs/buildhand.md")],
+              "a leftover shows only setup's files")
+        write(copy, {"docs/own.txt": "own\n"})
+        check(str(copy / "docs/own.txt") in out(leftovers, **where), "anything else in a leftover is seen")
+        shutil.rmtree(copy)
+        out(adding, **where)
+        check(out(own_copy, **where) == str(copy), "once it is gone, the next attempt gets a working copy of its own")
 
 
 def check_every_skill_is_listed():

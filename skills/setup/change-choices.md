@@ -122,7 +122,8 @@ Notes on single choices:
   **Refuse a work type as the new marker while an open parent is an Epic:** that parent could not carry it.
   Name the parents, and say that a label works now, or a work type once they are closed.
 - **Run and test commands.** Try a new command before recording it, and say what happened. If
-  the automated test workflow runs the old test command, say so and offer to update it too.
+  the automated test workflow runs the old test command, or has a step named `No test command yet`, say so and
+  offer to put the new one there too.
 - **The base branch.** Check that the new one exists on GitHub. If the automated test workflow
   names the old one, say so and offer to update it too. Pull requests already open still aim
   at the old one: name any that belong to a task.

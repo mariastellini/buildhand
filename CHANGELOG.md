@@ -28,8 +28,9 @@ What changed in each version of buildhand, newest first. The README says
   nothing can be built until they are merged. In a brand-new project they become its first version on GitHub.
 - A build no longer starts without setup's files. It waits, and buildhand says why and offers to merge them. Your
   other files are never taken.
-- In a project without tests, the automated test workflow that setup writes now passes, and says that there are no
-  tests yet, until the first ones are added.
+- In a project without a test command, the automated test workflow that setup writes now passes, and says that nothing
+  is tested yet. The command goes in as soon as one is known.
+- Setup finds out the project's base branch instead of assuming `main`.
 
 ## 0.3.0
 

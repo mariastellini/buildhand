@@ -28,6 +28,7 @@ so there is no Brief to approve and no result to accept. The owner agreed to eac
 
 - There is one merge without an acceptance, and in a brand-new project one version without a pull request.
 - Failed checks and the repository's own rules still stop the merge, and then builds wait.
-- Because a failed check would hold up every build, the test workflow setup writes passes while a project has no
-  tests.
+- Because a failed check would hold up every build, the test workflow setup writes passes while there is no test
+  command. The command goes in as soon as one is known.
+- A project with no automated checks for this pull request is merged without one, and the owner is told.
 - Settings changed after the files are merged are not covered.
