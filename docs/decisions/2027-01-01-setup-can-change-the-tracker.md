@@ -3,16 +3,14 @@
 - **Date:** 2027-01-01
 - **Standing:** in force
 - **Replaces:** the part of 2027-01-01-setup-can-change-any-choice-but-the-tracker.md that says where
-  tasks are kept cannot be changed. What it says about leaving finished and dropped tasks as they are now
-  holds only for a switch, which changes how tasks are shown or found in the same place. The rest stands.
+  tasks are kept cannot be changed. The rest stands.
 
 ## What we decided
 
-Running setup again can move a project's tasks from GitHub Issues to Jira, from Jira to GitHub Issues,
-or from one Jira project to another. Every open task gets a new ticket there, and finished and dropped
-ones come along if the person wants. Each original of an open task is closed, and every original links to
-the new ticket. If the old tracker cannot be reached, the person can switch to the new one without the old
-tasks.
+Running setup again can move a project's tasks from GitHub Issues to Jira, from Jira to GitHub Issues, or
+from one Jira project to another. Every open task gets a new ticket there, and its original is closed with a
+link to it. Finished and dropped tasks stay where they are, unchanged. If the old tracker cannot be reached,
+the person can switch to the new one without the old tasks.
 
 ## Why
 
@@ -23,6 +21,8 @@ about a task is on its ticket, so it can be written on a new one and carried on 
 
 - **Keeping two trackers in step:** they would disagree sooner or later, and a task has to be in one
   place.
+- **Bringing finished and dropped tasks along:** many new tickets for work nobody is doing. Their history
+  stays in the old tracker, and setup says so before the move.
 - **Leaving the originals open:** the same task would seem to be waiting in two places.
 - **Copying comments:** they would appear under the wrong person's name. Those that matter are added to the
   description, and the rest are one click away.
@@ -37,4 +37,5 @@ about a task is on its ticket, so it can be written on a new one and carried on 
   again and finishes it, no task can be filed or continued.
 - On GitHub the task marker can be a label other than `buildhand`, when the repository already holds
   another project's tasks.
+- If the old tracker is shut down, the history of finished and dropped tasks goes with it.
 - Copying Jira tasks to a public repository needs a separate, clear yes, because anyone can read them.

@@ -59,7 +59,8 @@ The builder ends with exactly one of these.
 | `already-merged <link>` | The pull request was merged outside buildhand | Go to the close-out steps in [acceptance.md](acceptance.md). |
 
 If the builder stops responding or fails outright, start a fresh one once with the same
-brief plus "an earlier attempt stopped; reuse any branch or pull request it left". A second
+brief, the names in `## Change` included, plus "an earlier attempt stopped; carry on from what it left on
+this task's branch". A second
 failure is a blocker.
 
 ## Blockers

@@ -15,10 +15,11 @@ These rules hold throughout:
 - **Nothing is changed before the person says yes** to the list in section 3: no file, no ticket, no
   label, no board.
 - **Nothing in the old place is changed until every new ticket has been checked** and the settings
-  name the new place. The one exception is closing a ticket already marked Done or Dropped, when the
+  name the new place. The one exception is closing an open ticket already marked Done or Dropped, when the
   person agreed to that.
-- **Only this project's tasks move.** On GitHub, an issue a stranger opened is never read, moved or
-  closed, whatever its label: say how many there are. Another project's tasks are never touched.
+- **Only this project's open tasks move.** Finished and dropped ones stay as they are: no new ticket, no
+  link, no edit. On GitHub, an issue a stranger opened is never read, moved or closed, whatever its label:
+  say how many there are. Another project's tasks are never touched.
 - **A move that has started is finished before anything else.** Until then no task can be filed or
   continued.
 - **Use the operations in [`../../reference/tracker.md`](../../reference/tracker.md) for both
@@ -75,22 +76,18 @@ This only reads. Take the old place's settings from `## Tracker` in `docs/buildh
 1. **The open tasks.** List them with Search. **Every one of them moves:** if the person wants to
    leave one out, explain that it can be dropped before the move or after it. On GitHub, if the
    lookup of an author **fails**, stop here and say so: a task left out by mistake would be lost.
-2. **The finished and dropped ones.** List them too, and count them. **Ask whether they come along.**
-   Ask this in every move, whatever was answered before:
-   - **Bring them:** each gets a ticket in the new place, already finished or dropped there.
-   - **Leave them behind:** they stay where they are, unchanged.
+2. **The finished and dropped ones** stay. Count them, and do not offer to bring them.
 3. **Tickets whose state and stage disagree.** For an open one marked Done or Dropped, offer to finish
-   closing it, as in section 3 of [`change-choices.md`](change-choices.md); then it counts as finished
-   or dropped. If they decline, it stays behind. For a closed one in an open stage, ask whether the work
-   goes on: if so it moves as an open task, and if not it counts as dropped.
+   closing it, as in section 3 of [`change-choices.md`](change-choices.md). Either way it stays. For a
+   closed one in an open stage, ask whether the work goes on: if so it moves as an open task, and if not
+   it stays as it is, and counts as finished.
 4. **Each one's stage and priority,** worked out as in section 3 of
    [`change-choices.md`](change-choices.md). In Jira, always ask when one Jira priority could mean two
-   of buildhand's. For a finished or dropped task, do not ask: if the priority cannot be told, leave it
-   out.
-5. **What each one waits on.** From `## Blocked by` on GitHub; in Jira, from the links of type `Blocks`
-   and from `## Blocked by` if there is one. Keep every blocker that is moving too. Of the others, leave out
-   those that are finished or dropped, and write down the rest by their full link: they stay where they
-   are. On GitHub, the rule under Link in
+   of buildhand's.
+5. **What each one waits for,** as the old place's file says, full links under `## Blocked by` included.
+   Leave out what is finished: a task that is Done or Dropped no longer blocks, even if its ticket is still
+   open. Write down a task that is moving too by its key, and anything else by its full link: it stays where
+   it is. On GitHub, the rule under Link in
    [`../../reference/tracker-github.md`](../../reference/tracker-github.md) says whether a closed issue
    still blocks: one that a stranger opened and closed themselves does.
 6. **Comments that count and are not yet in the description.** Read every comment that counts, not only
@@ -104,37 +101,51 @@ This only reads. Take the old place's settings from `## Tracker` in `docs/buildh
    is a **Branch** line, keep it. If not, take the branch of the pull request from
    `gh api "repos/<owner/name>/pulls/<number>" --jq .head.ref`. With no pull request either, look on this
    computer and in the repository for a branch that starts with the task's key in lower case, without
-   `#`, and a hyphen, such as `12-`.
+   `#`, and a hyphen, such as `12-`. Use it only if no pull request from it is refused, as
+   [Branches](../../reference/github-authors.md#branches) says.
 8. **What cannot come along.** Attachments and pictures kept in Jira stay on the original. In Jira, so do
    links other than `Blocks`. A tracker can also limit a description's length: Jira takes at most
    32,767 characters, GitHub 65,536. If a text is too long, ask the person what to leave out, never
    the Brief: the full text stays on the original.
+9. **The ways through Jira's statuses.** A project may not allow every change of status. Changing one
+   follows "Move" in [`../../reference/tracker-jira.md`](../../reference/tracker-jira.md). Find out now,
+   only by reading, as much as you can:
+   - **If the tasks go to Jira:** whether a new ticket can reach the status of each stage in use. Look at
+     the changes offered on tickets that are already there, in the status a new ticket starts in and in
+     those on the way.
+   - **If they leave a Jira project:** whether each original can reach the status for Dropped, or else the
+     one for Done. Look at the changes offered on it now.
+
+   If a new ticket has no way to a stage's status, have the person choose another status for that stage,
+   within the limits in section 1, or change the project themselves, before going on. If an original has no
+   way, say in section 3 that it will stay open unless the person changes that. If you cannot see the whole
+   way, say that there too.
 
 ## 3. Say what will move, and get one yes
 
 **First, if the tasks go from Jira to GitHub, find out who can read the repository:**
-`gh repo view <owner/name> --json visibility --jq .visibility`. If it says `PUBLIC`, or the lookup
-fails, **warn before anything else.** Say that anyone will be able to read these tasks: their titles,
-descriptions, priorities, the comments added to them, and the address of the Jira site in the link to
-each original. **List the title of every task that would be copied,** finished and dropped ones
-included if they come along. Then ask whether to go ahead, and **wait for a clear yes to this
-question.** Without one, change nothing anywhere, and offer to keep the tasks where they are. If it
-says `INTERNAL`, say that everyone in the organisation will be able to read them.
+`gh repo view <owner/name> --json visibility --jq .visibility`. If it says `PUBLIC`, or the lookup fails, **warn before
+anything else.** Say that anyone will be able to read these tasks: their titles, descriptions with any names
+in them, priorities, the comments added to them, and the address of the Jira site in the link to each
+original. **List the title of every task that would be copied.** Then ask whether to go ahead, and **wait
+for a clear yes to this question.** Without one, change nothing anywhere, and offer to keep the tasks where
+they are. If it says `INTERNAL`, say that everyone in the organisation will be able to read them.
 
 Then show one list of everything that will change, and **wait for a yes:**
 
 - from where to where;
-- every open task, with its key, title and stage, and how many finished and dropped ones come along or
-  stay behind;
+- every task that moves, with its key, title and stage;
+- **how many finished and dropped tasks stay,** unchanged, and that their history stays only in the old
+  tracker: if that is ever shut down, it is gone;
 - that each gets a new key, and keeps its title, description, stage, priority and the tasks it waits on;
 - that comments stay on the original, and how many will be added to descriptions first;
-- what stays behind, from point 8 above, and any task that waits on a ticket that does not move;
+- what stays behind, from point 8 above, any task that waits on a ticket that does not move, and any change
+  of status in Jira that could not be checked;
 - what will be added in the new place: labels, or a board and its parts;
 - this project's tasks that are already there, and how open ones will be shown;
 - the pull requests that get a note with the new key;
-- that each original of an open task is closed with a link to its new ticket and loses buildhand's
-  marker, while those of finished and dropped tasks only get the link. If the originals are on a public
-  repository, add that the links show the address of the Jira site to anyone;
+- that each original is closed with a link to its new ticket and loses buildhand's marker. If the originals
+  are on a public repository, add that the links show the address of the Jira site to anyone;
 - for a board left behind, what happens to it, asked as in section 2 of
   [`change-choices.md`](change-choices.md);
 - the settings that change, with any other choices changed in this run;
@@ -177,7 +188,6 @@ task can be filed or continued. Run `/buildhand:setup` again to finish.
 | From | <tracker, and repository or Jira project> |
 | To | <tracker, and repository or Jira project> |
 | Old tasks | `move`, `leave behind` or `call off` |
-| Finished and dropped tasks | `come` or `stay` |
 | Tasks already in the new place | `none`, `another project's`, or `join:` and their keys |
 | Public copy agreed | `yes` or `not needed` |
 | Required Jira fields | <field = value, or `none`> |
@@ -222,7 +232,8 @@ task can be filed or continued. Run `/buildhand:setup` again to finish.
 If the record says `join:`, show every open task already in the new place the way just settled: if its
 stage or priority is not written where the new place keeps it, work it out as in section 3 of
 [`change-choices.md`](change-choices.md), then give it its label, card, status and priority. Change
-nothing else on it. With `another project's`, touch none of the tickets already there.
+nothing else on it. If Jira does not let one reach its status, leave it and name it at the end. With
+`another project's`, touch none of the tickets already there.
 
 ### Step 3. Make a ticket for every task
 
@@ -243,7 +254,11 @@ each:
    - `## Blocked by`: leave it out. Step 4 writes what the task waits on.
    - **Comments** that count and are not yet reflected: add each as one line under
      `## Briefing notes`, in a list headed **Comments from before the move:**, with who wrote it, what it
-     says in full or faithfully shortened, and its link. In a public repository, leave out the writer's name.
+     says in full or faithfully shortened, and its link.
+   - **Names, if Public copy agreed is `yes`:** leave the writer's name out of those lines. Also take it
+     off every other line under `## Briefing notes` that reports a comment, such as one from an earlier move,
+     in that list or under **Settled**. If you are not sure whether a name there is a writer's, take it
+     off. Change no other section for this.
    - `## Change`: if the task has no branch, as point 7 of section 2 says, take out any **Branch** and
      **Working copy** lines. If it has one, add these two lines, unless they are there already:
 
@@ -252,17 +267,18 @@ each:
      Working copy: `<the old key, in the form used for the folder, such as 12>`
      ```
 
-   - Going from GitHub to Jira, write a `#` number that is not in the record, such as a pull request,
-     as its full link.
-   - `## Moved from`, at the end, with the full link to the original and nothing else. It replaces an
-     earlier one. Never copy a `## Moved to` section.
+   - **References to what stays,** such as a finished task or, going to Jira, a pull request: write the full
+     link instead, by the rule in [Changing a reference](#changing-a-reference).
+   - `## Moved from`, at the end: a list of links, one on each line, and nothing else. **The first is the
+     original.** After it come the links the original has under its own `## Moved from`, in the same order, so
+     that every earlier key can still be found. Never copy a `## Moved to` section.
 4. **Write `creating`** in the row's **New ticket**, and save.
 5. **Create the ticket** in the new place with Create: the same title, this description, the
    marker and the priority, plus the **Required Jira fields**. The link under `## Moved from` has to be
    there from the start. Send it once.
 6. **Write the new key in the row at once,** before anything else.
-7. **Show its stage** with Move, without rewriting `## Stage`. For a finished or dropped task, this
-   closes the new ticket.
+7. **Show its stage** with Move, without rewriting `## Stage`. If that is refused, or there is no way to
+   the status, go on with the next row: step 5 comes back to it.
 
 If Create is refused, nothing was made: put `-` back. If the reason is one that trying again will not
 change, follow [If the move cannot go on](#if-the-move-cannot-go-on).
@@ -271,27 +287,41 @@ change, follow [If the move cannot go on](#if-the-move-cannot-go-on).
 
 List every ticket in the new place that carries the new marker, open and closed, with its description (on
 GitHub, only those of the owner and collaborators). Do not limit the list by date. The one you want has
-exactly the original's link under `## Moved from`, is not an original itself, and its key is in no other row and not among **Tasks already in the new place**.
+exactly the original's link as the first under `## Moved from`, is not an original itself, and its key is in
+no other row and not among **Tasks already in the new place**.
 
 - **One:** write its key in the row, and go on from point 7.
 - **None:** wait a minute and look once more, because a new ticket can take a moment to be listed. If
   there is still none, it was not made: carry on from point 2.
 - **More than one:** write down the oldest. Step 5 deals with the others.
 
+#### Changing a reference
+
+What the person approved must keep its meaning, so change a key or a number in a task's text only if **both**
+are true:
+
+- **The words around it clearly make it a task, an issue or a pull request,** such as "waits for #12" or "see
+  SHOP-12". An order number such as `#1042`, a version or a heading is not one.
+- **It is in the record, or a lookup in the old place finds it.** On GitHub, look up only its author and link,
+  as [Who opened an issue](../../reference/github-authors.md#who-opened-an-issue) does; that also finds pull
+  requests.
+
+**If in any doubt, leave the text as it is.** Match whole keys only: `SHOP-1` is not part of `SHOP-12`. Change
+nothing inside another link, and nothing under `## Moved from`, in branch names or in working copies.
+
 ### Step 4. Set the links
 
 Only now does every task have a new key. For each row:
 
-1. **What it waits on.** For each old key in **Waits on**, use Link with the two new keys. For a key
-   left behind whose row says Done or Dropped, do nothing. For any other key left behind, or a full link, add
-   `- <full link>` under `## Blocked by`. Only between two projects on the same Jira site, and never with
-   `leave behind`, link the new ticket to that ticket instead; if Jira refuses, add the full link after all.
-   Skip what is already there.
-2. **Keys in the text.** In the description, replace the key or the link of every original in the record
-   with the new ticket's. Match whole keys only: `SHOP-1` is not part of `SHOP-12`. Leave the key of a row
-   left behind, `## Moved from`, branch names, working copies, and links to pull requests and comments as they are. If the two Jira
-   projects have the same key, on two sites, write the new tickets' full links, and change no key that
-   is inside a link.
+1. **What it waits for.** For each old key in **Waits on** whose row has a new key, use Link with the two new
+   keys, and for a full link to a task that is already in the new place, use Link with its key. For any other
+   full link, or a key left behind, add `- <full link>` under `## Blocked by`: never link to a ticket in the
+   old place. The tasks already had these links, so ask nothing about them. Skip what is already there.
+2. **Keys in the text.** Replace each reference to an original, its key or its full link, with the new
+   ticket's key, by the rule in [Changing a reference](#changing-a-reference). For a row left behind, write
+   the original's full link. **An agreed split under Settled** names the parts already made, and the tasks
+   whose links change: replace every one of those keys, so that no part is made twice. If the two Jira
+   projects have the same key, on two sites, write the new ticket's full link instead of its key.
 
 ### Step 5. Check every new ticket
 
@@ -299,13 +329,13 @@ Read each new ticket again, and its original with all its comments that count. (
 with the record alone.) Compare:
 
 - the title, and every section of the description apart from the changes in steps 3 and 4. The
-  formatting may differ between trackers; the words may not;
+  formatting may differ between trackers; the words may not, above all in an approved Brief;
 - the comments. Add any that is not reflected in the new ticket yet, such as one written since it was made,
   as in step 3;
 - the stage, in `## Stage` and as the new place shows it, and the priority;
 - everything it waits on, in either form step 4 allows: a link between the tickets, or the full link under
   `## Blocked by`. Then the link under `## Moved from`;
-- the marker, and that the ticket is open or closed as its stage says.
+- the marker, and that the ticket is open.
 
 Put right what is not. Then check the whole:
 
@@ -319,7 +349,14 @@ Put right what is not. Then check the whole:
   for it and do steps 3 to 5 for it. On a no, add a row that says `left behind`, and name it at the end.
 
 **Never go on while a task has no new ticket, or has one that does not match.** If one cannot be made
-right, stop, say which and why, and leave the record in place.
+right, stop, say which and why, and leave the record in place. Running setup again comes back here.
+
+**If Jira does not let a ticket reach the status of its stage,** name the change that is missing, and offer to:
+
+- wait while the person allows that change in the project;
+- choose another status for that stage, within the limits in section 1. Write it under **New place**, then do
+  this step again for every ticket;
+- follow [If the move cannot go on](#if-the-move-cannot-go-on).
 
 ### Step 6. Change the settings
 
@@ -327,9 +364,9 @@ In one save, replace everything under `## Tracker` in `docs/buildhand.md`, up to
 with what is under **New place**, adding the starter's `###` and `####` headings back, and write 7 as the
 next step. Keep the record. From now on the new tickets are the tasks.
 
-### Step 7. Note the pull requests
+### Step 7. Note the new keys
 
-For each open task with a pull request in `## Change`,
+For each task with a pull request in `## Change`,
 [check whose it is](../../reference/github-authors.md#pull-requests). If it may not be used, leave it
 alone: continue refuses it later. Otherwise list its [comments](../../reference/github-authors.md#comments),
 and unless a trusted one says so already, post this, with the new key and no link:
@@ -339,6 +376,10 @@ gh pr comment <number> --repo <owner/name> --body "[buildhand] This change now b
 ```
 
 Change nothing else on the pull request, its branch or its title.
+
+If the record says `join:`, look at what each open task that was already in the new place waits for. Where that
+is an original in the record, use Link with the new key, then Unlink for the original. Do not ask: it is the
+same task.
 
 ### Step 8. Close the originals
 
@@ -354,13 +395,12 @@ gone. On GitHub, if it is no longer a trusted person's issue, leave it, write `l
    changed since step 5, as in step 3. If a lookup fails, stop and say so.
 2. Add `## Moved to` at the end of its description, with the full link to the new ticket. Change nothing
    else in the text.
-3. **For a finished or dropped task, go to point 6:** it is already closed, and only gets the link.
-4. **Close it.** On GitHub, take off the stage and priority labels it carries, then
-   `gh issue close <number> --reason "not planned"`. In Jira, move it to the status the old stage map
-   gives for Dropped, without adding a label.
-5. **Take the marker off, last.** On GitHub, and in Jira when it is a label, remove that label and no
+3. **Close it,** unless it is closed already. On GitHub, take off the stage and priority labels it carries,
+   then `gh issue close <number> --reason "not planned"`. In Jira, move it to the status the old stage map
+   gives for Dropped, without adding a label. If there is no way to that one, use the status for Done.
+4. **Take the marker off, last.** On GitHub, and in Jira when it is a label, remove that label and no
    other. When it is a Jira work type, change the ticket to the project's ordinary task work type.
-6. Read it back, and write `yes` under **Original closed**.
+5. Read it back, and write `yes` under **Original closed**.
 
 If one cannot be changed or closed, follow [If the move cannot go on](#if-the-move-cannot-go-on).
 
@@ -369,12 +409,13 @@ If one cannot be changed or closed, follow [If the move cannot go on](#if-the-mo
 Check that `## Tracker` describes only the new place and, unless **Old tasks** says `leave behind`, that no
 row with a new key has `-` under **Original closed**.
 
-Tell the person how many tasks moved, each open task's old and new key, the link to the new tracker, and
-what stayed behind. **List the originals that are still open,** by key and with their new tickets if they
-have one, so that the person can close them. Say that `/buildhand:continue <new key>` carries on with a task.
+Tell the person how many tasks moved, each one's old and new key, the link to the new tracker, and what
+stayed behind, with the number of finished and dropped tasks. **List the originals that are still open,** by
+key and with their new tickets if they have one, so that the person can close them. Say that
+`/buildhand:continue <new key>` carries on with a task.
 
-Then, last of all, remove the whole `## Unfinished switch` section, and go back to setup, whose
-[Finish](SKILL.md#3-finish) says what to do with the changed settings.
+Then, last of all, remove the whole `## Unfinished switch` section, and go to
+[After a move](SKILL.md#after-a-move), which says what comes next.
 
 ## 5. Finish a move that stopped
 
@@ -428,9 +469,37 @@ that is refused. Say what happened, and that every task is safe. Offer to put th
 setup again. If that is not possible:
 
 - **If Next step is 6 or lower,** offer to call the move off. Nothing in the old place has changed.
-- **If it is higher,** the new tickets are the tasks, and the move cannot be called off. For originals that
-  cannot be changed or closed, offer to finish without them. On a yes, write `left open` under **Original
-  closed** in their rows, and carry on with the rest.
+- **If it is higher and the new place cannot be reached,** follow
+  [When the new place is gone](#when-the-new-place-is-gone).
+- **If it is higher and the new place can be reached,** the new tickets are the tasks, and the move cannot
+  be called off. For originals that cannot be changed or closed, offer to finish without them. On a yes,
+  write `left open` under **Original closed** in their rows, and carry on with the rest.
+
+### When the new place is gone
+
+This is for a new place that cannot be reached any more after the settings name it. Say why it cannot be
+reached, and **always offer to try again first,** now or by running setup again later. Until then no task can be
+filed or continued. **Only if the person says that it is gone for good,** or that they cannot get back into it,
+offer to give up the move. Name:
+
+- the originals that are **still open,** those without `yes` under **Original closed**: if the person goes back
+  to the old place, these are the tasks again;
+- the originals **already closed,** with their new keys: the work on those has to be filed again, and the text
+  from before the move is still on the original;
+- **the task marker** in **Old place**, to choose again on going back there, so that the open ones are found.
+
+Say that whatever was written only in the new place is lost. **On a clear yes to exactly this:**
+
+1. For each of the originals named as still open, undo what a stop may have left half done: take out its
+   `## Moved to` section, put the marker back, open it again, and show the stage and priority in the record,
+   each only if needed. Skip this with `leave behind`. If the old place cannot be changed now, say which
+   originals the person has to look at themselves.
+2. Remove the whole `## Unfinished switch` section.
+3. The recorded tracker is now one that cannot be reached: offer to
+   [switch without the old tasks](#when-the-old-tracker-cannot-be-reached), to the old place or another one.
+   Running setup again offers the same.
+
+Without that yes, change nothing and keep the record.
 
 ### Calling the move off
 
@@ -460,4 +529,5 @@ Otherwise:
 4. Leave alone the labels, the board and the tasks that were already there. Name the tickets that are still
    open, so that the person can close them. Last of all, remove the whole `## Unfinished switch` section.
 
-The old tasks carry on as before, and the person can choose another place.
+The old tasks carry on as before, and the person can choose another place. Go to
+[After a move](SKILL.md#after-a-move).

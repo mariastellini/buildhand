@@ -118,6 +118,16 @@ Working copy: `<the same name>`
 Fetch first, then choose a name that no branch has, on this computer or in the repository, and no folder in
 `.buildhand/work/`: add a number until that is so. The branch is made when building starts.
 
+### Branches
+
+Before using a branch found only by its name, look for pull requests from it, open and closed:
+
+```
+gh api "repos/<owner/name>/pulls?state=all&head=<owner>:<branch>" --jq '.[].number'
+```
+
+Check each one as above. If one is refused, do not use the branch: choose a new name, as above.
+
 ## The visible text of a stranger's issue
 
 Use this only when the person wants to file a stranger's idea as their own task, or asks the cofounder

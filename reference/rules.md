@@ -89,7 +89,7 @@ There are two gates, and only two, where you stop and wait for the person:
 - **The Brief gate**, between Briefing and Ready to build.
 - **The Acceptance gate**, between Ready to accept and Done.
 
-Between the gates you keep going without asking, unless you are blocked. A blocker is
+Between the gates you keep going without asking, unless there is a blocker. A blocker is
 something only the person can resolve, such as a collaborator's comment that would change an approved
 Brief. State it plainly, record it on the ticket, and stop.
 
@@ -116,8 +116,9 @@ heading. A section appears once it has content.
 | `## Brief` | The approved Brief |
 | `## Change` | The pull request link, and any later ones. When the task has moved, or a pull request was refused, also the branch and the working copy to use |
 | `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date |
-| `## Moved from` | Only after a move: the link to the original |
+| `## Moved from` | Only after a move: a list of links, first the original, then the tickets the task had before that |
 | `## Moved to` | Only on an original: the link to the task's new ticket |
+| `## Blocked by` | What this one waits for. Only where the tracker's file asks for it, or for a ticket that stayed behind in a move |
 
 To change a section: read the whole description, change only that section, and write the
 whole description back. Never drop a section you did not mean to touch.
@@ -154,16 +155,74 @@ Every task has one, set at capture.
 
 The tracker's file says how a priority is stored.
 
-## Blocked tasks
+## Dependencies
 
-A task that waits on another carries a "is blocked by" link to it. A task with a blocker
-that is not Done or Dropped does not go past Ready to build: name the blocker and stop.
-There is no override. The one thing that can be taken off the list, on the person's yes, is an issue
-that is closed but still blocks because of who closed it, as the GitHub tracker's file describes.
+A **dependency** means that one task cannot be built until another task or ticket is finished. A
+task is finished when it is Done or Dropped. The dependency is recorded as a link, "A blocks B", and
+B waits for A. Deciding the order of the work stays with the person: never reorder tasks or change a
+priority because of a link.
 
-After a move, `## Blocked by` can hold a full link to a ticket that stayed in the old place. It blocks like any other. Look up whether it is finished, without reading the rest of it; for a
-GitHub issue, the rule under Link in [tracker-github.md](tracker-github.md) decides. If you
-cannot, ask the person, and take the line out on their word that it is finished.
+A **blocked task** waits for at least one unfinished task or ticket. It can go through Briefing, but
+not past Ready to build: name what it waits for and stop. **There is no override.** Say so if the
+person asks to build it anyway, and never suggest removing a link as a way around it. The one link
+you may offer to remove is to an issue that is closed but still blocks because of who closed it, as
+the GitHub tracker's file describes.
+
+A linked ticket that is not a buildhand task blocks too. The tracker's file says when it counts as
+finished. Name it, and say that it is not a buildhand task. Never change, move or comment on it, and
+never create a link to one.
+
+### Adding a link
+
+Add a link only after the person says yes to it. Before asking, check that it makes no loop: start
+from A and follow what each unfinished task or ticket waits for. If that leads to B, or A and B are
+the same task, the link would make tasks wait on each other. When several links are proposed
+together, check each with the others counted as added.
+
+A move only carries over links that are already there, so setup does not ask about each one.
+
+### Loops
+
+If a new link would make a loop, **refuse it**. Show the loop, such as "#3 waits for #5, and #5
+would wait for #3", and ask which link is wrong. If it is one that already exists, remove it, and
+then add the new one if the person still wants it.
+
+Someone can also make a loop by hand. Whenever you find a task blocked, follow what it waits for. If
+that leads back to a task already passed, show the loop and ask which link is wrong in the same way.
+Until it is removed, none of those tasks can be built.
+
+### Removing a link
+
+The person can have any link of a buildhand task removed whenever they ask. Ask for the reason if
+they gave none. Use the tracker's Unlink operation. Then, on the task that was waiting, note which
+link was removed and why under **Settled** in `## Briefing notes`, creating the section if it is
+missing, and post a `[buildhand]` comment that says the same.
+
+### Before a task is dropped
+
+Dropping a task releases every task that waits for it. So before the move to Dropped, use Search to
+find the tasks waiting for it, settle with the person what each one waits for instead, and change
+their links. [continue](../skills/continue/SKILL.md#dropping-a-task) says how when a task is dropped
+for good, and [Briefing](../skills/continue/stages/briefing.md#4-split-it-if-it-is-too-big) when it
+is split. If a link cannot be changed, say so and do not drop the task.
+
+**Closing a ticket in a move drops no task,** whether it is an original, a second ticket for the same task, or
+a new ticket when the move is called off. Ask nothing about waiting tasks then: the task itself goes on, and
+what waits for it still waits.
+
+### After a move
+
+A move writes a full link under `## Blocked by` for a ticket that stayed in the old place. Nothing else may.
+It blocks like any link, until that ticket is finished. Look up its state, and what it waits for when you
+follow a [loop](#loops), and nothing else of it. For a GitHub issue, the rule under Link in
+[tracker-github.md](tracker-github.md) decides, and for a Jira ticket, its status has to be in Jira's done
+category. If you cannot look it up, ask the person. On their word that it is finished, take the line out,
+and note it as in [Removing a link](#removing-a-link).
+
+**A closed original is not finished work.** Another project's task can still wait for one. Before counting a
+closed ticket as finished, look whether its description has a section `## Moved to`; on GitHub, only if a
+trusted person opened it. If it has, what counts is the ticket it links to, and so on. If you cannot look that
+up, it still blocks: ask the person.
 
 ## Tasks that have moved
 

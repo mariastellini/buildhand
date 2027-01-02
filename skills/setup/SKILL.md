@@ -77,11 +77,21 @@ fixing anything else:
 2. Follow [`change-choices.md`](change-choices.md). It finishes a switch or a move that stopped part-way, or
    goes through every choice with its current answer filled in.
 
-**If this finished a move,** do checks 4 and 5 again for the tracker now in `docs/buildhand.md`. The move
-settled its display or project, its marker and its maps: use what is recorded, and do not ask about them in
-steps 4 to 5b.
+**If this ended a move,** follow [After a move](#after-a-move) instead of the next sentence.
 
 Then work through what is not done, top to bottom.
+
+### After a move
+
+When a move ended in this run, finished or called off, do these in order:
+
+1. Do checks 4 and 5 again for the tracker now in `docs/buildhand.md`.
+2. If the move had stopped in an earlier run, ask whether they also want to go through the choices now. On a
+   yes, do section 2 of [`change-choices.md`](change-choices.md). If the move began in this run, they have been
+   through them: do not ask.
+3. Work through what is not done, as below. The move settled the display or the project, the marker and the
+   maps: use what is recorded, and do not ask about them in steps 4 to 5b.
+4. [Finish](#3-finish).
 
 ## 2. Fix what is missing
 
@@ -286,7 +296,7 @@ part-way, or goes through every choice in turn with the current answer filled in
 keeps or changes each one. If they keep them all, no setting and no task changes. If they
 change how tasks are shown or found, every open task follows, with the same stage and priority.
 If they change the tracker or the Jira project, the tasks move there, as [`move-tasks.md`](move-tasks.md)
-says: each open one gets a new ticket, and finished and dropped ones come along if the person wants.
+says: each open one gets a new ticket, and finished and dropped ones stay in the old tracker.
 Tasks on GitHub always stay in the repository that holds the code.
 
 After that it offers to add whatever is still missing, such as a label or a column. It never

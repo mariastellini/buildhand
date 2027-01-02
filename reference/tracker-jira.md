@@ -1,6 +1,6 @@
 # Jira
 
-How to carry out the seven tracker operations in Jira, through the Atlassian connector.
+How to carry out the eight tracker operations in Jira, through the Atlassian connector.
 
 ## Before the first call
 
@@ -22,7 +22,8 @@ How to carry out the seven tracker operations in Jira, through the Atlassian con
 | A work type | create with that work type | `issuetype = "<name>"` | the work type matches |
 
 Refuse to edit, move, comment on or link a ticket that does not carry the marker. Say which
-ticket and why.
+ticket and why. If a task should wait for such a ticket, the person can add the link in Jira
+themselves, and buildhand then respects it.
 
 ## Who wrote a ticket
 
@@ -50,10 +51,9 @@ The ticket's Jira priority is otherwise the only place its priority is kept.
 the Jira priority from the priority map, and the marker. When the marker is a label, use
 the project's ordinary task work type. Return the key and the browse link.
 
-**Read.** `getJiraIssue` for the key, asking for description, status, priority, labels,
-work type and links. What the task waits on is in its `Blocks` links, and after a move possibly also
-under `## Blocked by` in the description, as "Blocked tasks" in [rules.md](rules.md) says. If the
-ticket has comments, fetch the latest few: they say where the last session stopped.
+**Read.** `getJiraIssue` for the key, asking for description, status, priority, labels, work type and links
+(the `evidence` view has the links), and work out what it waits for, as below. If the ticket has comments,
+fetch the latest few: they say where the last session stopped.
 
 **Edit description.** `editJiraIssue` with the full description. Always read first and
 send the whole text back with one section changed.
@@ -62,13 +62,41 @@ send the whole text back with one section changed.
 that status, do nothing. Otherwise `transitionJiraIssue` to it. A transition's own name can
 differ from the status it leads to (a transition called "Start" may lead to "In
 Progress"), so list the ticket's transitions and choose the one whose **target status**
-matches. If no transition leads there, stop and report it; never choose a different status.
+matches.
+
+If none leads there directly, go through the statuses in between. List the transitions again after each one,
+never enter the same status twice, and enter a status in Jira's Done category only if the stage is Done or
+Dropped. If a transition asks for a field, such as a resolution, ask the person what to put in it. If there is
+no way through, or Jira refuses, take the ticket back to the status it had, if it can be, and stop. Say which
+status it is in and which change is missing. Never settle for a different status.
 
 **Comment.** `addOrEditJiraIssueComment` with the one line, which starts `[buildhand]`.
+The link to a comment is `https://<site>/browse/<ticket key>?focusedCommentId=<comment id>`.
 
 **Link.** Create an issue link of type `Blocks`, with the blocking ticket as the inward
 issue and the blocked ticket as the outward issue. If no link tool is listed directly, find
 it with the connector's `discover` tool and run it with its write tool.
+
+**Unlink.** Find the link's own id among B's links, and delete that link, using `discover` to find the
+tool and the connector's tool for deletions to run it. Edit neither ticket. Only a full link under
+`## Blocked by`, left by a move, is taken out of B's description instead. This also works when A is
+not a buildhand task. If the connector cannot delete links, ask the person to remove it in Jira, then
+read B again to confirm.
+
+**What a task waits for.** On B, the links of type `Blocks` that read "is blocked by". Each one gives the
+other ticket's key, title and status:
+
+- **With the marker,** it is a task, and its `## Stage` says whether it is finished. The link may not
+  show the marker: a ticket in the list of open tasks has it, and for any other, look it up.
+- **Without the marker,** it is finished when its status is in Jira's done category, whatever that
+  status is called. Until then it blocks. If it is done because its task moved, it still blocks, as "After a
+  move" in [rules.md](rules.md#after-a-move) says.
+
+**Look also for full links under `## Blocked by`** in B's description. They were left by a move, and block as
+well: the same section says when each is finished.
+
+To follow a [loop](rules.md#loops) through a ticket without the marker, look up its links and status,
+and nothing else of it.
 
 **Search.** `searchJiraIssuesUsingJql`. The base filter is the project plus the marker:
 
@@ -76,13 +104,19 @@ it with the connector's `discover` tool and run it with its write tool.
 project = <KEY> AND labels = "<task marker>"
 ```
 
-Ask for the summary, description, status, priority, labels and work type, and read every page of results.
 **Leave out every ticket with a section `## Moved to` in its description:** it is an original, not a task.
 Do not search by a time: Jira reads it in the person's own timezone, so a ticket can be missed.
 
 Add `AND statusCategory != Done` for open tasks and `ORDER BY priority DESC, created ASC`
-for "what is next". Jira cannot search by buildhand stage when several stages share one
-status: search by status, then read `## Stage` on each result.
+for "what is next". For the tasks waiting for a given task, add
+`AND statusCategory != Done AND issue in linkedIssues("<its key>", "blocks")`.
+Add the open tasks with its full link under `## Blocked by`.
+
+Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created` and
+`issuelinks`, in the `full` view: the smaller views leave out the links. Fetch every page.
+
+Jira cannot search by buildhand stage when several stages share one status: search by status, then
+read `## Stage` on each result.
 
 ## Stages that share a status
 

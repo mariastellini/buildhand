@@ -47,8 +47,9 @@ Look in `docs/buildhand.md`, in this order:
    tasks move to Jira.
 4. **Neither:** go to section 2.
 
-After finishing something, say so, and ask whether they also want to go through the choices
-now. On a yes go to section 2. Otherwise go back to setup.
+After finishing a move, follow [After a move](SKILL.md#after-a-move) instead of what comes next here. After
+finishing anything else, say so, and ask whether they also want to go through the choices now. On a yes go to
+section 2. Otherwise go back to setup.
 
 ## 2. Go through every choice
 
