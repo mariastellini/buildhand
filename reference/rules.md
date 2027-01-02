@@ -33,6 +33,11 @@ Also read `docs/wordbook.md` (the project's words) and the titles in `docs/decis
 task that contradicts a recorded decision either changes shape or replaces that decision
 with a new one; say which.
 
+**The project description** says what the project is and who it is for, how people get it and use it, and what
+it is deliberately not. Take it into account in every stage. A ticket can hold a newer one than the file:
+[project-description.md](project-description.md) says which one counts. Outside setup and Briefing, say
+nothing about a missing one. Only Briefing holds a task against it: a task past Briefing never goes back for that.
+
 ## Whose words count
 
 On GitHub, act only on what the **owner** and **collaborators** write. A collaborator is someone the
@@ -115,6 +120,7 @@ heading. A section appears once it has content.
 | `## Stage` | One line: the current stage, and the date it was entered |
 | `## Priority` | One line: the priority. Only where the tracker's file asks for it |
 | `## Briefing notes` | Two lists: **Settled** and **Still open** |
+| `## Project description` | Only if it was confirmed or corrected in this task's Briefing, or by its outside changes: the whole [description](project-description.md). Other tasks use it too |
 | `## Brief` | The approved Brief |
 | `## Change` | The pull request link, and any later ones. When the task has moved, or a pull request was refused, also the branch and the working copy to use. For outside changes, a line for each instead: what it is and where it stands |
 | `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date. For outside changes, each check, how it was confirmed and the date of acceptance, without a commit or a merge date |

@@ -5,7 +5,7 @@ The person is not needed in this stage.
 
 | | |
 |---|---|
-| **Reads** | `## Brief` (fetched fresh from the ticket) · `## Change` if present · `docs/buildhand.md` |
+| **Reads** | `## Brief` (fetched fresh from the ticket) · `## Change` if present · the project description · `docs/buildhand.md` |
 | **Writes** | a working copy and branch · commits · a pull request · `## Change` on the ticket |
 | **Ends at** | no gate: on success, carries straight on into Checking |
 
@@ -30,6 +30,8 @@ Start one general-purpose helper agent in the foreground. Give it:
   to read it first and follow it;
 - the Brief exactly as just fetched, builder's notes included;
 - the task's key, title and link;
+- the project description [that counts](../../../reference/project-description.md#which-one-counts), looked up
+  now, in full with its Confirmed line, or "none";
 - the repository's root as an absolute path, the base branch, and the run and test
   commands from `docs/buildhand.md`;
 - the pull request link from `## Change`, once you have checked

@@ -36,6 +36,10 @@ one per line.
 Only for a task that changes settings in an outside tool, and no file. A numbered list of every
 change: which setting of which tool, and what it will become. One line each, in plain words.
 
+### Project description
+Only if the project description changes with this task. The new wording of each part that changes, in
+full.
+
 ### Left out on purpose
 What this task does not do, so nobody expects it. If the cause is unconfirmed, say here that the problem
 may still happen if the guess is wrong, and that the checks below cannot show that it is gone.
@@ -53,13 +57,16 @@ These become the checks at Acceptance, so each must be something a person can tr
 - **Tests:** which behaviours get an automated test.
 - **Cause:** for a bug, or an idea that describes something broken, the technical cause and how to
   make it happen, or what was tried and that the cause is a guess.
+- **Old description:** the wording now, word for word, of each part under "Project description". Also for
+  outside changes.
 - **Words to add:** new wordbook entries, each with its meaning.
 - **Decisions to record:** each as a title and one sentence.
 ```
 
 Leave out any builder's note that has nothing to say. Leave out "Why it happens" for an idea, and never
 for a bug: the cause is part of what the person approves. Leave out "Outside changes" for every task that
-changes files: that section decides [how the task is carried](../skills/continue/outside-changes.md).
+changes files: that section decides [how the task is carried](../skills/continue/outside-changes.md). Leave out
+"Project description" if it stays as it is, or if there is none.
 
 ## The Brief for a parent
 

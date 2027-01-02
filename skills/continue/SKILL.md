@@ -88,7 +88,8 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    link out and carry on with the stage: the Brief still has to be approved.
 
 7. **Check the repository.** Fetch the base branch. If the main checkout has uncommitted
-   changes, say so and carry on: building never touches it.
+   changes, say so and carry on: building never touches it. Then read the project description
+   [that counts](../../reference/project-description.md#which-one-counts). Say nothing here if it is missing.
 
 8. **Name the session after the task,** in the Claude desktop app. Do this yourself: a helper agent
    cannot. The name is the repository's name, a vertical bar with a space on each side, the task's key

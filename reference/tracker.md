@@ -26,7 +26,7 @@ here, stop and say that buildhand does not support it yet.
 | **Mark blocked** | a task key | whether the blocked mark was changed; an open task that is blocked now carries it, and any other does not |
 | **Mark parent** | a task key | nothing; the ticket is shown as a parent, or the reason why it cannot be |
 | **Set parent** | a part's key, and its parent's key or none | nothing; the part is shown under that parent, or no longer is |
-| **Search** | a filter: open tasks, by stage, by priority, by kind, waiting for a given task, parts of a given parent | a list of tasks, each with its stage, its priority, its kind, its parent or its parts, and the unfinished tasks it waits for |
+| **Search** | a filter: open tasks, by stage, by priority, by kind, waiting for a given task, parts of a given parent, with a project description | a list of tasks, each with its stage, its priority, its kind, its parent or its parts, and the unfinished tasks it waits for |
 
 Every operation applies only to tickets that carry the task marker. **Create** adds the
 marker; **Search** filters on it; the others refuse a ticket without it, with one

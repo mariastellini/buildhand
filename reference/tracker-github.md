@@ -232,6 +232,8 @@ with a section `## Moved to` in its `body`:** it is an original, not a task.
 - by stage: `--label "stage: ready to accept"`
 - by priority: `--label "priority: urgent"`
 - by kind: list open tasks, and read `## Kind` in each `body`. Never filter by the label `bug`
+- with a project description: `--state all` both times. The second time, put
+  `| select((.body // "") | test("(^|\n)## Project description"))` after the first `select(...)`
 - what is next: list open tasks with what each waits for, and order them urgent, next, soon, someday,
   oldest first
 
@@ -302,6 +304,8 @@ a task. Then filter the results yourself:
   Done or Dropped, search with `--state closed`
 - **by priority:** read `## Priority` in each `body`
 - **by kind:** read `## Kind` in each `body`. Never filter by the label `bug`
+- **with a project description:** `--state all` both times. The second time, put
+  `| select((.body // "") | test("(^|\n)## Project description"))` after the first `select(...)`
 - **what is next:** list open tasks with what each waits for, and order them Urgent, Next, Soon,
   Someday, oldest first
 

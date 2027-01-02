@@ -5,7 +5,7 @@ their word.
 
 | | |
 |---|---|
-| **Reads** | `## Brief` · `## Change` · the pull request's checks |
+| **Reads** | `## Brief` · `## Change` · the project description · the pull request's checks |
 | **Writes** | `## Acceptance` on the ticket · the merge · the stage |
 | **Ends at** | the Acceptance gate, then Done |
 
@@ -20,6 +20,9 @@ their word.
 2. Look at the pull request's checks. If any is failing or still running, do not go on:
    a failing check goes back to Checking as a finding, and a running one is waited for.
 3. If the pull request is already merged, skip to step 6.
+4. If the Brief has a section `### Project description`, compare the description as [Putting a Brief's
+   new wording in](../../../reference/project-description.md#putting-a-briefs-new-wording-in) says. A finding goes
+   back to Checking.
 
 ## 2. Gather evidence first
 
@@ -82,7 +85,8 @@ On **Accept**:
    finished first, by running `/buildhand:setup` again, and that this task can be continued after.
    Last, unless the pull request is already merged, read the task again: another session may have added
    a link. Full links under `## Blocked by` count too. If it is blocked, do not merge. Leave it in Ready
-   to accept, name what it waits for, and stop.
+   to accept, name what it waits for, and stop. Unless it is merged already, repeat
+   point 4 of section 1 too, and do not merge if it finds anything.
 2. Merge the pull request you checked in section 1 and showed the person, and no other, using
    the merge method recorded in `docs/buildhand.md`.
 3. Write `## Acceptance` on the ticket:
@@ -97,6 +101,9 @@ On **Accept**:
 
    Accepted on <date>, at commit <short id>. Merged on <date>.
    ```
+
+   If the builder left [another file](../../../reference/project-description.md#writing-the-file) in place of the
+   project description, put the Brief's new wording on the ticket, as described there.
 
 4. Move the task to **Done**.
 5. Tidy up: update the base branch in the main checkout if it has no uncommitted changes

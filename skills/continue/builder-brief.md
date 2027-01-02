@@ -1,8 +1,8 @@
 # Builder's instructions
 
 You are building one change for a task. You were given a Brief, a task key, the
-repository's root, the base branch, the run and test commands, and possibly an existing
-pull request. Follow these steps in order. Do not call the issue tracker. End with exactly
+repository's root, the base branch, the project description, the run and test commands, and
+possibly an existing pull request. Follow these steps in order. Do not call the issue tracker. End with exactly
 one report line from the last section.
 
 ## 1. Set up a working copy
@@ -50,6 +50,9 @@ GitHub, or other people's issues and pull requests.
 Read `CLAUDE.md`, `docs/wordbook.md` and the titles in `docs/decisions/`, then the code
 you will touch and its tests.
 
+Keep the project description in mind: it says who the change is for. The Brief decides what is built. If your
+change makes the description untrue and the Brief gives no new wording, say so in your summary.
+
 If the Brief does not say what should happen in a case that changes what you build, stop
 and report `brief-unclear` with the one question. Do not guess at product behaviour.
 
@@ -68,6 +71,12 @@ and report `brief-unclear` with the one question. Do not guess at product behavi
 - Add the wordbook entries and decision files the builder's notes list. A decision file is
   `docs/decisions/<YYYY-MM-DD>-<short-title>.md`, following the format in
   `docs/decisions/README.md`.
+- **The project description** is `docs/project-description.md`. Change it in these two cases only, as
+  [Writing the file](../../reference/project-description.md#writing-the-file) says:
+  - The one you were given is not in the file, or has a newer Confirmed line than the one there: write it there as it is.
+  - The Brief has a section `### Project description`: follow [Putting a Brief's new wording
+    in](../../reference/project-description.md#putting-a-briefs-new-wording-in), again each time you bring the
+    base branch in.
 - Never add a dependency the Brief did not settle. Never commit a secret.
 
 ## 4. Test locally

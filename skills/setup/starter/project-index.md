@@ -20,6 +20,8 @@ Do not commit to the base branch directly for anything beyond a typo; capture a 
 
 - **Settings:** [`docs/buildhand.md`](docs/buildhand.md) - the tracker, the stage map, and
   how to run and test the project.
+- **What it is:** [`docs/project-description.md`](docs/project-description.md) - what this project is, who
+  it is for and what it is deliberately not. Every task has to fit it.
 - **Words:** [`docs/wordbook.md`](docs/wordbook.md) - what this project's terms mean. Use
   them in code, tasks and prose.
 - **Decisions:** [`docs/decisions/`](docs/decisions/) - what has been decided and why.

@@ -175,6 +175,8 @@ Then show one list of everything that will change, and **wait for a yes:**
 - for a board left behind, what happens to it, asked as in section 2 of
   [`change-choices.md`](change-choices.md);
 - the settings that change, with any other choices changed in this run;
+- the project description, if it has to be written to the file, as section 3 of
+  [`change-choices.md`](change-choices.md) says;
 - each ticket already marked Done or Dropped that will be closed;
 - that no task can be filed or continued until the move is finished, and that no other session should
   be working on a task meanwhile.
