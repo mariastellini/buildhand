@@ -1,6 +1,6 @@
 ---
 name: continue
-description: Take one buildhand task forward from wherever it sits to the next decision that belongs to the person - through Briefing, building, checking and acceptance, to Done. Use when someone says "continue KEY-12", "pick up KEY-12", "start KEY-12", "work on the next task", "what is next", or wants to resume a task. Also use when someone asks to drop a task, to add or remove a link between tasks that wait for each other, to list only the bugs, or to say that a task is really a bug or an idea.
+description: Take one buildhand task forward to the person's next decision. Only where docs/buildhand.md exists, or when they name buildhand. Unless you have seen it, check first, even for "continue 12". Use for a named task, such as "continue 12", "pick up KEY-12" or "start KEY-12", for the next task, such as "work on the next task", or to drop a task, change what it waits for, list only the bugs, or mark it as a bug or an idea. Not for "what is next" about anything else.
 ---
 
 # Continue

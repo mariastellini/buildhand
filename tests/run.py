@@ -1155,10 +1155,55 @@ def check_cofounder():
     for name, heading, sentence in COFOUNDER_SENTENCES:
         check(has_sentence(section(text, heading), sentence), name)
     check("reference/rules.md" not in text, "cofounder does not follow the rules for tasks, which need setup")
-    description = re.search(r"^description: (.+)$", text, re.M)
-    starts = re.search(r"(?:^|\. )Use when someone says ([^.]+)", description.group(1) if description else "")
-    for phrase in ("cofounder mode", "let's decide direction on X"):
-        check(bool(starts) and f'"{phrase}"' in starts.group(1), f'cofounder starts on "{phrase}"')
+
+
+# The approved description of each skill. Claude goes by it when it decides whether someone's words start
+# the skill, so a small change can make buildhand start when nobody asked for it.
+DESCRIPTIONS = {
+    "capture": (
+        'File a bug or an idea as a buildhand task. Only where docs/buildhand.md exists, or when they '
+        'name buildhand. Unless you have seen it, check first, even for "add a task". Use when someone '
+        'asks to file one, such as "capture this", "add a task", "log this idea", "note this problem" or'
+        ' "report this bug". Not when someone only describes a problem or a wish.'
+    ),
+    "cofounder": (
+        'Debate a direction as an opinionated cofounder, until the person commits to a decision. Use '
+        "when someone says \"cofounder\", \"cofounder mode\" or \"let's decide direction on X\". Not when "
+        'someone only asks for an opinion or some pushback.'
+    ),
+    "continue": (
+        "Take one buildhand task forward to the person's next decision. Only where docs/buildhand.md "
+        'exists, or when they name buildhand. Unless you have seen it, check first, even for "continue '
+        '12". Use for a named task, such as "continue 12", "pick up KEY-12" or "start KEY-12", for the '
+        'next task, such as "work on the next task", or to drop a task, change what it waits for, list '
+        'only the bugs, or mark it as a bug or an idea. Not for "what is next" about anything else.'
+    ),
+    "setup": (
+        'Set up buildhand in a repository, or check or change its setup. Use for "set up buildhand", '
+        '"get started with buildhand", "check my buildhand setup" or "change my buildhand setup". Only '
+        'where docs/buildhand.md exists (unless you have seen it, check first), also use for "switch to '
+        'a project board", "switch back to labels", "move my tasks to Jira", "move my tasks to GitHub" '
+        'or "move to another Jira project".'
+    ),
+}
+# The four descriptions are part of every conversation, so their total length is limited.
+MOST_DESCRIPTION_WORDS = 260
+
+
+def check_what_starts_a_skill():
+    descriptions = {}
+    for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
+        lines = path.read_text(encoding="utf-8").split("\n---\n")[0].splitlines()
+        descriptions[path.parent.name] = "\n".join(lines[2:]).removeprefix("description: ")
+    for skill in sorted(descriptions.keys() | DESCRIPTIONS.keys()):
+        check(descriptions.get(skill) == DESCRIPTIONS.get(skill),
+              f"{skill}'s description is the approved one. Change it only on purpose: try the phrases again in new "
+              "sessions, with and without buildhand, then update DESCRIPTIONS in tests/run.py")
+    check(not any(re.search(r": | #", text) for text in descriptions.values()),
+          "no description holds a colon or a hash that would break the file's settings")
+    words = sum(len(text.split()) for text in descriptions.values())
+    check(words <= MOST_DESCRIPTION_WORDS,
+          f"the descriptions have {words} words together, and at most {MOST_DESCRIPTION_WORDS}")
 
 
 # Whole sentences, as for cofounder, from the step that names the session.
@@ -2099,6 +2144,7 @@ check_authors_come_first()
 check_author_filters()
 check_author_words()
 check_cofounder()
+check_what_starts_a_skill()
 check_session_name()
 check_dependencies()
 check_blocked_mark()

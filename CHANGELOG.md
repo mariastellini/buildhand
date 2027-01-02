@@ -22,6 +22,13 @@ What changed in each version of buildhand, newest first. The README says
 - Setup can move your open tasks from GitHub Issues to Jira, from Jira to GitHub Issues, or from one
   Jira project to another. Each gets a new ticket with the same stage, priority and pull request, a bug
   stays a bug, and the original is closed with a link. Finished and dropped tasks stay in the old tracker.
+- buildhand starts only when you clearly ask for it. Describing a problem, asking for an opinion, or saying
+  "what is next" about something else, should no longer start it. Claude still decides what counts as a clear
+  request, so a wrong start is still possible.
+- General words about tasks or the setup, such as "add a task", "continue 12" or "switch to a project board",
+  should start buildhand only in a project that uses it, unless you name buildhand. A cofounder debate starts
+  in any project, and so do the commands when typed.
+- Setup no longer starts by itself when a project is not set up. You are told to run `/buildhand:setup`.
 
 ## 0.2.0
 
