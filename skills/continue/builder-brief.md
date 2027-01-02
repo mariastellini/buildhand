@@ -42,6 +42,8 @@ and report `brief-unclear` with the one question. Do not guess at product behavi
 ## 3. Build
 
 - For something broken: first write a test that fails because of the problem. Then fix it.
+  If the Brief says that the cause is unconfirmed, test for the cause it guesses. If the code shows that
+  the guess is wrong, stop and report `brief-unclear`, asking how to go on, with what you found.
 - For new behaviour: write a test for each line under "How we will know it works" that can
   be checked automatically, then make them pass.
 - Test what a person would observe, through the highest-level entry point available, not

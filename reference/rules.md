@@ -107,6 +107,7 @@ heading. A section appears once it has content.
 | Section | Holds |
 |---|---|
 | (top, no heading) | The task: what was captured, as behaviour, in the person's words |
+| `## Kind` | One line: `Bug` or `Idea`. A task without this section is an idea |
 | `## Stage` | One line: the current stage, and the date it was entered |
 | `## Priority` | One line: the priority. Only where the tracker's file asks for it |
 | `## Briefing notes` | Two lists: **Settled** and **Still open** |
@@ -149,6 +150,28 @@ Every task has one, set at capture.
 | Someday | Worth keeping, no plan |
 
 The tracker's file says how a priority is stored.
+
+## Bugs and ideas
+
+Every task is one or the other. A **bug** is about something that does not work as it should. An
+**idea** is about something new or different that someone wants. There is no other kind.
+
+**`## Kind` on the ticket is the truth,** and a task without that section is an idea. The tracker also
+shows a bug with a mark, as the setting **Bugs marked with** in `docs/buildhand.md` says. The mark is
+only a display: changing it by hand does not change the task. An idea has no mark.
+
+Bugs go through the same stages and the same two gates as ideas. Being a bug never changes a task's
+priority or its place in the order. What differs is that the task records what happened, what was
+expected and how to make it happen again, and that the Brief explains the cause.
+
+**buildhand proposes the kind and the person decides.** Change it only on their word, whenever they
+ask: rewrite `## Kind`, or add it straight before `## Stage`, then use the tracker's Set kind
+operation. Never sort tasks that have no `## Kind` by yourself.
+
+**If a bug cannot be marked,** never hold up the task for it. This is so when the settings have no row
+**Bugs marked with**, because the repository was set up before bugs were marked, or when the tracker
+refuses the mark. Write `## Kind` all the same, say that the mark is missing and why, and suggest
+running `/buildhand:setup` again, which adds it.
 
 ## Dependencies
 

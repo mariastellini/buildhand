@@ -63,6 +63,10 @@ the display in use. Write nothing yet.
 | The base branch | every project | Base branch | its row only |
 | How changes are merged | every project | Merge method | its row only |
 
+How bugs are marked is not in the table, because it is not a choice. On GitHub it is always the label
+`bug`. In Jira it follows from the marker and the project: when the marker or a map changes, work it out
+again as in step 5c of [`SKILL.md`](SKILL.md).
+
 Notes on single choices:
 
 - **An answer that was never given** (still in angle brackets, or "not yet decided"): show it as
@@ -83,7 +87,8 @@ Notes on single choices:
   [`SKILL.md`](SKILL.md), starting from the current map, and point out any status added since
   last time. Never match an open stage (the first six) to a status in Jira's Done category,
   nor Done or Dropped to one outside it: buildhand would lose track of which tasks are open.
-- **The task marker.** A new marker must not already be in use for anything else, or buildhand
+- **The task marker.** It is never the label `bug`, which marks bugs. A new marker must not already
+  be in use for anything else, or buildhand
   would take over tickets that are not its own, including those of another repository that uses
   buildhand in the same project. Search the project for tickets that carry the new marker but not
   the current one. **Refuse the new marker if any of them is open, or has no `## Stage` section:**
@@ -136,7 +141,8 @@ as part of the yes below. If they decline, it stays as it is, and they have to c
 
 Then show one list of everything that will change, and **wait for a yes**:
 
-- each setting, with its old and new answer;
+- each setting, with its old and new answer, and in Jira how bugs are marked, if that changes, with the
+  reason;
 - the number of open tasks that will be updated, and what changes on each: text added to or
   removed from the ticket, labels put on or taken off, a card, a status, a priority, a marker;
 - what will be added to the repository or the board, as agreed in step 3 or 4 of
@@ -202,7 +208,8 @@ Check: if `docs/buildhand.md` has a section `## Unfinished switch`, this is alre
    new display, filled in as agreed. This also replaces any **Board setup** row left by a board
    that was never finished. For a board, add the **Board setup** and **Board view** rows described
    in step 6 of [`github-board.md`](github-board.md), filled in for the new board. For a new board,
-   write `not created yet` as its number and its link. In Jira, set the marker and the maps.
+   write `not created yet` as its number and its link. In Jira, set the marker, the maps and the row
+   **Bugs marked with**, as worked out for the new ones (add it if it is missing).
 2. **The introduction,** if it still says "Edit it by hand, or run `/buildhand:setup` again.":
    replace that sentence with the ones in the introduction of
    [`starter/buildhand.md`](starter/buildhand.md), from "To change anything under Tracker".
@@ -263,7 +270,8 @@ nothing that belongs to the old way yet, except where a ticket can only hold one
   as in step 5a of [`SKILL.md`](SKILL.md). Then give each open task the label for its stage and
   the label for its priority, and take off any other stage or priority label it carries.
 - **In Jira,** for each open ticket and only for what is changing:
-  1. the marker: add the new label, or change the work type. Leave an old label on for now;
+  1. the marker: add the new label, or change the work type. If the settings now mark bugs with the
+     label `bug`, also use Set kind on each task whose `## Kind` says Bug. Leave an old label on for now;
   2. the status: use Move for the stage in `## Stage`;
   3. the priority: the one the new map gives for `## Priority`.
 
@@ -281,13 +289,15 @@ Check each item before removing it, and skip what is already gone.
 
 - **From labels:** on each open task, take off the stage and priority labels it carries, and
   only those: `gh issue edit <number> --remove-label "<label>"`. Keep `buildhand` and every other
-  label. Do not delete the labels from the repository: finished tasks still carry them.
+  label. That includes `bug`. Do not delete the labels from the repository: finished tasks still carry them.
 - **To labels:** remove the `## Priority` section from each open task. The label holds the
   priority from now on, and the section would go out of date.
 - **Cards on the old board is `remove`:** follow
   [Taking cards off a board](#taking-cards-off-a-board). With `leave`, do nothing.
 - **In Jira,** on each open ticket: remove the `## Priority` section if the record has an **Old
-  priority map** row. Then, last, take off each label named in the **Old marker** row, the one in
+  priority map** row. If the settings now mark bugs with the work type `Bug`, use Set kind on each
+  task whose `## Kind` says Bug: not before this step, because until now a ticket may still be found by
+  its old work type. Then, last, take off each label named in the **Old marker** row, the one in
   the **Find tickets by** row after any other, because the ticket is found by it. An old work type
   needs nothing.
 

@@ -24,6 +24,10 @@ whoever builds, and the person is told it exists but is not asked to approve it.
 ### What is wrong or missing
 What someone cannot do today, or what goes wrong, and who it happens to.
 
+### Why it happens
+For a bug only. The cause, in plain words. If it was not confirmed, start with "The cause is
+unconfirmed." and then give the best guess.
+
 ### What will be different
 What that person will be able to do, or will see, once this is built. Plain statements,
 one per line.
@@ -42,12 +46,14 @@ These become the checks at Acceptance, so each must be something a person can tr
 
 - **Approach:** how the change will be made, in a few lines.
 - **Tests:** which behaviours get an automated test.
-- **Cause:** for something broken, the confirmed cause and how to make it happen.
+- **Cause:** for a bug, the technical cause and how to make it happen, or what was tried and that
+  the cause is a guess.
 - **Words to add:** new wordbook entries, each with its meaning.
 - **Decisions to record:** each as a title and one sentence.
 ```
 
-Leave out any builder's note that has nothing to say.
+Leave out any builder's note that has nothing to say. Leave out "Why it happens" for an idea, and never
+for a bug: the cause is part of what the person approves.
 
 ## A good check
 

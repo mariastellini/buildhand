@@ -1,6 +1,6 @@
 # Jira
 
-How to carry out the eight tracker operations in Jira, through the Atlassian connector.
+How to carry out the nine tracker operations in Jira, through the Atlassian connector.
 
 ## Before the first call
 
@@ -10,7 +10,7 @@ How to carry out the eight tracker operations in Jira, through the Atlassian con
   it is not recorded there, call `getAccessibleAtlassianResources` once and use the site the
   settings name.
 - **The settings.** From `docs/buildhand.md` you need: the project key, the task marker
-  (a label, or a work type), the stage map and the priority map.
+  (a label, or a work type), how bugs are marked, the stage map and the priority map.
 
 ## The marker
 
@@ -24,6 +24,19 @@ How to carry out the eight tracker operations in Jira, through the Atlassian con
 Refuse to edit, move, comment on or link a ticket that does not carry the marker. Say which
 ticket and why. If a task should wait for such a ticket, the person can add the link in Jira
 themselves, and buildhand then respects it.
+
+## The mark of a bug
+
+`## Kind` on the ticket says whether a task is a bug. The setting **Bugs marked with** says how Jira
+shows it. Setup works out which way the project can use:
+
+| Setting | A bug | An idea |
+|---|---|---|
+| work type `Bug` | has Jira's work type Bug | has any other work type, normally the project's ordinary task one |
+| label `bug` | has the label `bug` | does not have it |
+
+Use only the way in the settings. **When the marker is a work type, never change a ticket's work type
+to mark a bug:** buildhand would no longer find the ticket.
 
 ## Who wrote a ticket
 
@@ -49,7 +62,10 @@ The ticket's Jira priority is otherwise the only place its priority is kept.
 
 **Create.** `createJiraIssue` with the project key, the title as summary, the description,
 the Jira priority from the priority map, and the marker. When the marker is a label, use
-the project's ordinary task work type. Return the key and the browse link.
+the project's ordinary task work type. For a bug, add [its mark](#the-mark-of-a-bug): the work type
+`Bug` instead of the ordinary one, or the label `bug`. If the settings do not say how bugs are marked,
+or Jira refuses the ticket because of its work type `Bug`, create it without the mark and say so.
+Return the key and the browse link.
 
 **Read.** `getJiraIssue` for the key, asking for description, status, priority, labels,
 work type and links (the `evidence` view has the links). If the ticket has comments, fetch the
@@ -63,6 +79,19 @@ that status, do nothing. Otherwise `transitionJiraIssue` to it. A transition's o
 differ from the status it leads to (a transition called "Start" may lead to "In
 Progress"), so list the ticket's transitions and choose the one whose **target status**
 matches. If no transition leads there, stop and report it; never choose a different status.
+
+**Set kind.** `editJiraIssue`, as [The mark of a bug](#the-mark-of-a-bug) says. Change only what is not
+already right:
+
+- **Marked with the work type `Bug`:** give a bug that type. If an idea has it, give it the project's
+  ordinary task work type. Take off the label `bug` if the ticket has it.
+- **Marked with the label `bug`:** add or take off that label. When the marker is a label too, a ticket
+  with the work type Bug gets the ordinary one, whether it is a bug or an idea.
+- **The settings do not say how:** change nothing, and say that the mark is missing.
+
+Changing labels can replace the whole list, so send the ticket's other labels with it, the marker
+included. If Jira refuses to change the work type, do not mark it another way: say so, and that the
+person can change the type in Jira themselves.
 
 **Comment.** `addOrEditJiraIssueComment` with the one line, which starts `[buildhand]`.
 
@@ -95,6 +124,9 @@ project = <KEY> AND labels = "buildhand"
 Add `AND statusCategory != Done` for open tasks and `ORDER BY priority DESC, created ASC`
 for "what is next". For the tasks waiting for a given task, add
 `AND statusCategory != Done AND issue in linkedIssues("<its key>", "blocks")`.
+
+Add no filter for the work type or the label `bug`: bugs and ideas can have different work types, and
+`## Kind` in each `description` says which is which. For only the bugs, filter the results by it.
 
 Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created` and
 `issuelinks`, in the `full` view: the smaller views leave out the links. Fetch every page.

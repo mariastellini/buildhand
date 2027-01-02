@@ -26,11 +26,29 @@ where the behaviour lives, what tests cover it, and which recorded decisions app
 conclusions, not file contents, and tell it to read no issues, comments or pull requests on
 GitHub. This keeps you from asking the person anything the project can already answer.
 
-**If the task describes something broken, make it happen first.** Run the relevant test or
+**If the task is a bug, make it happen first.** Run the relevant test or
 start the project (the run command is in `docs/buildhand.md`) and trigger the problem. Find
 the confirmed cause. If you need to add temporary logging, do it in a throwaway working
-copy and remove it afterwards. Stop at the cause: the fix belongs to Building. If you cannot
-make it happen, say so and ask the person how they saw it.
+copy and remove it afterwards. Stop at the cause: the fix belongs to Building. Note the cause and
+how to make it happen under **Settled**. Skip all this if **Settled** already has the cause, or a best
+guess the person chose. If Building showed that the guess was wrong, offer the three choices below again.
+
+**If you cannot make it happen, or cannot confirm its cause,** say what you tried, and let the person
+choose. Recommend one, with a reason:
+
+- **Wait for more detail:** say what would help. Note what you tried and what is needed under **Still
+  open**, post a `[buildhand]` comment, and stop, leaving the task in Briefing. Once there is more, try
+  again. If there is still nothing new, offer the same three choices.
+- **Drop it:** follow [Dropping a task](../SKILL.md#dropping-a-task).
+- **Go ahead on a best guess:** note under **Settled** what you tried, your best guess, and that the
+  person chose to go ahead with the cause unconfirmed. Then carry on.
+
+Never choose for them, and never present a guess as the cause.
+
+**If an idea describes something that does not work as it should,** ask whether it is a bug, unless
+**Settled** already has the answer. Only on a yes, follow
+[Changing whether a task is a bug](../SKILL.md#changing-whether-a-task-is-a-bug), then treat it as a bug
+here. Otherwise it stays an idea: note the answer under **Settled**.
 
 **Look for dependencies.** List the open tasks with Search, and Read any whose title suggests that this
 task cannot be built until it is finished. If one is, and there is no link yet, suggest the link as one
@@ -88,7 +106,9 @@ several small parts to a few large ones.
 2. Before creating anything, write the agreed split under **Settled** on the original: each part's title
    and line, and every link to add or remove.
 3. Create each part with the tracker's Create operation, at the same priority, with a body
-   that names the original task. Add its key to the record as soon as it is created.
+   that names the original task, and the original's kind under `## Kind`. For a bug, the body has the
+   same three parts as a [captured bug](../../capture/SKILL.md#steps). Add its key to the record as
+   soon as it is created.
 4. Link parts that depend on each other with the Link operation, and add the other links that were
    agreed. Once a waiting task has its new links, remove its link to the original, with the split as the
    reason.
@@ -100,7 +120,8 @@ Then stop. Each part is continued on its own with `/buildhand:continue`.
 ## 5. Write the Brief
 
 Read [`../../../reference/brief-layout.md`](../../../reference/brief-layout.md) and write
-`## Brief` onto the ticket from what was settled. This step is never skipped, even when
+`## Brief` onto the ticket from what was settled. For a bug, it explains the cause in the part
+the person approves, and says so if the cause is unconfirmed. This step is never skipped, even when
 the person wants to start building straight away.
 
 ## 6. The Brief gate
