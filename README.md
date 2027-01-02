@@ -19,7 +19,7 @@ never asked to approve a technical decision.
 |---|---|
 | `/buildhand:setup` | Prepares a repository and its task tracker. Run it first; run it again any time to check it or change your choices. |
 | `/buildhand:cofounder` | Debates a direction with you until you commit to a decision, before any task exists. Works even before setup. |
-| `/buildhand:capture` | Files an idea or a problem as a task with a priority. |
+| `/buildhand:capture` | Files a bug or an idea as a task with a priority. |
 | `/buildhand:continue 12` | Takes a task forward to the next decision that is yours. |
 
 ## How a task moves
@@ -39,12 +39,30 @@ The ticket holds everything about a task, so you can stop at any point and pick 
 new session with `/buildhand:continue`. In the Claude desktop app, the session is then named after
 the task, unless you chose its name yourself.
 
+## Bugs and ideas
+
+Every task is either a bug, something that does not work as it should, or an idea. buildhand says which it
+thinks it is when you capture it, and you can correct it then or at any time later.
+
+- **Capturing a bug** records what happened, what you expected and how to make it happen again. If you do
+  not know one of these, the task says so and is still filed.
+- **On the tracker,** a bug carries a "bug" label on GitHub. In Jira it uses Jira's own Bug type, or a
+  "bug" label in a project that cannot use that type. Setup tells you which, and why.
+- **In Briefing,** buildhand makes the bug happen and finds its cause before it proposes a fix. The Brief
+  you approve explains the cause in plain words. If it cannot make the bug happen, you choose: wait for
+  more detail, drop it, or go ahead on a best guess, which the Brief then says is unconfirmed.
+- **The order stays yours.** Bugs are marked when you ask `/buildhand:continue` what is next, but only the
+  priority sets the order, and bugs go through the same stages as ideas. You can also ask for only the bugs.
+
+Tasks filed before buildhand marked bugs count as ideas until you say that one is a bug. If your repository
+was set up before then, run `/buildhand:setup` again to have bugs marked on the tracker.
+
 ## When one task waits for another
 
 Some tasks cannot be built until another is finished. buildhand calls this a dependency, and records it
 as a link between the two.
 
-- **Finding them.** Mention a dependency when you capture an idea, and buildhand records it. During
+- **Finding them.** Mention a dependency when you capture a bug or an idea, and buildhand records it. During
   Briefing, it looks for others and suggests them. It adds a link only after you say yes.
 - **Seeing them.** Ask `/buildhand:continue` what is next. It shows up to five tasks that are ready, then
   every blocked task with what it waits for.
@@ -82,10 +100,29 @@ Issues, every task is an issue, and you choose how its stage and priority are sh
   GitHub sign-in, and setup gives you the step to allow it.
 
 You can change your mind later. Run `/buildhand:setup` again and it goes through every choice
-with your current answer filled in: labels or a board, which board, how stages and priorities
-match, the task marker (with Jira), how the project is run and tested, the base branch, and how
-changes are merged. Your open tasks follow, with the same stage and priority. The one thing it
-does not change is where tasks are kept.
+with your current answer filled in: where tasks are kept, labels or a board, which board,
+how stages and priorities match, the task marker (with Jira), how the project is run and tested, the
+base branch, and how changes are merged. Your open tasks follow, with the same stage and priority.
+
+### Moving to another tracker
+
+Setup can move your tasks from GitHub Issues to Jira, from Jira to GitHub Issues, or from one Jira
+project to another. It first shows what will move and where, and waits for your yes.
+
+- Every open task moves, with its title, description, stage, priority and the tasks it waits on. A bug stays
+  a bug, and is marked the way the new tracker marks bugs.
+- Finished and dropped tasks stay where they are, unchanged. Their history stays only in the old tracker, so
+  it goes if you shut that tracker down.
+- Each task gets a new ticket with a new key and a link to the original. The original is closed with a
+  link to the new ticket. Comments stay on the original; those not yet reflected in the task's
+  description are added to it.
+- Work in progress carries on from the new ticket, with the same pull request.
+- Before Jira tasks are copied to a public repository, setup lists them, says that anyone will be able
+  to read them, and goes ahead only if you say yes.
+- If a move stops part-way, run setup again and it finishes. Until then you cannot file or continue a
+  task.
+
+It cannot move tasks to another GitHub repository.
 
 `/buildhand:setup` checks each of these and gives you step-by-step instructions for
 anything missing.
@@ -98,7 +135,7 @@ automated accounts.
 
 - Strangers' comments are ignored, and continue tells you how many there were, with a link.
 - A stranger's issue is never a task, even with buildhand's label. Point `/buildhand:continue` at it,
-  and buildhand offers to file the idea as a new task of your own, and shows you the draft first.
+  and buildhand offers to file what it describes as a new task of your own, and shows you the draft first.
 - buildhand never builds on, tries out or merges a stranger's pull request, or one from
   a fork: someone's separate copy of the repository, which people without write access to yours can
   change.
@@ -148,12 +185,14 @@ numbered version.
 
 - Merge without your explicit acceptance, or while a check is failing.
 - Create a repository, or change your Jira project, during setup. Those steps stay with
-  you. The only things setup adds to your GitHub account are its labels and, if you choose
-  a project board, either a new board or the columns, priorities and view your own board
-  lacks, with cards for your tasks. It adds them after you say yes.
+  you. The only things setup adds to your GitHub account are its labels, issues for tasks you move
+  there and, if you choose a project board, either a new board or the columns, priorities and view your
+  own board lacks, with cards for your tasks. It adds them after you say yes.
 - Change a task or a board when you change your setup, before you say yes. Then it updates only
-  its own open tasks: it writes their stage and priority on them, shows them the new way, and
-  takes off only what it put there (its labels, the priority it wrote, its old marker in Jira).
+  its own tasks. When tasks move, it closes their originals with a link. Otherwise it changes only open
+  ones: it writes their stage and priority on them, shows them the new way, and
+  takes off only what it put there (its labels, the priority it wrote, its old marker in Jira and
+  an old mark of a bug). It also marks open bugs as bugs, after a yes.
   If you leave a board behind, it asks whether to take its own cards off, finished tasks'
   included. It never removes other cards or the board.
 - Change your automated test workflow without a yes, when you change the test command or the base
@@ -163,7 +202,7 @@ numbered version.
 
 ## Status
 
-Version 0.2.0. GitHub Issues and Jira are the supported trackers. Task types, hosted
+Version 0.2.0. GitHub Issues and Jira are the supported trackers. Hosted
 previews and other trackers are not included yet.
 
 buildhand is early, and made of written instructions that Claude follows. Its automated tests check
@@ -171,6 +210,7 @@ that the instructions fit together, not that they work when followed. What to kn
 
 - buildhand is built with buildhand, on GitHub Issues with a project board. Do not assume that every
   other combination, Jira in particular, has been tried from start to finish.
+- Moving tasks to another tracker is new, and has not been tried with a real Jira project.
 - In a repository you cannot write to, cofounder cannot see who has write access. It relies on
   GitHub's own note of who is a member, which is a weaker check. Someone who keeps their membership of
   an organisation private counts as a stranger there.

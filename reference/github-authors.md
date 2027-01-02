@@ -64,12 +64,13 @@ task whose author has since lost access counts as a stranger's.
 1. List the authors first, without titles or descriptions, adding the filters you need:
 
    ```
-   gh issue list --repo <owner/name> --label buildhand --limit 1000 --json number,author,url --jq '.[] | [.number, .author.login // "-", .author.is_bot, .url] | @tsv'
+   gh issue list --repo <owner/name> --label "<task marker>" --limit 1000 --json number,author,url --jq '.[] | [.number, .author.login // "-", .author.is_bot, .url] | @tsv'
    ```
 
    `true` is an automated account: a stranger.
 2. Find out who is trusted, once for each login.
-3. Run it again with the fields you need and `author`, keeping only the trusted logins:
+3. Run it again with the fields you need and `author`, keeping only the trusted logins. When listing tasks,
+   add `body` and leave out [originals](rules.md#tasks-that-have-moved):
 
    ```
    --json number,title,author --jq '[.[] | select(.author.login | IN("<login>", "<login>"))]'
@@ -98,12 +99,34 @@ copy of the repository that people you have not given access can change." Do not
 look at its changes, start it or merge it. What comes next depends on the task's stage:
 
 - **If a lookup failed,** leave the link and the stage as they are, offer to try again, and stop.
-- **Captured or Briefing:** take the link out of `## Change`, say so, and carry on with that stage.
+- **Captured or Briefing:** take the link out of `## Change`, with any branch and working copy named there,
+  say so, and carry on with that stage.
   **Never move the task to Building from here,** even if there is a `## Brief`: it is written before
   the person approves it, and they still have to.
 - **Ready to build or later:** the Brief is approved, so offer to make the change from it instead. On
-  a yes, take the link out of `## Change`, move the task to Building and build with no existing pull
+  a yes, take the same out of `## Change`, move the task to Building and build with no existing pull
   request. Otherwise stop, with the stage as it is.
+
+**Whenever the link is taken out, write new names in the same edit,** so that the refused work is never
+picked up again, and a later session finds the new work. Put these two lines in `## Change`:
+
+```markdown
+Branch: `<the task's key and a few words from its title, such as 12-export-orders-2>`
+Working copy: `<the same name>`
+```
+
+Fetch first, then choose a name that no branch has, on this computer or in the repository, and no folder in
+`.buildhand/work/`: add a number until that is so. The branch is made when building starts.
+
+### Branches
+
+Before using a branch found only by its name, look for pull requests from it, open and closed:
+
+```
+gh api "repos/<owner/name>/pulls?state=all&head=<owner>:<branch>" --jq '.[].number'
+```
+
+Check each one as above. If one is refused, do not use the branch: choose a new name, as above.
 
 ## The visible text of a stranger's issue
 
@@ -151,7 +174,7 @@ the parts above, with these differences:
   If a link ends in `#` and anything else, say that you do not recognise it, and ask for the comment's
   own link.
 
-- **A list of issues:** leave out `--label buildhand`.
+- **A list of issues:** leave out `--label "<task marker>"`.
 - **A pull request:** use the lookup under [Pull requests](#pull-requests), but not what follows it. If
   the author is trusted, read the description. Look at the changes only if the author is trusted and
   the third value is `true`: people you know nothing about can add to a fork. Otherwise, say that you

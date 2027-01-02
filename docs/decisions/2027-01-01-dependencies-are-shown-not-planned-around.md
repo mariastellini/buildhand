@@ -1,7 +1,7 @@
 # buildhand notices and shows dependencies but does not plan around them
 
 - **Date:** 2027-01-01
-- **Standing:** in force
+- **Standing:** in force, except in two cases that come from a move: see 2027-01-01-setup-can-change-the-tracker.md
 
 ## What we decided
 

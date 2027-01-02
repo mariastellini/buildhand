@@ -1,6 +1,6 @@
 ---
 name: cofounder
-description: Debate a direction as an opinionated cofounder who pushes back, until the person commits to a decision. Use when someone says "cofounder", "cofounder mode" or "let's decide direction on X". Not when someone only asks for an opinion or some pushback.
+description: Debate a direction as an opinionated cofounder, until the person commits to a decision. Use when someone says "cofounder", "cofounder mode" or "let's decide direction on X". Not when someone only asks for an opinion or some pushback.
 ---
 
 # Cofounder

@@ -5,11 +5,24 @@ What changed in each version of buildhand, newest first. The README says
 
 ## Unreleased
 
+- Capture says whether it thinks a task is a bug or an idea, and you can correct it then or later. A
+  bug's task records what happened, what was expected and how to make it happen again.
+- Bugs are marked on the tracker: with a "bug" label on GitHub, and with Jira's own Bug type, or a "bug"
+  label in a Jira project that cannot use that type. Run `/buildhand:setup` again to turn this on in a
+  repository that is already set up.
+- The Brief for a bug explains its cause in the part you approve. If buildhand cannot make the bug happen,
+  you choose: wait for more detail, drop it, or go ahead on a best guess.
+- Ask what is next, and bugs are marked. You can also ask for only the bugs. Priority alone still sets the
+  order, and tasks filed before this count as ideas until you say that one is a bug.
+- Setup can move your open tasks from GitHub Issues to Jira, from Jira to GitHub Issues, or from one
+  Jira project to another. Each gets a new ticket with the same stage, priority and pull request, a bug
+  stays a bug, and the original is closed with a link. Finished and dropped tasks stay in the old tracker.
 - buildhand starts only when you clearly ask for it. Describing a problem, asking for an opinion, or saying
   "what is next" about something else, should no longer start it. Claude still decides what counts as a clear
   request, so a wrong start is still possible.
-- General words, such as "add a task", start it only in a project that uses buildhand, unless you name
-  buildhand. The commands work as before in every project.
+- General words about tasks or the setup, such as "add a task", "continue 12" or "switch to a project board",
+  should start buildhand only in a project that uses it, unless you name buildhand. A cofounder debate starts
+  in any project, and so do the commands when typed.
 - Setup no longer starts by itself when a project is not set up. You are told to run `/buildhand:setup`.
 
 ## 0.2.0

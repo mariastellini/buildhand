@@ -57,9 +57,11 @@ second.
 
 - **Nothing open:** go to step 4.
 - **Something open:** do not ask. Send every open finding to the builder (the same one if
-  you still hold its id, otherwise a fresh one with
-  [`../builder-brief.md`](../builder-brief.md) and the findings). When it reports
-  `change-ready`, tick the fixed items, add one to `Fix rounds`, and repeat this step.
+  you still hold its id, otherwise a fresh one with everything section 2 of [building.md](building.md) lists,
+  and the findings. That includes the pull request you checked in step 1, and the branch and working copy
+  named in `## Change`). When it reports
+  `change-ready`, tick the fixed items, add one to `Fix rounds`, and repeat this step. If it
+  reports `brief-unclear`, do what [building.md](building.md#3-when-the-builder-reports) says for it.
 
 **After two rounds with findings still open, stop and ask the person.** Explain each
 remaining finding in plain words: what could go wrong for someone using the project, not

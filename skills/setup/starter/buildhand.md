@@ -16,6 +16,7 @@ Setup keeps the block for the tracker in use and removes the other.
 | Repository | `<owner>/<name>` |
 | Task marker | label `buildhand` |
 | Stages and priorities shown with | `labels` or `board` |
+| Bugs marked with | label `bug` |
 
 Setup keeps the part below for the display in use and removes the other. With no display
 setting, buildhand uses labels.
@@ -70,6 +71,7 @@ itself is always written on the ticket under `## Priority`.
 | Site id (`cloudId`) | `<filled in by setup>` |
 | Project key | `<KEY>` |
 | Task marker | label `buildhand` |
+| Bugs marked with | work type `Bug`, or label `bug` if the project cannot use that type |
 
 **Stage map.** Which status on the board shows each stage. Several stages may share a
 status; the exact stage is always written on the ticket under `## Stage`.

@@ -32,6 +32,11 @@ Start one general-purpose helper agent in the foreground. Give it:
 - the pull request link from `## Change`, once you have checked
   [whose it is](../../../reference/github-authors.md#pull-requests), or "none". Never hand over a
   stranger's pull request, or one from a fork;
+- the branch and the working copy named in `## Change`, if it names them: the task has moved, or a
+  pull request was refused. Hand them over only if there is no pull request, or the one there passed that
+  check;
+- the branches and working copies that other open tasks name under `## Change`, or "none", with the
+  instruction never to use them;
 - how the pull request should refer to the task, if the tracker's file says (for GitHub
   Issues, `Refs #<number>` and never "Closes");
 - the instruction: "Do not call the issue tracker. Report back; I update the ticket."
@@ -39,7 +44,8 @@ Start one general-purpose helper agent in the foreground. Give it:
 Keep the builder's id. Checking sends it fixes.
 
 Check whose pull request it is for any link the builder reports that you have not checked yet,
-before writing it into `## Change`.
+before writing it into `## Change`. If the builder reports another branch and working copy than those you
+gave it, or you gave it none, write them there too, in place of any named before.
 
 ## 3. When the builder reports
 
@@ -47,15 +53,16 @@ The builder ends with exactly one of these.
 
 | Report | Meaning | What you do |
 |---|---|---|
-| `change-ready <link>` | The pull request is open and its checks are green | Write the link into `## Change`. Move to **Checking**. Read [checking.md](checking.md) and carry on. |
+| `change-ready <link>` | The pull request is open and its checks are green | Write the link into `## Change`, keeping any branch and working copy named there. Move to **Checking**. Read [checking.md](checking.md) and carry on. |
 | `tests-failing` | It could not get the tests to pass in two attempts | Blocker. See below. |
 | `checks-stuck <link>` | The automated checks did not finish in time | Ask the person whether to wait again. |
 | `base-broken <link>` | The checks fail on something this change did not touch, and the base branch fails too | Blocker: the base branch needs fixing first, as its own task. |
-| `brief-unclear <question>` | The Brief does not say what to do in a case that matters | Move back to Briefing with the question under **Still open**. |
+| `brief-unclear <question>` | The Brief does not say what to do in a case that matters | Move back to Briefing with the question under **Still open**. If the cause in the Brief proved wrong, write that there too, with everything the builder found about it. |
 | `already-merged <link>` | The pull request was merged outside buildhand | Go to the close-out steps in [acceptance.md](acceptance.md). |
 
 If the builder stops responding or fails outright, start a fresh one once with the same
-brief plus "an earlier attempt stopped; reuse any branch or pull request it left". A second
+brief, the names in `## Change` included, plus "an earlier attempt stopped; carry on from what it left on
+this task's branch". A second
 failure is a blocker.
 
 ## Blockers
