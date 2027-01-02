@@ -21,6 +21,9 @@ What changed in each version of buildhand, newest first. The README says
   untrue, the Brief shows the new wording, and both change together.
 - In a project that already uses buildhand, run `/buildhand:setup` again to add the description, or confirm it in
   the next Briefing.
+- In the Claude desktop app, a session's name now starts with the repository's name on GitHub, such as
+  "buildhand | 12: Debate a direction with a cofounder". A session that buildhand named before gets the new
+  format the next time you continue a task in it. A name you chose yourself stays as it is.
 
 ## 0.3.0
 
