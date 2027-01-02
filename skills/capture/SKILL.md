@@ -33,6 +33,11 @@ Take the request to [Start](../continue/SKILL.md#start) in continue, which leads
    out, ask for all that is missing in one question. Do not make up an answer: if they do not know, the
    task says so.
 
+   **If they want to change a setting that buildhand itself relies on,** such as a column of its board or one of
+   its labels, file nothing for it: no task changes these. Point to `/buildhand:setup`. "Rules that hold
+   throughout" in [outside-changes.md](../continue/outside-changes.md#rules-that-hold-throughout) says which
+   settings these are, what setup does about them and what the person changes in the tool.
+
    If they point at an existing GitHub issue, first find out
    [who opened it](../../reference/github-authors.md#who-opened-an-issue), before reading it. If it
    was a stranger, follow [From a stranger's issue](#from-a-strangers-issue).
@@ -60,6 +65,10 @@ Take the request to [Start](../continue/SKILL.md#start) in continue, which leads
 
      **How to make it happen again:** ...
      ```
+
+   **If the task changes the settings of an outside tool,** leave names and addresses from that tool out of the
+   title and the body, as "Outside changes" in [rules.md](../../reference/rules.md#outside-changes) says, and
+   tell the person that you did.
 
 4. **Set the priority.** Propose one of Urgent, Next, Soon or Someday with a one-line
    reason, and let the person change it. Be honest: the priority decides what is worked on

@@ -81,7 +81,7 @@ A task is always in exactly one stage.
 | Building | The change is being made. A [parent](#parents-and-parts) is here until it closes | buildhand |
 | Checking | buildhand is reviewing and fixing its own work | buildhand |
 | Ready to accept | Evidence is ready; waiting for the person | The person |
-| Done | Accepted and merged | Nobody |
+| Done | Accepted and merged. A task of [outside changes](#outside-changes) is accepted only: it has nothing to merge | Nobody |
 | Dropped | Cancelled | Nobody |
 
 There are two gates, and only two, where you stop and wait for the person:
@@ -89,7 +89,8 @@ There are two gates, and only two, where you stop and wait for the person:
 - **The Brief gate**, between Briefing and Ready to build, or Building for a [parent](#parents-and-parts).
 - **The Acceptance gate**, between Ready to accept and Done.
 
-Between the gates you keep going without asking, unless there is a blocker. A blocker is
+Between the gates you keep going without asking, unless there is a blocker or an
+[outside change](#outside-changes) to ask about. A blocker is
 something only the person can resolve, such as a collaborator's comment that would change an approved
 Brief. State it plainly, record it on the ticket, and stop.
 
@@ -115,8 +116,8 @@ heading. A section appears once it has content.
 | `## Priority` | One line: the priority. Only where the tracker's file asks for it |
 | `## Briefing notes` | Two lists: **Settled** and **Still open** |
 | `## Brief` | The approved Brief |
-| `## Change` | The pull request link, and any later ones. When the task has moved, or a pull request was refused, also the branch and the working copy to use |
-| `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date |
+| `## Change` | The pull request link, and any later ones. When the task has moved, or a pull request was refused, also the branch and the working copy to use. For outside changes, a line for each instead: what it is and where it stands |
+| `## Acceptance` | Each check, how it was confirmed, the commit, and the merge date. For outside changes, each check, how it was confirmed and the date of acceptance, without a commit or a merge date |
 | `## Part of` | Only on a part: one line, the parent's key |
 | `## Parts` | Only on a parent: its parts, one on each line |
 | `## Closing note` | Only on a closed parent: what became of each part, and the checks for the whole |
@@ -223,6 +224,25 @@ part. If the tracker refuses to show it, say so and carry on.
   which parts should wait instead. A link someone made by hand does not hold up the parent or its parts.
   It is never blocked, and never carries the [blocked mark](#the-blocked-mark).
 - **A task can wait for a parent.** It is blocked until the parent closes.
+
+## Outside changes
+
+An **outside change** is a change to the settings of a tool outside the repository. It is live as soon as it
+is made. A task makes either outside changes or changes to files, never both. If its Brief has a section
+`### Outside changes`, it goes through the same stages and the same two gates, without a pull request, a
+branch or a working copy.
+
+**Ask for a yes in this session straight before every single outside change,** whatever the stage. These
+questions are not gates. [outside-changes.md](../skills/continue/outside-changes.md) says how to make, check,
+accept and undo them.
+
+**Keep private things from the tool off the ticket,** from capture on: its title and text, the notes, the
+Brief, `## Change` and every comment. That means no screenshot, and no name or address from the tool, such as
+a person's or a channel's. Describe the setting in plain words instead. If you are not sure whether something is private, treat
+it as private.
+
+What setup changes in a tool, and the marks, labels and stages buildhand keeps on its own
+tasks, are not outside changes: they have their own rules.
 
 ## Dependencies
 
@@ -334,7 +354,7 @@ it still carries the task marker**. Do not change, continue or count it: the tas
 - Only ever touch tickets that carry the task marker named in `docs/buildhand.md` and, on GitHub,
   were opened by the owner or a collaborator. Setup finishing a move may also finish an original whose
   marker is already off, and Jira's file names [one exception](tracker-jira.md#the-marker).
-- All building happens in a separate working copy on its own branch. Never build in the
+- All building of files happens in a separate working copy on its own branch. Never build in the
   person's main checkout.
 - Merge only after the person's explicit acceptance in the current session, and only when
   every check on the pull request is green.

@@ -106,8 +106,9 @@ This only reads. Take the old place's settings from `## Tracker` in `docs/buildh
    [Comments](../../reference/github-authors.md#comments) says, and in Jira everyone's. Leave out those
    starting with `[buildhand]` and those the description already reflects. If a lookup fails, stop and
    say so.
-7. **The branch** of each open task that has one. A parent never has one: do not look for it. If `## Change`
-   has a pull request,
+7. **The branch** of each open task that has one. A parent never has one: do not look for it.
+   Nor does a task whose `## Brief` has a section `### Outside changes`. Whatever the Brief says, keep every line
+   about an outside change in `## Change` as it is. If `## Change` has a pull request,
    [check whose it is](../../reference/github-authors.md#pull-requests) first. If a lookup fails, stop and
    say so. **If it may not be used, the task has no branch,** whatever `## Change` says. Otherwise, if there
    is a **Branch** line, keep it. If not, take the branch of the pull request from

@@ -9,6 +9,9 @@ The person is not needed in this stage unless you get stuck.
 | **Writes** | one findings comment on the pull request, kept up to date · fixes, through the builder |
 | **Ends at** | no gate: when nothing is open, carries straight on into Acceptance |
 
+**If the Brief has a section `### Outside changes`,** follow
+[outside-changes.md](../outside-changes.md#checking-read-everything-back) instead.
+
 ## 1. Find the findings comment
 
 First check [whose pull request it is](../../../reference/github-authors.md#pull-requests), if this

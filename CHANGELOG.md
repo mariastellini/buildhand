@@ -3,6 +3,17 @@
 What changed in each version of buildhand, newest first. The README says
 [how to get a new version](README.md#updates).
 
+## Unreleased
+
+- buildhand can carry a task that changes only the settings of an outside tool, such as a tracker or a chat
+  app. It closes without a pull request. The Brief lists every change, and buildhand shows what each setting
+  is now and will become, and asks for your yes, before it changes it.
+- If one of these changes fails or you say no, buildhand stops, says what is live, and lets you try again, skip
+  it, change the Brief or undo what was made. If it cannot make a change itself, it guides you through it.
+- Dropping such a task lists what is live and offers to undo each change.
+- A task that needs both files and outside settings is split in two. No task changes what
+  buildhand itself relies on, such as its board columns and labels: buildhand points to setup instead.
+
 ## 0.3.0
 
 - The tracker shows which tasks are blocked: with a "blocked" label on GitHub, and with the flag on the

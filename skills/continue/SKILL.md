@@ -5,9 +5,9 @@ description: Take one buildhand task forward to the person's next decision. Only
 
 # Continue
 
-Take one task from its current stage towards **Done**, stopping only at the two gates or
-at a blocker. The ticket holds all the state, so this works the same in a fresh session as
-in the one that started the task.
+Take one task from its current stage towards **Done**, stopping only at the two gates, at
+a blocker, or to ask before a change in an outside tool. The ticket holds all the state, so this
+works the same in a fresh session as in the one that started the task.
 
 Read [`../../reference/rules.md`](../../reference/rules.md) first, then the repository's
 `docs/buildhand.md`, `docs/wordbook.md` and the titles in `docs/decisions/`, then
@@ -80,7 +80,8 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    [rules.md](../../reference/rules.md) says with each trusted comment that is not yet reflected on
    the ticket.
 
-6. **Check the pull request.** If `## Change` holds a link, look up
+6. **Check the pull request.** A link in a line about an outside change is an old value, not a pull request:
+   leave it alone. If `## Change` holds a link to a pull request, look up
    [whose it is](../../reference/github-authors.md#pull-requests) before anything else is done with
    it, whichever tracker is in use. If it is a stranger's or comes from a fork, refuse it as
    described there, which also says what comes next. In Captured or Briefing that is only to take the
@@ -145,7 +146,8 @@ blocked task for its Briefing. If it is already at Ready to build or later, step
 
 ## Where each stage goes
 
-A parent goes to [parents.md](parents.md), whatever its stage.
+A parent goes to [parents.md](parents.md), whatever its stage. From Ready to build on, a task whose Brief has a
+section `### Outside changes` goes to [outside-changes.md](outside-changes.md) instead of the files below.
 
 | Stage on the ticket | Read and follow |
 |---|---|
@@ -184,6 +186,10 @@ If the person says to drop a task:
 4. Move the task to Dropped, and add a `[buildhand]` comment with their reason. If others are dropped
    with it, do this for each, starting with the ones that wait for the others.
 5. For each dropped task that was a part, follow [Closing a parent](parents.md#closing-a-parent).
+
+**If `## Change` lists an outside change that is or may be live,** settle each one after step 2 and before any link or
+stage is changed, as [Undoing a change](outside-changes.md#undoing-a-change) says. Do this for every task that is
+dropped with it too.
 
 If a pull request is open, ask whether to close it; never delete a branch without asking.
 
