@@ -25,6 +25,9 @@ These rules hold throughout:
 - **Use the operations in [`../../reference/tracker.md`](../../reference/tracker.md) for both
   places,** each with the file and the settings of its own place. Setup may create, edit and move
   tickets although a move is unfinished.
+- **The blocked mark goes with the task, and never holds up a move.** If it cannot be set or removed, say so
+  and carry on. Whenever a step closes a new ticket, first take its blocked mark off, as Mark blocked does
+  for a finished task. Step 8 does it for the originals.
 - **Send each change once.** If a call fails or its answer is lost, read what is there before sending
   it again. If a tracker refuses because of too many requests, wait as long as it asks.
 - Post no comment on any ticket. What happened is written in the tickets' descriptions.
@@ -55,7 +58,8 @@ ask for a yes there: bring the answers back here.
    apply to a switch without the old tasks.)
 3. **How tasks are shown there.** For GitHub Issues, labels or a project board: step 5a of
    [`SKILL.md`](SKILL.md), and for a board steps 1 to 4 of [`github-board.md`](github-board.md). For
-   Jira, the stage map, the task marker and the priority map: step 5b of [`SKILL.md`](SKILL.md).
+   Jira, the stage map, the task marker and the priority map: step 5b of [`SKILL.md`](SKILL.md). For
+   either, what the blocked mark needs: point 1 of step 5d there.
    Settle these afresh, even if they were recorded for an earlier tracker. Never match an open stage
    (the first six) to a status in Jira's Done category, nor Done or Dropped to one outside it.
 4. **Does it already hold buildhand tasks?** Search the new place, open and closed, for tickets with
@@ -158,8 +162,8 @@ Then show one list of everything that will change, and **wait for a yes:**
 - this project's tasks that are already there, and how open ones will be shown;
 - each of those that waits for a task that moves: its link will be replaced by one to the new ticket;
 - the pull requests that get a note with the new key;
-- that each original is closed with a link to its new ticket and loses buildhand's marker. If the originals
-  are on a public repository, add that the links show the address of the Jira site to anyone;
+- that each original is closed with a link to its new ticket and loses buildhand's marker. Its blocked
+  mark goes too. If the originals are on a public repository, add that the links show the address of the Jira site to anyone;
 - for a board left behind, what happens to it, asked as in section 2 of
   [`change-choices.md`](change-choices.md);
 - the settings that change, with any other choices changed in this run;
@@ -235,7 +239,7 @@ task can be filed or continued. Run `/buildhand:setup` again to finish.
 
 ### Step 2. Make the new place ready
 
-- **Labels:** create those that are missing of the eleven in step 5a of [`SKILL.md`](SKILL.md), with
+- **Labels:** create those that are missing of the twelve in step 5a of [`SKILL.md`](SKILL.md), with
   the marker recorded in **New place**.
 - **A board:** do step 6 of [`github-board.md`](github-board.md), reading and writing the settings in
   **New place**. Use **New board title** for a new board. If the number is `not created yet` and this
@@ -271,6 +275,7 @@ each:
    - `## Priority`: only if the new place is a board, straight after `## Stage`, with the priority from
      the record. Otherwise leave it out.
    - `## Blocked by`: leave it out. Step 4 writes what the task waits on.
+   - `## Blocked mark`: leave it out. It is about the flag on the original.
    - **Comments** that count and are not yet reflected: add each as one line under
      `## Briefing notes`, in a list headed **Comments from before the move:**, with who wrote it, what it
      says in full or faithfully shortened, and its link.
@@ -343,6 +348,8 @@ Only now does every task have a new key. For each row:
    projects have the same key, on two sites, write the new ticket's full link instead of its key.
    **Leave a link to a comment on an original as it is.** In a link with its own text, replace only the
    address, with the new ticket's full link, and never the text.
+3. **The blocked mark.** Use Mark blocked on the new ticket. **With `leave behind`,** a full link to the old place
+   counts as blocking, here and in step 5: do not look it up, and ask nothing.
 
 ### Step 5. Check every new ticket
 
@@ -360,6 +367,7 @@ with the record alone.) Compare:
 - everything it waits on, in either form step 4 allows: a link between the tickets, or the full link under
   `## Blocked by`. What is Done or Dropped is left out, as in section 2. If what it waits on has changed since
   the record was written, correct **Waits on** and the links. Then the link under `## Moved from`;
+- the blocked mark, now that its links are right;
 - the marker, and that the ticket is open.
 
 Put right what is not. Then check the whole:
@@ -432,8 +440,9 @@ gone. On GitHub, if it is no longer a trusted person's issue, leave it, write `l
    says yes, the new ticket stays open.** On a yes, it is Done only if it has `## Acceptance`, and otherwise
    Dropped: follow "Before a task is dropped" in
    [rules.md](../../reference/rules.md#before-a-task-is-dropped), then rewrite `## Stage` and use Move.
-2. Add `## Moved to` at the end of its description, with the full link to the new ticket. Change nothing
-   else in the text.
+2. **Take its blocked mark off,** whether it is open or already closed, and whatever it waits for: on GitHub
+   the label `blocked`, in Jira only a flag with buildhand's note, and the note. Add `## Moved to` at the end
+   of its description, with the full link to the new ticket. Change nothing else in the text.
 3. **Close it,** unless it is closed already. On GitHub, take off the stage and priority labels it carries,
    then `gh issue close <number> --reason "not planned"`. In Jira, move it to the status the old stage map
    gives for Dropped, without adding a label. If there is no way to that one, use the status for Done.

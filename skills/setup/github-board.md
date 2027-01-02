@@ -98,7 +98,7 @@ Say what will be added, and wait for a yes:
 - eight columns, one for each stage: Captured, Briefing, Ready to build, Building, Checking, Ready to accept, Done, Dropped;
 - a priority on each card: Urgent, Next, Soon, Someday;
 - a board view named `Tasks`, which shows the cards in those columns;
-- the label used as the task marker, if the repository lacks it;
+- the label used as the task marker and the label `blocked`, if the repository lacks them;
 - a card for each open task the repository already has, if any. Say how many;
 - the board's details, in `docs/buildhand.md`.
 
@@ -162,6 +162,9 @@ On the yes, go to step 6. Each stage and each priority maps to the option of the
    `docs/buildhand.md`. Then go to step 6. Without a yes to these, change nothing and ask
    step 2's question again.
 
+   Offer the label `blocked` in the same list, if it is missing: it shows which tasks wait for another.
+   They can turn it down and still use the board.
+
 ## 5. Check a board that is already recorded
 
 **If the settings have a section `## Unfinished switch`,** do not use this step: section 5 of
@@ -194,6 +197,9 @@ Read [the board's details](#reading-the-boards-details).
   the cards of the open tasks, wait for a yes, and go to step 6. It skips what is already
   done. If they would rather match a stage or priority to something already on the board,
   go to step 4 point 3.
+
+  A missing label `blocked`, or cards that do not show labels, are not listed here: step 5d of
+  [`SKILL.md`](SKILL.md) settles them.
 
   If there is a **Board view** row, it says what was agreed about the view: follow it, and do not
   ask again. If only the view is missing and there is no **Board setup** line, they may have turned it
@@ -277,7 +283,8 @@ already there**, so that it can be run again after stopping part-way.
    [Adding a board view](#adding-a-board-view). A new project opens as a table, so a new
    board always needs this.
 
-6. **The label,** if it is missing: `gh label create "<task marker>" --repo <owner/name>`.
+6. **The labels** that were agreed and are missing: `gh label create "<task marker>" --repo <owner/name>`,
+   and the same for `blocked`.
 
 7. **The cards of the open tasks.** List the open tasks and set each one's card from the
    stage and priority on its issue, with the Search and "Setting the card" instructions in
@@ -375,8 +382,8 @@ first, since a field added a moment ago is not in an earlier answer.
    add another: go to point 4. If it is the person's own, leave it as it is, and name the new one
    `buildhand tasks` below.
 2. **Write the request** to a temporary file outside the repository. Use the board's `id`, and the
-   `id` of `Title`, of the column field and of the priority field. Leave the priority out if the
-   priority field is `none`:
+   `id` of `Title`, of the column field, of the priority field and of `Labels`, which shows the
+   blocked mark. Leave the priority out if the priority field is `none`:
 
    ```json
    {
@@ -384,7 +391,7 @@ first, since a field added a moment ago is not in an earlier answer.
      "variables": {
        "projectId": "<board id>",
        "name": "Tasks",
-       "fieldIds": ["<Title id>", "<column field id>", "<priority field id>"]
+       "fieldIds": ["<Title id>", "<column field id>", "<priority field id>", "<Labels id>"]
      }
    }
    ```
@@ -393,8 +400,8 @@ first, since a field added a moment ago is not in an earlier answer.
    address is the board's `url` followed by `/views/<number>`.
 4. **Check it.** The request cannot choose the field that makes the columns, so read the board's
    details again and look at that view: its layout is `BOARD_LAYOUT`, its columns
-   (`verticalGroupByFields`) are the stage field in the settings, and it shows the title and, unless
-   it is `none`, the priority field.
+   (`verticalGroupByFields`) are the stage field in the settings, and it shows the title, the labels and,
+   unless it is `none`, the priority field.
 
    If the columns come from another field, give the person the steps to change it by hand: open the
    view's address, then **View**, **Column field**, choose the stage field, and save. If a field is not
@@ -402,6 +409,6 @@ first, since a field added a moment ago is not in an earlier answer.
    not add a second view.** If they would rather leave it, carry on with this view and say what it
    does not show.
 
-If GitHub refuses to add the view, the board still works as a table: give the person the steps to
-do it by hand (open the board, **New view**, **Board**, then show the priority under **View**,
-**Fields**, and save), wait, and check it as in point 4.
+If GitHub refuses to add the view, the board still works as a table: give the person the steps to do
+it by hand (open the board, **New view**, **Board**, then show the priority and the labels under
+**View**, **Fields**, and save), wait, and check it as in point 4.

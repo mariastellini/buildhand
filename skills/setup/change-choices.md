@@ -16,7 +16,9 @@ found, so changing one also means updating every open task. That is a **switch**
 tasks are kept gives each one a new ticket in the new place. That is a **move**, and
 [`move-tasks.md`](move-tasks.md) has its steps.
 
-These rules hold throughout. A move has its own beside them:
+These rules hold throughout. The blocked mark stands outside the first two: it is not a choice, and setup
+corrects it without asking, on closed tasks too, in step 5d of [`SKILL.md`](SKILL.md). A move
+has its own beside them:
 
 - **Nothing is changed before the person says yes** to a list of everything that will
   change: no file, no task, no board.
@@ -111,7 +113,8 @@ Notes on single choices:
   the current one. **Refuse the new marker if any of them is open, or has no `## Stage` section:**
   explain why and ask for another. Finished or dropped ones with `## Stage` are fine: they may be
   this project's own, from before an earlier change. Search again just before step A. Say that
-  finished tasks keep the old marker, so buildhand will no longer list them.
+  finished tasks keep the old marker, so buildhand will no longer list them. Another work type can have
+  other fields, so after the switch step 5d of [`SKILL.md`](SKILL.md) checks Jira's flag again.
 - **Run and test commands.** Try a new command before recording it, and say what happened. If
   the automated test workflow runs the old test command, say so and offer to update it too.
 - **The base branch.** Check that the new one exists on GitHub. If the automated test workflow
@@ -138,8 +141,9 @@ person: it is left as it is.
 **If the tasks move,** use section 3 of [`move-tasks.md`](move-tasks.md#3-say-what-will-move-and-get-one-yes)
 instead of this one. It sends you back here for single points.
 
-**If every answer was kept,** say that nothing changes, change nothing, and go back to setup. If
-the **Board setup** row is there, say again that tasks stay blocked until the board is finished.
+**If every answer was kept,** say that no setting changes, change nothing here, and go back to setup,
+which can still correct blocked marks. If the **Board setup** row is there, say again that tasks stay
+blocked until the board is finished.
 
 **If any change is more than "its row only",** first read the open tasks with the Search
 operation, using the current settings. This only reads. On GitHub, if the lookup of an author
@@ -180,9 +184,11 @@ This is the only yes. On a no, change nothing.
 
 On the yes, in this order:
 
-1. Finish closing the tickets they agreed to close, leaving `## Stage` as it is. On GitHub, take
-   off any stage label, then close the issue: `gh issue close <number> --reason completed` for
-   Done, `--reason "not planned"` for Dropped. In Jira, use Move for that stage.
+1. Finish closing the tickets they agreed to close, leaving `## Stage` as it is. First take off each
+   one's blocked mark with Mark blocked. On GitHub, then take off any stage label and close the issue:
+   `gh issue close <number> --reason completed` for Done, `--reason "not planned"` for Dropped. In Jira,
+   use Move for that stage. Step 5d of [`SKILL.md`](SKILL.md) corrects the tasks that were waiting for
+   it.
 2. Change the rows of the choices marked "its row only", and the test workflow if they agreed
    to that. Touch nothing else.
 3. If the person is keeping the same board and only a match changed: write `## Priority` on any
@@ -212,7 +218,7 @@ written, do step B for it first; in Jira, ask the person for its priority. If a 
 because it says Done or Dropped turns up, name it at the end and offer to close it.
 
 Setup may create, edit and move here although a switch is unfinished. Post no `[buildhand]`
-comment: no task's stage or priority has changed. This is the one exception to the rule on
+comment: no task's stage or priority has changed. This is an exception to the rule on
 comments in [`../../reference/rules.md`](../../reference/rules.md).
 
 ### Step A. Record the switch
@@ -287,7 +293,7 @@ nothing that belongs to the old way yet, except where a ticket can only hold one
   row for a new board. It creates or completes the board, sets a card for every open task and
   removes the **Board setup** and **Board view** rows. If they are already gone, only set the cards
   again.
-- **To labels:** read the repository's labels and create those of the eleven that are missing,
+- **To labels:** read the repository's labels and create those of the twelve that are missing,
   as in step 5a of [`SKILL.md`](SKILL.md). Then give each open task the label for its stage and
   the label for its priority, and take off any other stage or priority label it carries.
 - **In Jira,** for each open ticket and only for what is changing:
@@ -309,8 +315,9 @@ right. If one cannot be made right, stop, say which and why, and leave the secti
 Check each item before removing it, and skip what is already gone.
 
 - **From labels:** on each open task, take off the stage and priority labels it carries, and
-  only those: `gh issue edit <number> --remove-label "<label>"`. Keep the task marker and every other
-  label. That includes `bug`. Do not delete the labels from the repository: finished tasks still carry them.
+  only those: `gh issue edit <number> --remove-label "<label>"`. Keep the task marker, `blocked` and every
+  other label. That includes `bug`. Do not delete the labels from the repository:
+  finished tasks still carry them.
 - **To labels:** remove the `## Priority` section from each open task. The label holds the
   priority from now on, and the section would go out of date.
 - **Cards on the old board is `remove`:** follow

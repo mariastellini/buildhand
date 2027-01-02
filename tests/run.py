@@ -118,7 +118,7 @@ def check_github_reference():
         check(f"`priority: {priority.lower()}`" in labels, f"there is a label for {priority}")
 
     operations = section(reference, "## The operations")
-    for operation in ("Edit description", "Set kind", "Comment", "Link", "Unlink"):
+    for operation in ("Edit description", "Set kind", "Comment", "Link", "Unlink", "Mark blocked"):
         check(f"**{operation}.**" in operations, f"{operation} is described for GitHub")
     for name in ("### With labels", "### With a board"):
         for operation in ("Create", "Read", "Move", "Search"):
@@ -198,8 +198,8 @@ def check_board_setup():
           and "projectV2View { number" in query,
           "the request that adds a view adds a board, and answers with its number")
     check(view.get("variables", {}).get("fieldIds")
-          == ["<Title id>", "<column field id>", "<priority field id>"],
-          "the view's cards show the title, the stage and the priority")
+          == ["<Title id>", "<column field id>", "<priority field id>", "<Labels id>"],
+          "the view's cards show the title, the stage, the priority and the labels")
     check("projectsV2/" not in setup and "html_url" not in setup and "databaseId" not in setup,
           "the address that did not work for a personal board is gone")
 
@@ -221,7 +221,7 @@ def check_changing_choices():
     # Everything the starter records is a choice, unless it is listed here with a reason.
     not_choices = {
         "Repository", "GitHub repository",                # tasks on GitHub stay with the code
-        "Automated checks",                               # found by setup, not chosen
+        "Automated checks", "Blocked flag",               # found by setup, not chosen
         "Bugs marked with",                               # worked out by setup, not chosen
     }
     starter = read("skills/setup/starter/buildhand.md")
@@ -330,7 +330,7 @@ KEY_SENTENCES = [
     ("a Jira marker in use elsewhere is refused", CHOICES, "## 2. Go through every choice",
      "**Refuse the new marker if any of them is open, or has no `## Stage` section:**"),
     ("keeping every answer changes nothing", CHOICES, "## 3. Say what will change, and get one yes",
-     "**If every answer was kept,** say that nothing changes, change nothing, and go back to setup."),
+     "**If every answer was kept,** say that no setting changes, change nothing here, and go back to setup, which can still correct blocked marks."),
     ("changes wait for a yes", CHOICES, "## 3. Say what will change, and get one yes",
      "Then show one list of everything that will change, and **wait for a yes**:"),
     ("a no changes nothing", CHOICES, "## 3. Say what will change, and get one yes",
@@ -367,7 +367,7 @@ KEY_SENTENCES = [
     ("nothing is removed before the check", CHOICES, "### Step D. Check every open task",
      "**Never go on while a task is not shown the new way.**"),
     ("only stage and priority labels come off", CHOICES, "### Step E. Remove the old way",
-     "- **From labels:** on each open task, take off the stage and priority labels it carries, and only those: `gh issue edit <number> --remove-label \"<label>\"`. Keep the task marker and every other label."),
+     "- **From labels:** on each open task, take off the stage and priority labels it carries, and only those: `gh issue edit <number> --remove-label \"<label>\"`. Keep the task marker, `blocked` and every other label."),
     ("the priority section goes with labels", CHOICES, "### Step E. Remove the old way",
      "- **To labels:** remove the `## Priority` section from each open task."),
     ("cards come off only when chosen", CHOICES, "### Step E. Remove the old way",
@@ -402,7 +402,7 @@ KEY_SENTENCES = [
      "1. Read `docs/buildhand.md` again. If it now has a section `## Unfinished switch` or a row Board setup, stop here, before changing anything on the ticket,"),
     ("a stage that is rewritten is carried through", "reference/rules.md", "## Moving a task to a new stage",
      "Once `## Stage` is rewritten, always carry this through"),
-    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The nine operations",
+    ("nothing is created or moved during an unfinished change", "reference/tracker.md", "## The ten operations",
      "**Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the person to finish the change by running `/buildhand:setup` again."),
     ("nothing is merged during an unfinished change", "skills/continue/stages/acceptance.md", "## 6. Merge and close out",
      "Then read `docs/buildhand.md` again: if it has a section `## Unfinished switch` or a row Board setup, do not merge."),
@@ -793,7 +793,7 @@ MOVE_SENTENCES = [
      "**If only the recorded tracker cannot be reached,** follow [When the old tracker cannot be reached]"),
     ("an original is never a task", "reference/rules.md", "## Tasks that have moved",
      "A ticket with a section `## Moved to` is an original, **never a task, even if it still carries the task marker**."),
-    ("search leaves out originals", "reference/tracker.md", "## The nine operations",
+    ("search leaves out originals", "reference/tracker.md", "## The ten operations",
      "**Search** leaves out every ticket with a section `## Moved to`."),
     ("comments brought along are still weighed", "reference/rules.md", "## Whose words count",
      "Treat each line as such a comment that is not yet reflected, then take it off the list."),
@@ -882,8 +882,8 @@ def check_key_sentences():
 
     steps = section(read("reference/rules.md"), "## Moving a task to a new stage")
     first = re.findall(r"^\d\. (.+)$", steps, re.M)
-    check([line.split(" ")[0] for line in first] == ["Read", "Rewrite", "Use"],
-          "the settings are read again before the stage is rewritten")
+    check([line.split(" ")[0] for line in first] == ["Read", "Rewrite", "For", "Use"],
+          "the settings are read before the stage is rewritten, and a mark comes off before the ticket is closed")
     merging = section(read("skills/continue/stages/acceptance.md"), "## 6. Merge and close out")
     check(0 <= merging.find("do\n   not merge") < merging.find("2. Merge the pull request"),
           "the settings are read again before the merge")
@@ -1040,7 +1040,7 @@ def check_author_filters():
 
 def check_author_words():
     words = section(read("docs/wordbook.md"), "## Words")
-    for word in ("Collaborator", "Stranger", "Dependency", "Blocked task", "Ready task"):
+    for word in ("Collaborator", "Stranger", "Dependency", "Blocked task", "Blocked mark", "Ready task"):
         check(f"\n| {word} | " in words, f"the wordbook explains {word}")
 
 
@@ -1220,6 +1220,8 @@ BRIEFING = STAGE_FILES + "briefing.md"
 SPLIT = "## 4. Split it if it is too big"
 BUILDER = "skills/continue/builder-brief.md"
 DEPENDENCY_SENTENCES = [
+    ("the tracker's file decides when a ticket closed by hand is finished", RULES, "## Dependencies",
+     "The tracker's file says how to tell, and decides when someone closed the ticket by hand."),
     ("a link may be offered for removal in two cases only", RULES, "## Dependencies",
      "You may offer to remove a link in two cases only: to an issue that is closed but still blocks because of who closed it, as the GitHub tracker's file describes, and to a ticket that cannot be looked up, once the person says it is finished, as [After a move](#after-a-move) describes."),
     ("an original whose new ticket is out of reach can be let go", RULES, "### After a move",
@@ -1348,7 +1350,7 @@ DEPENDENCY_SENTENCES = [
     ("the tasks waiting for a task can be found in Jira", JIRA, "## The operations",
      'For the tasks waiting for a given task, add `AND statusCategory != Done AND issue in linkedIssues("<its key>", "blocks")`.'),
     ("a search in Jira asks for the links", JIRA, "## The operations",
-     "Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created` and `issuelinks`, in the `full` view: the smaller views leave out the links."),
+     "Ask for the fields `summary`, `description`, `status`, `priority`, `labels`, `issuetype`, `created`, `issuelinks` and, if the settings name one, the flag field, in the `full` view: the smaller views leave out the links."),
     ("capture records a dependency the person mentions", CAPTURE, "## Steps",
      "**If the person said that it waits for another task, or that another task waits for it,** find that task in the same list."),
     ("capture does not ask about dependencies", CAPTURE, "## Steps",
@@ -1418,7 +1420,7 @@ DEPENDENCY_SENTENCES = [
      "Name it, and say that it is not a buildhand task."),
     ("a link is found and deleted in Jira", JIRA, "## The operations",
      "Find the link's own id among B's links, and delete that link, using `discover` to find the tool and the connector's tool for deletions to run it."),
-    ("removing a link looks only at the task that was waiting", "reference/tracker.md", "## The nine operations",
+    ("removing a link looks only at the task that was waiting", "reference/tracker.md", "## The ten operations",
      "**Unlink** needs the marker, and on GitHub a trusted author, only on B, the task that was waiting."),
 ]
 
@@ -1442,6 +1444,247 @@ def check_dependencies():
     check(rows[-1:] == ["## Blocked by"], "the ticket's sections end with what it waits for")
 
 
+# Whole sentences, as for cofounder, about how the tracker shows a blocked task.
+MARK = "### The blocked mark"
+BLOCKED_STEP = "## 2. Fix what is missing"
+BLOCKED_MARK_SENTENCES = [
+    ("the links decide, not the mark", RULES, MARK,
+     "The mark displays the links and is never their source: one added by hand blocks nothing."),
+    ("only tasks are marked", RULES, MARK,
+     "Only buildhand tasks carry it, and never one whose ticket is closed."),
+    ("the mark shows at every open stage", RULES, MARK,
+     "The tracker shows a blocked task with the **blocked mark**, at every open stage."),
+    ("setup corrects marks at its own step", RULES, MARK,
+     "Setup alone does it at [a step of its own](../skills/setup/SKILL.md#2-fix-what-is-missing), not after each Search or Read."),
+    ("the tracker's operations lead to the mark", "reference/tracker.md", "## The ten operations",
+     '"The blocked mark" [there](rules.md#the-blocked-mark) says when to use **Mark blocked**:'),
+    ("on GitHub, only a wrong label is changed", GITHUB, "## The operations",
+     "Work out whether the task is blocked from what it waits for, as below for a Search. Compare that with its labels, ignoring capitals, and act only if they differ:"),
+    ("a closed GitHub task keeps no blocked label", GITHUB, "## The display: labels or a board",
+     "Leave these tasks as they are, apart from a `blocked` label, which never stays on a closed task."),
+    ("in Jira, Read asks for the flag", JIRA, "## The operations",
+     "`getJiraIssue` for the key, asking for description, status, priority, labels, work type and links (the `evidence` view has the links), and for the flag field named in the settings."),
+    ("in Jira, the settings name the flag", JIRA, "## The operations",
+     "The row **Blocked flag** in `docs/buildhand.md` gives its field and option."),
+    ("the mark is settled on every setup run and holds nothing up", SETUP, BLOCKED_STEP,
+     "Do this on every run, once the display or the project is settled. buildhand works without the mark, so nothing here holds up the rest."),
+    ("setup looks for labels on the board's view", SETUP, BLOCKED_STEP,
+     "In [the board's details](github-board.md#reading-the-boards-details), look for `Labels` among the `visibleFields` of the view in the board link."),
+    ("marks are corrected only where tasks can exist", SETUP, BLOCKED_STEP,
+     "**Correct the marks,** if `docs/buildhand.md` already named a tracker when this run started."),
+    ("setup takes marks off closed tasks", SETUP, BLOCKED_STEP, "Then take marks off closed tasks."),
+    ("finding the flag changes nothing in Jira", SETUP, "## Finding Jira's flag", "This only reads the project."),
+    ("no answer about the flag is not taken for a no", SETUP, "## Finding Jira's flag",
+     "**An answer without any editable fields means that you could not tell,** never that the field is not offered: go on to 2."),
+    ("a project without a ticket uses the fallback", SETUP, "## Finding Jira's flag", "Do the same if there is no such ticket."),
+    ("setup falls back to the work type's fields", SETUP, "## Finding Jira's flag",
+     "**What the work type has.** With the connector's `executeRead`, get the work type's id from `listJiraProjectIssueTypesMetadata`, then its fields from `getJiraIssueTypeMetaWithFields`, with `requiredFieldsOnly: false` and `maxResults: 200`. Fetch every page."),
+    ("the fallback is not taken for proof", SETUP, "## Finding Jira's flag",
+     "This list is for creating a ticket, so only finding Flagged there counts: **if it is missing, you still could not tell.**"),
+    ("bugs with a work type of their own are looked at too", SETUP, "## Finding Jira's flag",
+     "If bugs are marked with the work type `Bug`, look for that type too: Flagged listed for either counts as found."),
+    ("the board check leaves the label to its own step", BOARD, "## 5. Check a board that is already recorded",
+     "A missing label `blocked`, or cards that do not show labels, are not listed here: step 5d of [`SKILL.md`](SKILL.md) settles them."),
+    ("the README says the mark can be wrong for a while", "README.md", "## When one task waits for another",
+     "Nothing runs in the background: after you change something by hand, the mark is corrected the next time a buildhand command reads the open tasks."),
+    ("the README says flags set by others stay", "README.md", "## When one task waits for another",
+     "In Jira, buildhand never removes a flag that someone else set."),
+    ("a changed link updates the mark", RULES, MARK,
+     "**After adding or removing a link,** on the task that waits."),
+    ("a finished or dropped task updates its own mark and those waiting", RULES, MARK,
+     "**Before a task is closed as Done or Dropped,** on that task, which loses its mark. **After it,** on each task that was waiting for it."),
+    ("reading the tasks corrects their marks", RULES, MARK,
+     "**After every Search or Read,** on each buildhand task it returned, now that you know what it waits for."),
+    ("corrected marks are said", RULES, MARK,
+     'Say in one line which marks you corrected, such as "I corrected the blocked mark on #4 and #7".'),
+    ("a link that cannot be looked up keeps the mark", RULES, MARK,
+     "A link that cannot be looked up counts as blocking, so the mark stays."),
+    ("a mark that cannot be set holds nothing up", RULES, MARK,
+     "**If a mark cannot be set or removed,** say so and why, once in a session, and carry on."),
+    ("a task without its mark is still blocked", RULES, MARK,
+     "The links still decide whether the task is blocked."),
+    ("a move to Done or Dropped leads to the marks", RULES, "## Moving a task to a new stage",
+     "After a move to Done or Dropped, update the marks of the tasks that were waiting for it, as [The blocked mark](#the-blocked-mark) says."),
+    ("a task's own mark comes off before it is closed", RULES, "## Moving a task to a new stage",
+     "For Done or Dropped, take off the task's own blocked mark with the tracker's Mark blocked operation, before the ticket is closed."),
+    ("a missing label or setting leads to setup", RULES, MARK,
+     "If what the mark needs is missing, suggest running `/buildhand:setup` again."),
+    ("a corrected mark needs no comment", RULES, "## The ticket is the state store",
+     "Post one whenever a session ends with the ticket changed, unless only its blocked mark was corrected."),
+    ("correcting marks needs no yes", RULES, MARK, "This needs no yes."),
+    ("naming the session corrects no mark", CONTINUE, "## Start", "This lookup corrects no blocked mark."),
+    ("acceptance updates the marks", STAGE_FILES + "acceptance.md", "## 6. Merge and close out",
+     "Update the blocked mark on each of them,"),
+    ("what is next says which marks were corrected", CONTINUE, "## What is next",
+     "Say which blocked marks were corrected, or that the mark is missing,"),
+    ("a missing label is said and not created while working", GITHUB, "## The operations",
+     "If the repository has no such label, GitHub refuses and changes nothing: say that the mark is missing and suggest running `/buildhand:setup` again. Do not create the label from here."),
+    ("a board allows the marker, blocked and bug, and no other label", GITHUB, "### With a board",
+     "The marker, `blocked` and, on a bug, the label `bug` are the only labels buildhand uses: never add a stage or priority label."),
+    ("a flag set by someone else stays", JIRA, "## The operations", "**Never clear a flag without that section.**"),
+    ("the ticket records whose flag it is", JIRA, "## The operations",
+     "People use the flag too, so the ticket records when it is buildhand's: a section `## Blocked mark`, in the place the table in [rules.md](rules.md#the-ticket-is-the-state-store) gives it, with the line `Flag set by buildhand, <date>`."),
+    ("the values that set and clear the flag", JIRA, "## The operations",
+     'Change the flag and the section in one `editJiraIssue` call, so that neither is saved without the other: in `fields`, the field\'s id with the value `[{"name": "<option>"}]` to set it or `null` to clear it, and the full description, written as Edit description says.'),
+    ("a changed flag is read back", JIRA, "## The operations", "Then read the ticket and check both."),
+    ("a mark is decided from a fresh read", JIRA, "## The operations",
+     "**When something has to change, read the ticket again first,** and decide from that what to do:"),
+    ("a closed Jira ticket counts as not open for the mark", JIRA, "## The operations",
+     "A task is open here if neither its status nor its `## Stage` says that it is finished."),
+    ("a description is read straight before it is changed", JIRA, "## The operations",
+     "Read the ticket straight before, and send the whole text back with one section changed, in the format `appliedContentFormat` says it came in."),
+    ("a description that came as HTML is sent as HTML", JIRA, "## The operations",
+     "For `html`, write the section as HTML too, and pass `contentFormat: html`: sent as Markdown, images, mentions and panels would be lost."),
+    ("a card that cannot be flagged is explained", JIRA, "## The operations",
+     "If it says `none`, say that the card cannot be flagged and give the reason in the row."),
+    ("a mark that cannot be shown is mentioned only when it matters", JIRA, "## The operations",
+     "In both cases, say it only if there is a blocked task, and change nothing."),
+    ("a Jira task closed by hand is named", JIRA, "## The operations",
+     'If its status is in Jira\'s done category but its stage is not Done or Dropped, it still blocks. Say so, such as "KEY-3 is closed in Jira, but its stage is still Building".'),
+    ("a refused flag does not stop the work in Jira", JIRA, "## If something is missing",
+     "The blocked mark is the exception: carry on, as [The blocked mark](rules.md#the-blocked-mark) says."),
+    ("a refused label does not stop the work on GitHub", GITHUB, "## If something is missing",
+     "For the blocked mark alone, nothing here stops the work: see [The blocked mark](rules.md#the-blocked-mark)."),
+    ("a label added by hand comes off", GITHUB, "## The operations",
+     "The label is buildhand's own on its tasks, so one added by hand to a task that is not blocked comes off."),
+    ("the flag and its record are saved together", JIRA, "## The operations",
+     "Change the flag and the section in one `editJiraIssue` call, so that neither is saved without the other:"),
+    ("a Jira project without the setting keeps working", JIRA, "## The operations",
+     "If the row is missing, or its value is still in angle brackets, say that the mark is not set up, and suggest running `/buildhand:setup` again."),
+    ("setup looks for the label", SETUP, BLOCKED_STEP,
+     "**GitHub Issues:** the label `blocked`, in any capitals,"),
+    ("setup checks that cards show labels", SETUP, BLOCKED_STEP,
+     "**A project board, as well:** the cards have to show labels."),
+    ("setup offers to add the label", SETUP, BLOCKED_STEP,
+     "If it is missing and was not already turned down in this run, offer to add it, and on a yes run `gh label create blocked --repo <owner/name>`."),
+    ("setup warns before it takes off a label someone added", SETUP, BLOCKED_STEP,
+     "If it was already there, and an open task carries it without being blocked, say before point 2 that buildhand uses this label and takes it off."),
+    ("setup says how to show labels on cards", SETUP, BLOCKED_STEP,
+     "If it is not there, give the steps: open the view, then **View**, **Fields**, choose **Labels**, and save."),
+    ("a board without columns is checked too", SETUP, BLOCKED_STEP,
+     "If the link names none, use the first view with layout `BOARD_LAYOUT`, or the first view of any layout if there is no such view."),
+    ("setup checks Jira's flag on every run", SETUP, BLOCKED_STEP,
+     "On every run, whatever it says, follow [Finding Jira's flag](#finding-jiras-flag):"),
+    ("marks are left alone during an unfinished change", SETUP, BLOCKED_STEP,
+     "Skip this while it has a section `## Unfinished switch` or a row Board setup."),
+    ("setup looks only at tasks when it clears closed ones", SETUP, BLOCKED_STEP,
+     "Look only at tickets with the task marker, and use Mark blocked on each one found:"),
+    ("setup clears closed GitHub tasks, but not strangers'", SETUP, BLOCKED_STEP,
+     "**GitHub Issues:** `gh issue list` with `--state closed --label \"<task marker>\" --label blocked`, as [Lists of issues](../../reference/github-authors.md#lists-of-issues) says, leaving out strangers'."),
+    ("setup finds closed Jira tasks with a flag", SETUP, BLOCKED_STEP,
+     "**Jira,** if a flag field is recorded: the marker's filter with `AND statusCategory = Done AND cf[<number in the field's id>] is not EMPTY`."),
+    ("setup clears only buildhand's flags", SETUP, BLOCKED_STEP, "Only flags with buildhand's note come off."),
+    ("setup looks for the flag among the fields that can be edited", SETUP, "## Finding Jira's flag",
+     "**What can be edited.** Call `getJiraIssue` with `includeEditableFields` on a ticket of that work type."),
+    ("the setting for the flag is kept up to date", SETUP, "## Finding Jira's flag",
+     "If that differs from the row, or the row is missing or still in angle brackets, say what you found, and write the row on a yes,"),
+    ("a changed marker checks the flag again", CHOICES, "## 2. Go through every choice",
+     "Another work type can have other fields, so after the switch step 5d of [`SKILL.md`](SKILL.md) checks Jira's flag again."),
+    ("changing choices names the mark as the exception", CHOICES, "# Changing the choices",
+     "The blocked mark stands outside the first two: it is not a choice, and setup corrects it without asking, on closed tasks too, in step 5d of [`SKILL.md`](SKILL.md)."),
+    ("setup names the mark as the exception", SETUP, "# Setup", "Only blocked marks are corrected without asking."),
+    ("the README names the mark as the exception", "README.md", "## What buildhand will not do",
+     "The exception is the blocked mark, which buildhand corrects on its own tasks without asking, in setup too."),
+    ("the README says a label added by hand comes off", "README.md", "## When one task waits for another",
+     'On GitHub, a "blocked" label you add to a task that is not blocked comes off.'),
+    ("the README says that closing by hand in Jira releases nothing", "README.md", "## When one task waits for another",
+     "**Closing a task by hand in Jira** does not release the tasks waiting for it: its stage on the ticket decides."),
+    ("a board's setup creates the labels", BOARD, "## 6. Make the changes",
+     "**The labels** that were agreed and are missing: `gh label create \"<task marker>\" --repo <owner/name>`, and the same for `blocked`."),
+    ("a board someone has is offered the label", BOARD, "## 4. Agree how to use a board they already have",
+     "Offer the label `blocked` in the same list, if it is missing: it shows which tasks wait for another."),
+    ("the mark goes along in a move and never holds it up", MOVE, "# Moving the tasks to another tracker",
+     "**The blocked mark goes with the task, and never holds up a move.** If it cannot be set or removed, say so and carry on."),
+    ("a move takes the mark off before it closes a ticket", MOVE, "# Moving the tasks to another tracker",
+     "Whenever a step closes a new ticket, first take its blocked mark off, as Mark blocked does for a finished task."),
+    ("an original loses its mark, open or closed, before it is linked", MOVE, "### Step 8. Close the originals",
+     "**Take its blocked mark off,** whether it is open or already closed, and whatever it waits for: on GitHub the label `blocked`, in Jira only a flag with buildhand's note, and the note. Add `## Moved to`"),
+    ("links to a place left behind count as blocking, unasked", MOVE, "### Step 4. Set the links",
+     "**With `leave behind`,** a full link to the old place counts as blocking, here and in step 5: do not look it up, and ask nothing."),
+    ("a move settles what the mark needs", MOVE, "## 1. Settle the new place",
+     "For either, what the blocked mark needs: point 1 of step 5d there."),
+    ("a moved task does not copy the note about a flag", MOVE, "### Step 3. Make a ticket for every task",
+     "`## Blocked mark`: leave it out. It is about the flag on the original."),
+    ("a moved task gets its mark once its links are set", MOVE, "### Step 4. Set the links",
+     "**The blocked mark.** Use Mark blocked on the new ticket."),
+    ("a moved task's mark is checked", MOVE, "### Step 5. Check every new ticket", "the blocked mark, now that its links are right;"),
+    ("a move creates all the labels", MOVE, "### Step 2. Make the new place ready",
+     "**Labels:** create those that are missing of the twelve in step 5a of [`SKILL.md`](SKILL.md),"),
+    ("a switch to labels creates all of them", CHOICES, "### Step C. Show every open task the new way",
+     "**To labels:** read the repository's labels and create those of the twelve that are missing,"),
+    ("setup corrects the marks", SETUP, BLOCKED_STEP,
+     "Otherwise list the open tasks with Search, use Mark blocked on each, and say in one line which were corrected."),
+    ("setup says what an administrator can do", SETUP, "## Finding Jira's flag",
+     'If it is `none`, say that the flag is not on the project\'s edit screen, that a Jira administrator can add "Flagged" there, and that running setup again then picks it up.'),
+    ("closing a stuck task takes off its mark", CHOICES, "## 3. Say what will change, and get one yes",
+     "First take off each one's blocked mark with Mark blocked."),
+]
+
+
+def check_blocked_mark():
+    for name, path, heading, sentence in BLOCKED_MARK_SENTENCES:
+        check(has_sentence(section(read(path), heading), sentence), name)
+
+    listed = re.findall(r"^\| \*\*(.+?)\*\* \|", section(read("reference/tracker.md"), "## The ten operations"), re.M)
+    check(len(listed) == 10 and "Mark blocked" in listed, "the tracker's ten operations include Mark blocked")
+    github = section(read(GITHUB), "## The operations").partition("**Mark blocked.**")[2].partition("**What each")[0]
+    github = " ".join(github.split())
+    check('- blocked, and the issue and its `## Stage` still open, without the label: `gh issue edit <number> --add-label "blocked"`' in github
+          and '- anything else, with the label: `gh issue edit <number> --remove-label "blocked"`' in github,
+          "on GitHub, the label is added to a blocked task and taken off any other")
+    stored = dict(table(section(read(GITHUB), "## The display: labels or a board"), "What", "How it is stored"))
+    check("`blocked`" in stored.get("The blocked mark", ""), "on GitHub, the mark is the label blocked")
+    checklist = section(read(SETUP), "## 1. Check everything, then show the checklist")
+    check("what the blocked mark needs, as in point 1 of step 5d, is there, only reading |" in checklist,
+          "the first checklist looks at what the mark needs")
+    sections = re.findall(r"^\| `(## [^`]+)` \|", section(read(RULES), "## The ticket is the state store"), re.M)
+    check("## Blocked mark" in sections, "the ticket's sections include whose flag it is")
+    board = section(section(read(GITHUB), "## The operations"), "### With a board").partition("**Search.**")[2]
+    fetched = re.findall(r"--json (\S+) --jq [^\n]*select\(\.author", board)
+    check(len(fetched) == 1 and "labels" in fetched[0].split(","), "with a board, Search fetches the labels")
+
+    # Flagged or not, blocked or not, recorded or not: what happens to the flag in Jira.
+    rows = [[cell.strip() for cell in line.strip("|").split("|")]
+            for line in section(read(JIRA), "## The operations").splitlines()
+            if re.match(r"\| (blocked and open|anything else) ", line)]
+    actions = {}
+    for task, flagged, record, action in rows:
+        for flag in (("yes", "no") if flagged == "either" else (flagged,)):
+            for kept in (("there", "missing") if record == "either" else (record,)):
+                actions.setdefault((task.startswith("blocked"), flag, kept), []).append(action)
+    check(len(actions) == 8 and all(len(found) == 1 for found in actions.values()),
+          "in Jira, every case of a flag has exactly one answer")
+    clears = [case for case, found in actions.items() if found[0].startswith("clear")]
+    check({case: found[0].split(":")[0].split(". ")[0] for case, found in actions.items()} == {
+        (True, "no", "missing"): "set the flag and add the section",
+        (True, "no", "there"): "set the flag again",
+        (True, "yes", "missing"): "nothing",
+        (True, "yes", "there"): "nothing",
+        (False, "yes", "there"): "clear the flag and remove the section",
+        (False, "no", "there"): "remove the section",
+        (False, "yes", "missing"): "nothing",
+        (False, "no", "missing"): "nothing",
+    }, "in Jira, each case of a flag has the right answer")
+    sets = {case for case, found in actions.items() if found[0].startswith("set")}
+    check(clears == [(False, "yes", "there")], "in Jira, only buildhand's own flag is cleared")
+    check(sets == {(True, "no", "missing"), (True, "no", "there")}, "in Jira, a blocked task without a flag gets one")
+
+    jira = dict(table(section(read("skills/setup/starter/buildhand.md"), "### Jira"), "Setting", "Value"))
+    check("option `" in jira.get("Blocked flag", "") and "`none: <why>`" in jira.get("Blocked flag", ""),
+          "the settings starter has a place for Jira's flag, or for why there is none")
+    found = dict(table(section(read(SETUP), "## Finding Jira's flag"), "The answer", "Record as **Blocked flag**"))
+    check(len(found) == 3 and "customfield_" in found.get("Flagged is listed", "")
+          and found.get("1 lists fields, but not Flagged") == "`none: not on the edit screen`"
+          and found.get("1 could not tell, and 2 does not list Flagged")
+          == "nothing: leave the row as it is, or out if there is none. Say that you could not tell, "
+             "and that setup will look again once there is a task",
+          "setup records the flag's field, or why there is none")
+    labels = read(SETUP).partition("*Labels.*")[2].partition("*A project board.*")[0]
+    check("`blocked`" in labels, "setup creates the label with the others")
+    check("- the label used as the task marker and the label `blocked`, if" in section(read(BOARD), "## 3. Agree a new board"),
+          "a new board comes with the label")
+
+
 # Whole sentences, as for cofounder, about telling bugs from ideas.
 KINDS = "## Bugs and ideas"
 LOOK = "## 2. Look before asking"
@@ -1460,7 +1703,7 @@ BUG_SENTENCES = [
      "**If a bug cannot be marked,** never hold up the task for it."),
     ("a missing mark is said, and setup suggested", RULES, KINDS,
      "Write `## Kind` all the same, say that the mark is missing and why, and suggest running `/buildhand:setup` again, which adds it."),
-    ("the kind is read from the ticket, not from the mark", "reference/tracker.md", "## The nine operations",
+    ("the kind is read from the ticket, not from the mark", "reference/tracker.md", "## The ten operations",
      "**The kind is always read from `## Kind` in the description,** by Read and by Search, and never from the mark."),
     ("a bug's label is checked before it is used on GitHub", GITHUB, "## The operations",
      "If either is missing, leave only that label out, and say that the mark is missing,"),
@@ -1858,6 +2101,7 @@ check_author_words()
 check_cofounder()
 check_session_name()
 check_dependencies()
+check_blocked_mark()
 check_bugs()
 check_every_skill_is_listed()
 check_no_choice_is_final()

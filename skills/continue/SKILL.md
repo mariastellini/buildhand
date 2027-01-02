@@ -88,9 +88,10 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    Replace the name only in these two cases:
    - the brackets say `auto-generated title`;
    - they say `title set by an agent`, and the current name is one buildhand gave. It is if this
-     conversation shows this step giving the session exactly that name. Otherwise it is only if the
-     name is a task's key, a colon and exactly the title that task has on the tracker: look it up,
-     using Read without the comments. A name the person asked you to set is theirs.
+     conversation shows this step giving the session exactly that name. Otherwise it is only if the name
+     is a task's key, a colon and exactly the title that task has on the tracker: look it up, using Read
+     without the comments. This lookup corrects no blocked mark. A name the person asked you to set is
+     theirs.
 
    **In every other case the name is the person's: leave it, and do not ask about it.** That includes
    any other wording, and any doubt. To replace it, call `mcp__ccd_session_mgmt__set_session_title`
@@ -118,8 +119,9 @@ show the same two lists with only the bugs in them, and every ready bug, not jus
 If a list is empty, say so. If blocked tasks wait on each other, follow
 "Loops" in [rules.md](../../reference/rules.md#loops).
 
-Then ask which one to take. They can pick a blocked task for its Briefing. If it is already at Ready to
-build or later, step 3 above stops it.
+Say which blocked marks were corrected, or that the mark is missing, as [The blocked
+mark](../../reference/rules.md#the-blocked-mark) says. Then ask which one to take. They can pick a
+blocked task for its Briefing. If it is already at Ready to build or later, step 3 above stops it.
 
 ## Where each stage goes
 

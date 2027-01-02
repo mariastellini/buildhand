@@ -5,6 +5,11 @@ What changed in each version of buildhand, newest first. The README says
 
 ## Unreleased
 
+- The tracker shows which tasks are blocked: with a "blocked" label on GitHub, and with the flag on the
+  card in Jira. buildhand keeps this up to date, and corrects it whenever it reads the open tasks. In
+  Jira, it never removes a flag that someone else set. On GitHub, a "blocked" label added by hand to a
+  task that is not blocked comes off.
+- Run setup again in a repository that already uses buildhand, to add the label or find Jira's flag.
 - Capture says whether it thinks a task is a bug or an idea, and you can correct it then or later. A
   bug's task records what happened, what was expected and how to make it happen again.
 - Bugs are marked on the tracker: with a "bug" label on GitHub, and with Jira's own Bug type, or a "bug"
