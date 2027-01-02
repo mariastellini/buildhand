@@ -51,7 +51,7 @@ parent:** it keeps its work type, and only `## Parts` and `## Part of` show what
 else differs. Never make a new Epic in its place. `## Parts` makes a ticket a parent, never the work type:
 someone's own Epic is not one.
 
-The original can become an Epic only if all of these are true. Look them up first, only by reading:
+The split task can become an Epic only if all of these are true. Look them up first, only by reading:
 
 - the task marker is a label. If it is a work type, buildhand finds its tasks by that type, and an Epic cannot
   have another;
@@ -170,16 +170,23 @@ If the row is missing, or its value is still in angle brackets, say that the mar
 suggest running `/buildhand:setup` again. If it says `none`, say that the card cannot be flagged and
 give the reason in the row. In both cases, say it only if there is a blocked task, and change nothing.
 
-**Mark parent.** If the ticket is an Epic already, do nothing. Otherwise check what
-[Parents as Epics](#parents-as-epics) asks for, then change the work type to `Epic` with `editJiraIssue`, and
-read the ticket back: the work type, the marker, the priority, the status and the description. If the status
-changed, use Move for the stage in `## Stage`. If a check fails or Jira refuses, it stays an ordinary parent:
-**say which, in plain words.** Do not try another way, and do not ask the person to choose.
+**Mark parent.** If the ticket is an Epic already, do only points 3 and 4. Do not try another way than this, and
+do not ask the person to choose.
 
-**Set parent.** Only if the parent is an Epic; for an ordinary parent there is nothing to show. Set the part's
-field `parent` to the parent's key with `editJiraIssue`, or clear it when no parent is given, and read it
-back. If the part is inside another Epic, someone put it there: leave it, and say so. If Jira refuses, say so:
-the tickets still say what belongs together.
+1. Check what [Parents as Epics](#parents-as-epics) asks for. If something is not so, change nothing: the ticket
+   stays an ordinary parent. **Say why, in plain words.**
+2. Write down the work type, the marker, the priority and the description, then change the work type to `Epic`
+   with `editJiraIssue`. If Jira refuses, the ticket stays an ordinary parent: say why.
+3. Read the ticket back. **Put back whatever was lost** of the marker, the priority and the description. If the
+   status does not fit `## Stage`, use Move.
+4. **If something cannot be put right, change the work type back** to what it was, read the ticket again, put
+   right what you can, and say what happened. It is an ordinary parent then. If Jira does not change it back
+   either, say what the person has to change in Jira, and do not use Set parent for its parts.
+
+**Set parent.** Only if the parent is an Epic, and Mark parent did not fail on it; for an ordinary parent
+there is nothing to show. Set the part's field `parent` to the parent's key with `editJiraIssue`, or clear it
+when no parent is given, and read it back. If the part is inside another Epic, someone put it there: leave it,
+and say so. If Jira refuses, say so: the tickets still say what belongs together.
 
 **The parts of a parent.** Read the keys under `## Parts`. Those in the list of open tasks are open. For any
 other, look up its marker and `## Stage`. Never take a part from what Jira shows inside the Epic.

@@ -19,7 +19,7 @@ What changed in each version of buildhand, newest first. The README says
   you choose: wait for more detail, drop it, or go ahead on a best guess.
 - Ask what is next, and bugs are marked. You can also ask for only the bugs. Priority alone still sets the
   order, and tasks filed before this count as ideas until you say that one is a bug.
-- When a task is split, you can keep the original open as the parent of its parts, or drop it as before.
+- When a task is split, you can keep it open as the parent of its parts, or drop it as before.
   buildhand always offers both and recommends one. A parent holds a short Brief for the whole, which you
   approve once.
 - On GitHub a parent shows its parts as sub-issues, with how many are finished. In Jira it is an Epic with the

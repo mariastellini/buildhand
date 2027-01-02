@@ -5,7 +5,6 @@ What to do with a parent, and when one of its parts is added, made a separate ta
 throughout. A parent is made only by [a split](stages/briefing.md#4-split-it-if-it-is-too-big).
 
 Before anything else here, finish what a stop left half done, as in point 1 of
-[Continuing a parent](#continuing-a-parent). Before anything else here, finish what a stop left half done, as in point 1 of
 [Continuing a parent](#continuing-a-parent). "Closing" below always means [Closing a parent](#closing-a-parent).
 
 ## Continuing a parent
@@ -16,7 +15,8 @@ Never follow a stage's file for a parent: it has nothing to build, check or acce
    - `## Parts` says `Not all parts are made yet.`: move the parent to Building and use Mark parent, if that is
      still to be done, then follow steps 4 to 6 of
      [the split](stages/briefing.md#4-split-it-if-it-is-too-big), adding only what is missing.
-   - **Settled** says that the parent is being dropped: carry on with [Dropping a parent](#dropping-a-parent).
+   - **Settled** says that the parent is being dropped: carry on from step 5 of
+     [Dropping a parent](#dropping-a-parent), with the answers noted there.
 2. **Look up every part,** as "Parents and parts" in
    [rules.md](../../reference/rules.md#parents-and-parts) says, and correct the list if it does not match.
 3. If no part is open, follow Closing, and stop.
@@ -29,7 +29,8 @@ Never follow a stage's file for a parent: it has nothing to build, check or acce
 ## Adding a part
 
 Only to an open parent, and only as a new task. If the person names a task that exists already, say that it
-cannot become a part, and leave it as it is.
+cannot become a part, and leave it as it is. If the task it should belong to is not a parent, say so, and offer
+to file a task of its own instead.
 
 1. Draft the part with steps 1 to 4 of [capture](../capture/SKILL.md#steps). Propose the parent's priority.
    If something should wait for the part, or the part for something, check for
@@ -62,15 +63,19 @@ parent, and take the part's line out of `## Parts` and out of the list in the Br
    - **Drop it too.**
    - **Keep it** as a task of its own.
 2. Find the tasks waiting for the parent, and for each part that will be dropped. Ask about each as in
-   [Dropping a task](SKILL.md#dropping-a-task). A part that is dropped too needs no answer there.
+   [Dropping a task](SKILL.md#dropping-a-task), which also covers one that is the last open part of another
+   parent. A part that is dropped too needs no answer there.
 3. Confirm everything once. Until every question has an answer and the drop is confirmed, change nothing.
 4. Note under **Settled** on the parent that it is being dropped, with the reason and every answer. From here
-   until step 7, never follow Closing.
-5. Change the links that were agreed.
+   until step 8, never follow Closing for this parent.
+5. Change the links that were agreed, adding new ones before removing old ones.
 6. [Take each part that is kept out of the parent](#taking-a-part-out-of-its-parent), and post a
-   `[buildhand]` comment on it. Move each of the others to Dropped, with a comment that gives the reason.
-   Ask about its open pull request as for any dropped task.
-7. Move the parent to Dropped, and add a `[buildhand]` comment with the reason.
+   `[buildhand]` comment on it.
+7. Move every other unfinished part, and every waiting task that is dropped too, to Dropped. Start with the ones
+   that wait for the others, and add a `[buildhand]` comment with the reason to each. Ask about an open pull
+   request as for any dropped task.
+8. Move the parent to Dropped, and add a `[buildhand]` comment with the reason.
+9. For each dropped task that was a part of another parent, follow Closing for that parent.
 
 ## Closing a parent
 

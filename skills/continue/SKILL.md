@@ -27,7 +27,7 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    [Dropping a task](#dropping-a-task) or
    [Changing what a task waits for](#changing-what-a-task-waits-for) after step 2, unless the ticket
    does not carry the task marker or its stage is already Done or Dropped. If they want to add a part to a
-   parent, or to make a part a separate task, go in the same way to [parents.md](parents.md). If they say that
+   task, or to make a part a separate task, go in the same way to [parents.md](parents.md). If they say that
    it is really
    a bug, or an idea after all, go to
    [Changing whether a task is a bug](#changing-whether-a-task-is-a-bug) after step 2, whatever its
@@ -112,8 +112,13 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
 
 ## What is next
 
-**Leave out every parent:** it has nothing to take. If none of a parent's parts is among the open tasks, first
-see whether it can [close](parents.md#closing-a-parent).
+**Leave out every parent:** it has nothing to take. Look at each one all the same:
+
+- **If something was left half done,** because `## Parts` says `Not all parts are made yet.` or **Settled** says
+  that it is being dropped: name it apart from the two lists below, say what is not finished, and offer to
+  [continue](parents.md#continuing-a-parent) it.
+- **Otherwise, if none of its parts is among the open tasks,** first see whether it can
+  [close](parents.md#closing-a-parent).
 
 Search the open tasks for "what is next", and show two lists, both in priority order:
 
@@ -174,7 +179,6 @@ If the person says to drop a task:
    Add any new link first, then remove the old one, with the drop as the reason.
 4. Move the task to Dropped, and add a `[buildhand]` comment with their reason. If others are dropped
    with it, do this for each, starting with the ones that wait for the others.
-
 5. For each dropped task that was a part, follow [Closing a parent](parents.md#closing-a-parent).
 
 If a pull request is open, ask whether to close it; never delete a branch without asking.

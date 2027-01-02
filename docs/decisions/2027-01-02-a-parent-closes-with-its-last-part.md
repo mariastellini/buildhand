@@ -18,13 +18,13 @@ decide nothing.
 
 - **A final acceptance of the whole:** a third gate with nothing to merge behind it. The closing note repeats
   the checks for the whole as a reminder instead.
-- **Always keeping the original:** some parts have little to do with each other. Every split offers both
+- **Always keeping the split task:** some parts have little to do with each other. Every split offers both
   choices, with a recommendation.
 - **A stage or column for parents:** a parent sits in Building until it closes.
 - **Parents inside parents:** if a part is split, its smaller parts take its place.
 - **Gathering existing tasks under a new parent, or reopening a closed one:** a parent only comes from a
   split, and anything new is a task of its own.
-- **Making a new Epic in Jira when the original cannot become one:** the plan would be in two tickets.
+- **Making a new Epic in Jira when the split task cannot become one:** the plan would be in two tickets.
 
 ## What follows from it
 

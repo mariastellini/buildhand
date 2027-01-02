@@ -282,9 +282,9 @@ If a new link would make a loop, **refuse it**. Show the loop, such as "#3 waits
 would wait for #3", and ask which link is wrong. If it is one that already exists, remove it, and
 then add the new one if the person still wants it.
 
-Someone can also make a loop by hand. Whenever you find a task blocked, follow what it waits for. If
-that leads back to a task already passed, show the loop and ask which link is wrong in the same way.
-Until it is removed, none of those tasks can be built.
+Someone can also make a loop by hand. Whenever you find a task blocked, follow what it waits for, and from
+a parent, each of its unfinished parts. If that leads back to a task already passed, show the loop and ask
+which link is wrong in the same way. Until it is removed, none of those tasks can be built.
 
 ### Removing a link
 

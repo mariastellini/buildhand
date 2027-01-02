@@ -62,10 +62,10 @@ was set up before then, run `/buildhand:setup` again to have bugs marked on the 
 If a task is more than one change you can try on its own, buildhand suggests splitting it into parts during
 Briefing. It offers two choices each time, and recommends one with a reason:
 
-- **Keep the original as the parent of its parts.** You approve a short Brief for the whole once: the goal,
+- **Keep the task as the parent of its parts.** You approve a short Brief for the whole once: the goal,
   what is left out, the parts, and how to know the whole works. Each part still gets its own Brief and
   acceptance.
-- **Drop the original,** so that only the parts remain.
+- **Drop the task,** so that only the parts remain.
 
 If a part turns out too big as well, its smaller parts take its place under the same parent.
 

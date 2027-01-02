@@ -15,8 +15,7 @@ If the stage is Captured, move the task to **Briefing**. Read `## Briefing notes
 
 **If an agreed split is recorded under Settled, finish it first.** Do not ask about it again. Follow
 steps 3 to 6 of [section 4](#4-split-it-if-it-is-too-big), adding only the parts and links that are
-missing. Before creating a part that has no key in the record, search the open tasks for it: it may
-have been created just before the session stopped.
+missing.
 
 **If the task is a bug, or describes something broken, and Settled has neither its cause nor a best guess
 the person chose, go to section 2 before asking anything.** Do the same if **Still open** says that the
@@ -105,62 +104,67 @@ split it into **parts**: each part delivers something a person can try by itself
 several small parts to a few large ones.
 
 1. Show the parts (a title and one line each, and which must come first). Next to them, show:
-   - **what happens to the original.** Always offer both choices, and recommend one with a reason that comes
+   - **what happens to the task itself.** Always offer both choices, and recommend one with a reason that comes
      from these parts:
      - **Keep it as the parent of its parts:** it stays open, holds the plan for the whole, and closes by
        itself when no part is open. Recommend this when the parts serve one goal and only the whole shows that
-       it works.
+       it works. In Jira, first check what
+       [Parents as Epics](../../../reference/tracker-jira.md#parents-as-epics) asks for, only by reading. Say
+       whether the ticket will become an Epic, or stay an ordinary ticket and why. If it is a bug marked with the
+       work type `Bug`, say that an Epic loses that type, and that the ticket still says it is a bug.
      - **Drop it:** only the parts remain. Recommend this when each part is useful whether or not the others
        are built.
 
-     **If the original is itself a part, do not offer this:** there is no parent inside a parent. Say that its
+     **If the task is itself a part, do not offer this:** there is no parent inside a parent. Say that its
      smaller parts take its place under the same parent;
-   - for each task waiting for the original (find them with Search), which parts it will wait for now, or, if
-     the original is kept, whether it will wait for the whole parent instead. Recommend one. If you cannot
-     tell, suggest the whole parent, or all the parts if the original is dropped;
-   - if the original waits for anything, which parts will wait for it. If that is not a buildhand task,
+   - for each task waiting for it (find them with Search), which parts it will wait for now, or, if
+     it is kept, whether that task will wait for the whole parent instead. Recommend one. If you cannot
+     tell, suggest the whole parent, or all the parts if it is dropped;
+   - if it waits for anything itself, which parts will wait for it. If that is not a buildhand task,
      you cannot add the link: ask the person to add it on the tracker once the parts exist.
 
    Get one yes that covers the parts, the choice and these links. If the person changes the choice, show the
    links that go with it first.
-2. Before creating anything, write the agreed split under **Settled** on the original: whether it is kept or
-   dropped, its parent if it is a part, each part's title and line, and every link to add or remove. If the
-   original has a cause or a chosen best guess under
-   **Settled**, say which parts it applies to.
-3. **If the original is kept, have the Brief for the whole approved.** Skip this if **Settled** says that it
+2. Before creating anything, write the agreed split under **Settled** on the split task: whether it is kept or
+   dropped, its parent if it is a part, each part's title and line, and every link to add or remove. If it
+   has a cause or a chosen best guess under **Settled**, say which parts it applies to.
+3. **If the split task is kept, have the Brief for the whole approved.** Skip this if **Settled** says that it
    is. Write `## Brief` as "The Brief for a parent" in
    [brief-layout.md](../../../reference/brief-layout.md#the-brief-for-a-parent) says, show it, and ask for
    **Approve**, **Change something** or **Stop for now**, as in [section 6](#6-the-brief-gate). If a change
    touches the parts or the links, correct the record too. Create no part before the approval. On **Approve**:
    - in one edit, note the approval and its date under **Settled**, and add `## Parts` with the single line
      `Not all parts are made yet.`;
-   - move the original to **Building**, and use Mark parent. If it cannot be shown as a parent, say why.
+   - move the split task to **Building**, and use Mark parent. If it cannot be shown as a parent, say why.
 4. Create each part with the tracker's Create operation, at the same priority, with a body
-   that names the original task, and the original's kind under `## Kind`. For a bug, the body has the
+   that names the split task, and the split task's kind under `## Kind`. For a bug, the body has the
    same three parts as a [captured bug](../../capture/SKILL.md#steps).
    Copy the cause, or the chosen best guess marked as unconfirmed, and how to make the problem happen to
    **Settled** in the `## Briefing notes` of each part it applies to, as part of creating it.
    Add its key to the record as soon as it is created. A part that
    already has a key or a link there exists: never make it again.
 
-   **If the part gets a parent,** the original or the one the original was a part of, its description has
+   **After a stop, before creating a part that has no key in the record, search all tasks for it,** open and
+   closed: it may have been created just before. It has the part's title and names the split task or, if it gets
+   a parent, has that parent under `## Part of`. If you find it, write down its key and add only what is missing below.
+
+   **If the part gets a parent,** the split task or the one that task was a part of, its description has
    `## Part of` with the parent's key from the start. Once the part is made, add its line to the parent's
    `## Parts`, then use Set parent.
 5. Link parts that depend on each other with the Link operation, and add the other links that were
-   agreed. Once a waiting task has its new links, remove its link to the original, with the split as the
-   reason. A task that waits for the whole parent keeps its link. If the original is kept, also remove its own
+   agreed. Once a waiting task has its new links, remove its link to the split task, with the split as the
+   reason. A task that waits for the whole parent keeps its link. If the split task is kept, also remove its own
    links to what it waited for, once the parts have them.
-6. **If the original is dropped:** only when all the links are in place, comment on the original task listing
-   the parts, then move
-   it to **Dropped** with the reason "split into parts".
+6. **If the split task is dropped:** only when all the links are in place, comment on it listing the parts, then
+   move it to **Dropped** with the reason "split into parts".
 
-   **If the original was a part,** do the same, but before the move to Dropped, add the smaller parts to the
+   **If the split task was a part,** do the same, but before the move to Dropped, add the smaller parts to the
    list in the parent's Brief, then
-   [take the original out of its parent](../parents.md#taking-a-part-out-of-its-parent). The smaller parts
+   [take the split task out of its parent](../parents.md#taking-a-part-out-of-its-parent). The smaller parts
    have its place now, so this does not close the parent.
 
-   **If the original is kept:** only when all the links are in place, take the line
-   `Not all parts are made yet.` out of `## Parts`, and comment on the original listing the parts. It stays in
+   **If the split task is kept:** only when all the links are in place, take the line
+   `Not all parts are made yet.` out of `## Parts`, and comment on it listing the parts. It stays in
    Building. Then look whether it can [close](../parents.md#closing-a-parent) already: this matters only if
    the split was finished late.
 
