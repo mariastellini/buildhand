@@ -5,6 +5,11 @@ What changed in each version of buildhand, newest first. The README says
 
 ## Unreleased
 
+- The tracker shows which tasks are blocked: with a "blocked" label on GitHub, and with the flag on the
+  card in Jira. buildhand keeps this up to date, and corrects it whenever it reads the open tasks. In
+  Jira, it never removes a flag that someone else set. On GitHub, a "blocked" label added by hand to a
+  task that is not blocked comes off.
+- Run setup again in a repository that already uses buildhand, to add the label or find Jira's flag.
 - Capture says whether it thinks a task is a bug or an idea, and you can correct it then or later. A
   bug's task records what happened, what was expected and how to make it happen again.
 - Bugs are marked on the tracker: with a "bug" label on GitHub, and with Jira's own Bug type, or a "bug"
@@ -26,6 +31,13 @@ What changed in each version of buildhand, newest first. The README says
   Jira project to another. Each gets a new ticket with the same stage, priority and pull request, a bug
   stays a bug, parents keep their parts, and the original is closed with a link. Finished and dropped tasks
   stay in the old tracker.
+- buildhand starts only when you clearly ask for it. Describing a problem, asking for an opinion, or saying
+  "what is next" about something else, should no longer start it. Claude still decides what counts as a clear
+  request, so a wrong start is still possible.
+- General words about tasks or the setup, such as "add a task", "continue 12" or "switch to a project board",
+  should start buildhand only in a project that uses it, unless you name buildhand. A cofounder debate starts
+  in any project, and so do the commands when typed.
+- Setup no longer starts by itself when a project is not set up. You are told to run `/buildhand:setup`.
 
 ## 0.2.0
 

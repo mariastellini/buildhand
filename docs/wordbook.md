@@ -26,6 +26,7 @@ it does not have. Keep entries short. buildhand proposes new entries during Brie
 | Gate | A point where buildhand stops and waits for the person's decision. There are only two: the Brief gate and the Acceptance gate. | Blocker: something only the person can resolve, which stops work at any point. |
 | Dependency | One task cannot be built until another task or ticket is finished. It is recorded as a link between the two. | Priority: how soon a task is wanted. A dependency never changes it. |
 | Blocked task | A task waiting for at least one unfinished task or ticket. It can be briefed but not built. | Blocker: something only the person can resolve. |
+| Blocked mark | What the tracker shows on a blocked task: a "blocked" label on GitHub, and the flag in Jira. It displays the links and is not their source. | Dependency: the link that makes a task blocked. Task marker: the label or work type that shows a ticket belongs to buildhand. |
 | Ready task | An open task that is not blocked, whatever its stage. | Ready to build: the stage in which the Brief is approved and nothing is built. |
 | Part | A task made by splitting a bigger one. It has its own Brief and its own acceptance. | Sub-issue: how GitHub shows a part. Someone can attach an issue that is not one. |
 | Parent | A split task kept open to hold the plan for its parts. It closes by itself when no part is open. In Jira it is shown as an Epic where possible. | Epic: Jira's work type, which people also use for other things. A task that others wait for: that is a dependency. |

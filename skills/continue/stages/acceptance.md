@@ -99,8 +99,10 @@ On **Accept**:
 5. Tidy up: update the base branch in the main checkout if it has no uncommitted changes
    (otherwise say it needs updating), and remove the task's working copy and local branch. If
    `## Change` names them, use those names, not the task's key.
-6. Find the tasks waiting for this one with Search. On each, post a `[buildhand]` comment that this
-   one is finished, and either that it is no longer blocked or what it still waits for.
+6. Find the tasks waiting for this one with Search. Update the blocked mark on each of them,
+   as [The blocked mark](../../../reference/rules.md#the-blocked-mark) says. On each waiting
+   one, post a `[buildhand]` comment that this one is finished, and either that it is no longer
+   blocked or what it still waits for.
 7. If the task is a part, look whether its parent can close now, as
    [Closing a parent](../parents.md#closing-a-parent) says.
 8. Tell the person in one or two sentences that it is merged and the task is Done.

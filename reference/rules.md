@@ -120,6 +120,7 @@ heading. A section appears once it has content.
 | `## Part of` | Only on a part: one line, the parent's key |
 | `## Parts` | Only on a parent: its parts, one on each line |
 | `## Closing note` | Only on a closed parent: what became of each part, and the checks for the whole |
+| `## Blocked mark` | One line: buildhand set the mark, and the date. Only where the tracker's file asks for it |
 | `## Moved from` | Only after a move: a list of links, first the original, then the tickets the task had before that |
 | `## Moved to` | Only on an original, and always at its very end: the link to the task's new ticket |
 | `## Blocked by` | What this one waits for. Only where the tracker's file asks for it, or for a ticket that stayed behind in a move |
@@ -129,19 +130,24 @@ whole description back. Never drop a section you did not mean to touch.
 
 **Comments are an event log.** One short line, starting with `[buildhand]`, saying what
 happened and which section changed. Post one whenever a session ends with the ticket
-changed. Never keep state in a comment.
+changed, unless only its blocked mark was corrected. Never keep state in a comment.
 
 ## Moving a task to a new stage
 
-Always do all three, in this order:
+Always do all of these, in this order:
 
 1. Read `docs/buildhand.md` again. If it now has a section `## Unfinished switch` or a row Board
    setup, stop here, before changing anything on the ticket, and say that the change to the setup
    has to be finished first, by running `/buildhand:setup` again. Another session may have
    started it.
 2. Rewrite `## Stage` on the ticket.
-3. Use the tracker's Move operation so the board shows the new stage. Once `## Stage` is
+3. For Done or Dropped, take off the task's own blocked mark with the tracker's Mark blocked operation,
+   before the ticket is closed.
+4. Use the tracker's Move operation so the board shows the new stage. Once `## Stage` is
    rewritten, always carry this through: a ticket that says Done while it is still open is stuck.
+
+After a move to Done or Dropped, update the marks of the tasks that were waiting for it, as
+[The blocked mark](#the-blocked-mark) says.
 
 If the status, label or column the tracker needs for that stage does not exist, stop and say
 so. Do not pick another one yourself.
@@ -205,6 +211,8 @@ part. If the tracker refuses to show it, say so and carry on.
   that ticket's key. Otherwise `: Done` or `: Dropped` after it says how that part ended: look nothing up.
 - **A line that leads to no task,** such as a full link with nothing after it, or an issue whose author is now
   a stranger: say so, and ask whether to take the line out. Until then the parent stays open.
+- **A part is finished only when its `## Stage` says Done or Dropped.** If someone closed its ticket by hand at
+  another stage, it still counts as open: say so.
 - **Only a split makes a parent,** and no existing task is gathered under one. A part is never a parent: if it
   is split, its smaller parts take its place. A closed parent is not reopened: anything new is a task of its
   own.
@@ -213,14 +221,16 @@ part. If the tracker refuses to show it, say so and carry on.
   where it stands, and have the person approve it again.
 - **Its parts are not recorded as what it waits for,** and no link is added that makes a parent wait: ask
   which parts should wait instead. A link someone made by hand does not hold up the parent or its parts.
+  It is never blocked, and never carries the [blocked mark](#the-blocked-mark).
 - **A task can wait for a parent.** It is blocked until the parent closes.
 
 ## Dependencies
 
 A **dependency** means that one task cannot be built until another task or ticket is finished. A
-task is finished when it is Done or Dropped. The dependency is recorded as a link, "A blocks B", and
-B waits for A. Deciding the order of the work stays with the person: never reorder tasks or change a
-priority because of a link.
+task is finished when it is Done or Dropped. The tracker's file says how to tell, and decides when
+someone closed the ticket by hand. The dependency is recorded as a link, "A blocks B", and B waits for A.
+Deciding the order of the work stays with the person: never reorder tasks or change a priority because of
+a link.
 
 A **blocked task** waits for at least one unfinished task or ticket. It can go through Briefing, but
 not past Ready to build: name what it waits for and stop. **There is no override.** Say so if the
@@ -232,6 +242,28 @@ person says it is finished, as [After a move](#after-a-move) describes.
 A linked ticket that is not a buildhand task blocks too. The tracker's file says when it counts as
 finished. Name it, and say that it is not a buildhand task. Never change, move or comment on it, and
 never create a link to one.
+
+### The blocked mark
+
+The tracker shows a blocked task with the **blocked mark**, at every open stage. The mark displays the
+links and is never their source: one added by hand blocks nothing. It does not say what the task waits
+for. Only buildhand tasks carry it, and never one whose ticket is closed.
+
+Use the tracker's Mark blocked operation, which changes a mark only where it is wrong:
+
+- **After adding or removing a link,** on the task that waits.
+- **Before a task is closed as Done or Dropped,** on that task, which loses its mark. **After it,** on
+  each task that was waiting for it.
+- **After every Search or Read,** on each buildhand task it returned, now that you know what it waits
+  for. Say in one line which marks you corrected, such as "I corrected the blocked mark on #4 and #7".
+  This needs no yes. Setup alone does it at
+  [a step of its own](../skills/setup/SKILL.md#2-fix-what-is-missing), not after each Search or Read.
+
+A link that cannot be looked up counts as blocking, so the mark stays.
+
+**If a mark cannot be set or removed,** say so and why, once in a session, and carry on. The links still
+decide whether the task is blocked. If what the mark needs is missing, suggest running
+`/buildhand:setup` again.
 
 ### Adding a link
 

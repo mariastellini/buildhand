@@ -86,8 +86,9 @@ Nobody accepts the whole: the parent closes by itself.
 3. Write `## Closing note` on the parent: each part and whether it was finished or dropped, with the dropped
    ones named, and, if it closes as Done, the checks for the whole, copied from its Brief.
 4. Move the parent to that stage, and post a `[buildhand]` comment.
-5. On each task that was waiting for the parent, post a `[buildhand]` comment that the parent is closed, and
-   either that the task is no longer blocked or what it still waits for.
+5. On each task that was waiting for the parent, update the [blocked mark](../../reference/rules.md#the-blocked-mark),
+   and post a `[buildhand]` comment that the parent is closed, and either that the task is no longer blocked or
+   what it still waits for.
 6. Tell the person that the parent is closed, which parts were dropped, and the checks for the whole, so that
    they can try them. Say that this is only a reminder: nothing waits for them. If a check fails, offer to
    capture it as a new task, because a closed parent is not reopened.

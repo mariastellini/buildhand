@@ -1,6 +1,6 @@
 ---
 name: capture
-description: File a bug or an idea as a buildhand task with a priority, so it is not lost and can be worked on later. Use when someone says "capture this", "add a task", "log this idea", "note this problem", "report this bug", or describes something they want built or fixed without asking to start on it now.
+description: File a bug or an idea as a buildhand task. Only where docs/buildhand.md exists, or when they name buildhand. Unless you have seen it, check first, even for "add a task". Use when someone asks to file one, such as "capture this", "add a task", "log this idea", "note this problem" or "report this bug". Not when someone only describes a problem or a wish.
 ---
 
 # Capture

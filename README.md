@@ -90,6 +90,14 @@ as a link between the two.
   Briefing, it looks for others and suggests them. It adds a link only after you say yes.
 - **Seeing them.** Ask `/buildhand:continue` what is next. It shows up to five tasks that are ready, then
   every blocked task with what it waits for.
+- **Seeing them on the tracker.** A blocked task has a "blocked" label on GitHub, and a flag on its
+  card in Jira. Open the task to see what it waits for. Nothing runs in the background: after you
+  change something by hand, the mark is corrected the next time a buildhand command reads the open
+  tasks. Adding or removing the mark yourself does not change whether a task is blocked. On GitHub, a
+  "blocked" label you add to a task that is not blocked comes off. In Jira, buildhand never removes a
+  flag that someone else set.
+- **Closing a task by hand in Jira** does not release the tasks waiting for it: its stage on the ticket
+  decides. When buildhand finds one, it says so.
 - **While a task is blocked,** you can still go through its Briefing. It cannot be built until the task
   it waits for is finished, and there is no way to override that.
 - **When a task is split or dropped,** buildhand settles with you what happens to the tasks waiting for
@@ -114,8 +122,9 @@ buildhand does not plan around dependencies: the order of the work and the prior
 | GitHub Issues | You have no tracker yet, or the project is open source | Nothing more, or one extra permission if you want a project board |
 | Jira | Your team already plans its work in Jira | The Atlassian connector in Claude Code |
 
-With Jira you do not need admin rights. buildhand works on a standard board (To Do, In
-Progress, Done) and will suggest extra statuses that make the board clearer. With GitHub
+With Jira you do not need admin rights, except that in some projects an administrator has to
+make the flag editable before blocked tasks can be flagged. buildhand works on a standard board
+(To Do, In Progress, Done) and will suggest extra statuses that make the board clearer. With GitHub
 Issues, every task is an issue, and you choose how its stage and priority are shown:
 
 - **Labels** on the issue. Nothing else to set up.
@@ -218,7 +227,8 @@ numbered version.
   takes off only what it put there (its labels, the priority it wrote, its old marker in Jira and
   an old mark of a bug). It also marks open bugs as bugs, after a yes.
   If you leave a board behind, it asks whether to take its own cards off, finished tasks'
-  included. It never removes other cards or the board.
+  included. It never removes other cards or the board. The exception is the blocked mark, which
+  buildhand corrects on its own tasks without asking, in setup too.
 - Change your automated test workflow without a yes, when you change the test command or the base
   branch.
 - Pick up a ticket that does not carry the buildhand marker.
@@ -235,6 +245,8 @@ that the instructions fit together, not that they work when followed. What to kn
 - buildhand is built with buildhand, on GitHub Issues with a project board. Do not assume that every
   other combination, Jira in particular, has been tried from start to finish.
 - Keeping a split task as the parent of its parts is new, and has not been tried with a real Jira project.
+- Flagging blocked tasks in Jira follows how Jira describes its flag, and has not been tried on a real
+  project.
 - Moving tasks to another tracker is new, and has not been tried with a real Jira project.
 - In a repository you cannot write to, cofounder cannot see who has write access. It relies on
   GitHub's own note of who is a member, which is a weaker check. Someone who keeps their membership of

@@ -1,6 +1,6 @@
 ---
 name: continue
-description: Take one buildhand task forward from wherever it sits to the next decision that belongs to the person - through Briefing, building, checking and acceptance, to Done. Use when someone says "continue KEY-12", "pick up KEY-12", "start KEY-12", "work on the next task", "what is next", or wants to resume a task. Also use when someone asks to drop a task, to add or remove a link between tasks that wait for each other, to add a part to a parent task or make a part a separate task, to list only the bugs, or to say that a task is really a bug or an idea.
+description: Take one buildhand task forward to the person's next decision. Only where docs/buildhand.md exists, or when they name buildhand. Unless you have seen it, check first, even for "continue 12". Use for a named task, such as "continue 12", "pick up KEY-12" or "start KEY-12", for the next task, such as "work on the next task", or to drop a task, change what it waits for, list only the bugs, or mark it as a bug or an idea. Not for "what is next" about anything else.
 ---
 
 # Continue
@@ -94,9 +94,10 @@ running `/buildhand:setup` again, and stop. Change nothing on any ticket.
    Replace the name only in these two cases:
    - the brackets say `auto-generated title`;
    - they say `title set by an agent`, and the current name is one buildhand gave. It is if this
-     conversation shows this step giving the session exactly that name. Otherwise it is only if the
-     name is a task's key, a colon and exactly the title that task has on the tracker: look it up,
-     using Read without the comments. A name the person asked you to set is theirs.
+     conversation shows this step giving the session exactly that name. Otherwise it is only if the name
+     is a task's key, a colon and exactly the title that task has on the tracker: look it up, using Read
+     without the comments. This lookup corrects no blocked mark. A name the person asked you to set is
+     theirs.
 
    **In every other case the name is the person's: leave it, and do not ask about it.** That includes
    any other wording, and any doubt. To replace it, call `mcp__ccd_session_mgmt__set_session_title`
@@ -129,8 +130,9 @@ show the same two lists with only the bugs in them, and every ready bug, not jus
 If a list is empty, say so. If blocked tasks wait on each other, follow
 "Loops" in [rules.md](../../reference/rules.md#loops).
 
-Then ask which one to take. They can pick a blocked task for its Briefing. If it is already at Ready to
-build or later, step 3 above stops it.
+Say which blocked marks were corrected, or that the mark is missing, as [The blocked
+mark](../../reference/rules.md#the-blocked-mark) says. Then ask which one to take. They can pick a
+blocked task for its Briefing. If it is already at Ready to build or later, step 3 above stops it.
 
 ## Where each stage goes
 

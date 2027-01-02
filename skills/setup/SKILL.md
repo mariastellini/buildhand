@@ -1,13 +1,14 @@
 ---
 name: setup
-description: Prepare a repository and its task tracker (GitHub Issues or Jira) for buildhand - check what is in place, create the local files, and guide the person through anything only they can do. Run again, it lets the person change what they chose before. Use when someone says "set up buildhand", "get started with buildhand", "check my buildhand setup", "change my buildhand setup", "switch to a project board", "switch back to labels", "move my tasks to Jira", "move my tasks to GitHub", "move to another Jira project", or when another buildhand skill reports that docs/buildhand.md is missing. Safe to run again at any time.
+description: Set up buildhand in a repository, or check or change its setup. Use for "set up buildhand", "get started with buildhand", "check my buildhand setup" or "change my buildhand setup". Only where docs/buildhand.md exists (unless you have seen it, check first), also use for "switch to a project board", "switch back to labels", "move my tasks to Jira", "move my tasks to GitHub" or "move to another Jira project".
 ---
 
 # Setup
 
 Get a repository ready for buildhand, and leave the person with a clear checklist of what
 is done and what remains. Setup can be run any number of times: it checks everything
-again, lets the person keep or change each choice, and changes only what they agree to.
+again, lets the person keep or change each choice, and changes only what they agree to. Only
+blocked marks are corrected without asking.
 
 Read [`../../reference/rules.md`](../../reference/rules.md) first, for how to speak to the
 person and what the stages are.
@@ -23,6 +24,7 @@ person and what the stages are.
 | Create buildhand's labels in the GitHub repository, on a yes (GitHub Issues only) | Allow buildhand to change project boards |
 | Create a project board, or add columns, priorities, a view and cards to one, on a yes (GitHub Issues only) | |
 | When a choice changes, update buildhand's own open tasks to match, on a yes: the stage and priority written on the ticket, labels, cards, and in Jira the status, priority and marker | |
+| Correct the blocked mark on buildhand's own tasks, without asking, and in Jira record on a yes which field holds the flag | |
 | Mark the open bugs as bugs on the tracker, on a yes, when the way bugs are marked is new or changed | |
 | Take away what the old choice put there, on a yes: stage and priority labels, the `## Priority` section, the old Jira marker, and buildhand's own cards on a board that is left behind | |
 | When the tracker or the Jira project changes, move the tasks, on a yes: make a new ticket for each, note the new key on its pull request, and close its original with a link | |
@@ -31,13 +33,15 @@ person and what the stages are.
 
 Never install software for the person, never create a repository or change the Jira project
 for them. In Jira, setup only ever creates tickets for tasks that move there, and edits tickets that
-carry the task marker, or the originals of moved tasks, and only to follow a choice the person changed
-or to mark a bug.
-Give exact steps, wait, then check again. The only things setup adds to their GitHub account are the
-buildhand labels, an issue for each task that moves there and, if they choose a project board, either a
-new board or what their own board lacks (columns, priorities, a priority field, a view), with cards for
-their tasks. It adds them only after they say yes. The only things it takes away are its own: from open tasks, the stage and priority labels, the `## Priority` section, the old
-Jira marker and an old mark of a bug; and its cards on a board left behind, those of finished tasks included.
+carry the task marker, or the originals of moved tasks, and only to follow a choice the person changed,
+to mark a bug or to correct the blocked mark. Give exact steps, wait, then check again. The only things setup adds to their
+GitHub account are the buildhand labels, an issue for each task that moves there and, if they choose a
+project board, either a new board or what their own board lacks (columns, priorities, a priority field, a
+view), with cards for their tasks. It adds them only after they say yes. The only things it takes away are
+its own: from open tasks, the stage and priority labels, the `## Priority` section, the old Jira marker
+and an old mark of a bug;
+from any task, a blocked mark that is out of date; and its cards on a board left behind, those of finished
+tasks included.
 
 Before writing any file, say what you are about to write and wait for a yes. One yes can
 cover all the starter files together.
@@ -58,7 +62,7 @@ now, as an exception to [Showing the link to the tracker](#showing-the-link-to-t
 | 2 | The GitHub command-line tool is installed and signed in | `gh auth status` |
 | 3 | The repository exists on GitHub | `gh repo view` |
 | 4 | A tracker is chosen and reachable | see step 4 below |
-| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading. Both: how bugs are marked is recorded and still works, as in step 5c below, only reading |
+| 5 | The tracker is ready for buildhand | Jira: project readable and mapped. GitHub: issues on, display chosen, and its labels in place, or its board compared with the settings as in step 5 of [`github-board.md`](github-board.md), only reading. Both: how bugs are marked is recorded and still works, as in step 5c below, and what the blocked mark needs, as in point 1 of step 5d, is there, only reading |
 | 6 | Changes are tested automatically | a workflow file under `.github/workflows/` runs the tests |
 | 7 | The project can be run and tested | run and test commands are known |
 | 8 | The starter files exist | `CLAUDE.md`, `docs/buildhand.md`, `docs/wordbook.md`, `docs/decisions/` |
@@ -148,13 +152,12 @@ shown.
 Then prepare the one they chose, and only that one. Record the choice in
 `docs/buildhand.md` when it is written.
 
-*Labels.* buildhand needs eleven labels in the repository: the task marker (`buildhand`, unless a move
-chose another), six
-stage labels and four priority labels, as listed in
-[`../../reference/tracker-github.md`](../../reference/tracker-github.md). Read the ones
-there with `gh label list --limit 1000`. List the ones that are missing, explain in one sentence that labels are how the issue list shows each
-task's stage and priority, and create them with `gh label create` on a yes. There is no
-stage map to agree: every stage has its own label.
+*Labels.* buildhand needs twelve labels in the repository: the task marker (`buildhand`, unless a move
+chose another), six stage labels, four priority labels and `blocked`, as listed in
+[`../../reference/tracker-github.md`](../../reference/tracker-github.md). Read the ones there with
+`gh label list --limit 1000`. List the ones that are missing, explain in one sentence that labels are how
+the issue list shows each task's stage and priority and whether it is blocked, and create them with
+`gh label create` on a yes. There is no stage map to agree: every stage has its own label.
 
 *A project board.* Follow [`github-board.md`](github-board.md). It checks the permission,
 asks whether to create a board or use one they have, agrees the maps, and adds what is
@@ -217,6 +220,36 @@ Then, in this order:
    it is a bug.
 
 If they say no, bugs are still filed, without a mark.
+
+**5d. The blocked mark.** This is how the tracker shows that a task waits for another. Do this on every
+run, once the display or the project is settled. buildhand works without the mark, so nothing here
+holds up the rest.
+
+1. **Check what the mark needs.**
+   - **GitHub Issues:** the label `blocked`, in any capitals, in
+     `gh label list --repo <owner/name> --limit 1000`. If it is missing and was not already turned
+     down in this run, offer to add it, and on a yes run
+     `gh label create blocked --repo <owner/name>`. If it was already there, and an open task carries it
+     without being blocked, say before point 2 that buildhand uses this label and takes it off.
+   - **A project board, as well:** the cards have to show labels. In [the board's
+     details](github-board.md#reading-the-boards-details), look for `Labels` among the `visibleFields`
+     of the view in the board link. If the link names none, use the first view with layout
+     `BOARD_LAYOUT`, or the first view of any layout if there is no such view. If it is not there, give
+     the steps: open the view, then **View**, **Fields**, choose **Labels**, and save.
+   - **Jira:** the row **Blocked flag** in `docs/buildhand.md`. On every run, whatever it says, follow
+     [Finding Jira's flag](#finding-jiras-flag): what can be edited may have changed, or the marker.
+2. **Correct the marks,** if `docs/buildhand.md` already named a tracker when this run started. Skip
+   this while it has a section `## Unfinished switch` or a row Board setup. Otherwise list the open
+   tasks with Search, use Mark blocked on each, and say in one line which were corrected. This needs
+   no yes of its own.
+
+   Then take marks off closed tasks. Look only at tickets with the task marker, and use Mark blocked on
+   each one found:
+   - **GitHub Issues:** `gh issue list` with `--state closed --label "<task marker>" --label blocked`, as
+     [Lists of issues](../../reference/github-authors.md#lists-of-issues) says, leaving out strangers'.
+   - **Jira,** if a flag field is recorded: the marker's filter with
+     `AND statusCategory = Done AND cf[<number in the field's id>] is not EMPTY`. Only flags with
+     buildhand's note come off.
 
 **6. Automated tests.** If no workflow runs the tests, offer to write one. Adapt
 [`starter/test-workflow.yml`](starter/test-workflow.yml) to the project's language and its
@@ -309,6 +342,34 @@ already has. Several stages may share one status: the exact stage is always writ
    click-by-click steps to add a status to their board. Make clear this is optional, can
    be done later, and that running setup again will pick the new statuses up.
 
+## Finding Jira's flag
+
+This only reads the project. Look for the field called "Flagged", for the work type buildhand's tasks
+have. If bugs are marked with the work type `Bug`, look for that type too: Flagged listed for either counts
+as found. Ask in this order, and stop at the first real answer:
+
+1. **What can be edited.** Call `getJiraIssue` with `includeEditableFields` on a ticket of that work type.
+   **An answer without any editable fields means that you could not tell,** never that the field is not
+   offered: go on to 2. Do the same if there is no such ticket.
+2. **What the work type has.** With the connector's `executeRead`, get the work type's id from
+   `listJiraProjectIssueTypesMetadata`, then its fields from `getJiraIssueTypeMetaWithFields`, with
+   `requiredFieldsOnly: false` and `maxResults: 200`. Fetch every page. This list is for creating a
+   ticket, so only finding Flagged there counts: **if it is missing, you still could not tell.** If a flag is
+   refused later, the mark's own rule covers it.
+
+| The answer | Record as **Blocked flag** |
+|---|---|
+| Flagged is listed | its id and its option, such as field `customfield_10021`, option `Impediment` |
+| 1 lists fields, but not Flagged | `none: not on the edit screen` |
+| 1 could not tell, and 2 does not list Flagged | nothing: leave the row as it is, or out if there is none. Say that you could not tell, and that setup will look again once there is a task |
+
+If that differs from the row, or the row is missing or still in angle brackets, say what you found, and
+write the row on a yes, or with the other settings in step 8 if the file does not exist yet.
+
+If it is `none`, say that the flag is not on the project's edit screen, that a Jira administrator can add
+"Flagged" there, and that running setup again then picks it
+up. Until then blocked tasks are not flagged, and everything else works.
+
 ## 3. Finish
 
 Finish this way on every run, including when setup stops early or the person asks to stop.
@@ -339,8 +400,8 @@ final summary, even when nothing needs fixing.
 
 Then, as [`change-choices.md`](change-choices.md) says, it finishes a switch or a move that stopped
 part-way, or goes through every choice in turn with the current answer filled in. The person
-keeps or changes each one. If they keep them all, no setting and no task changes. If they
-change how tasks are shown or found, every open task follows, with the same stage and priority.
+keeps or changes each one. If they keep them all, no setting changes, and no task
+changes except a blocked mark that was out of date. If they change how tasks are shown or found, every open task follows, with the same stage and priority.
 If they change the tracker or the Jira project, the tasks move there, as [`move-tasks.md`](move-tasks.md)
 says: each open one gets a new ticket, and finished and dropped ones stay in the old tracker.
 Tasks on GitHub always stay in the repository that holds the code.

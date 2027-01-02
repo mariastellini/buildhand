@@ -72,6 +72,7 @@ itself is always written on the ticket under `## Priority`.
 | Project key | `<KEY>` |
 | Task marker | label `buildhand` |
 | Bugs marked with | work type `Bug`, or label `bug` if the project cannot use that type |
+| Blocked flag | field `<customfield_...>`, option `Impediment`; or `none: <why>` |
 
 **Stage map.** Which status on the board shows each stage. Several stages may share a
 status; the exact stage is always written on the ticket under `## Stage`.

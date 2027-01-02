@@ -1,6 +1,6 @@
 # The tracker seam
 
-buildhand's skills never call an issue tracker directly. They use the eleven operations
+buildhand's skills never call an issue tracker directly. They use the twelve operations
 below. Each supported tracker has one file that says how to carry them out.
 
 | Tracker named in `docs/buildhand.md` | File to read |
@@ -11,7 +11,7 @@ below. Each supported tracker has one file that says how to carry them out.
 Read that file before the first operation. If the repository names a tracker with no file
 here, stop and say that buildhand does not support it yet.
 
-## The eleven operations
+## The twelve operations
 
 | Operation | Given | Returns |
 |---|---|---|
@@ -23,6 +23,7 @@ here, stop and say that buildhand does not support it yet.
 | **Comment** | a task key, one line of text | nothing |
 | **Link** | two task keys, "A blocks B" | nothing |
 | **Unlink** | two task keys, "A no longer blocks B" | nothing |
+| **Mark blocked** | a task key | whether the blocked mark was changed; an open task that is blocked now carries it, and any other does not |
 | **Mark parent** | a task key | nothing; the ticket is shown as a parent, or the reason why it cannot be |
 | **Set parent** | a part's key, and its parent's key or none | nothing; the part is shown under that parent, or no longer is |
 | **Search** | a filter: open tasks, by stage, by priority, by kind, waiting for a given task, parts of a given parent | a list of tasks, each with its stage, its priority, its kind, its parent or its parts, and the unfinished tasks it waits for |
@@ -48,7 +49,9 @@ that name it under `## Part of`. Read looks up each one's title and stage. "Pare
 
 **Unlink** needs the marker, and on GitHub a trusted author, only on B, the task that was waiting. A is
 not changed, so it can be any ticket. Before **Link**, **Unlink** or dropping a task, follow
-"Dependencies" in [rules.md](rules.md).
+"Dependencies" in [rules.md](rules.md). "The blocked mark" [there](rules.md#the-blocked-mark) says when
+to use **Mark blocked**: after **Link** and **Unlink**, around a **Move** to Done or Dropped, and after
+every **Search** or **Read**.
 
 **Before Create, and before a task changes stage, read `docs/buildhand.md` again.** If it has a
 section `## Unfinished switch` or a row Board setup, stop without changing anything and tell the
@@ -63,13 +66,14 @@ Each tracker's file also says how to form the link a person opens to see the who
 tracker: every ticket in the repository or project, not only those with the task marker.
 Setup shows this link. If the tracker's tasks are also displayed on a separate board, the
 file says how to form the link to that too, and setup shows both. Neither is one of the
-eleven operations, and neither is the **Link** operation, which joins two tasks.
+twelve operations, and neither is the **Link** operation, which joins two tasks.
 
 ## Adding a tracker
 
-Write one file, `tracker-<name>.md`, that explains each of the eleven operations for that tracker, including
-how it shows a stage, how it stores the marker, how it marks a bug, how it records "blocks" and how it shows a
-parent and its parts. Say how an original is closed when tasks move away, in step 8 of
+Write one file, `tracker-<name>.md`, that explains each of the twelve operations for that tracker, including
+how it shows a stage, how it stores the marker, how it marks a bug, how it records "blocks", how it shows the
+blocked mark, and how it shows a parent and its parts. Say how an original is closed when tasks move away, in
+step 8 of
 [move-tasks.md](../skills/setup/move-tasks.md). Say how it finds out who wrote a
 ticket or a comment, or that it does not check. Also explain how to form the link to the whole
 tracker. Add a row to the table above. No other skill needs to change.
