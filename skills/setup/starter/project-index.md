@@ -6,6 +6,8 @@
 
 Changes to this repository go through buildhand: a task on the tracker, a Brief the owner
 approves, a pull request, and the owner's acceptance before anything is merged.
+A task that only changes settings in an outside tool has no pull request: the owner says yes to each
+change instead, and then accepts the result.
 
 - `/buildhand:cofounder` debates a direction with the owner until they commit to a decision.
 - `/buildhand:capture` files a bug or an idea as a task.

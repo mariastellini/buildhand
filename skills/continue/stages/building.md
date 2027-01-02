@@ -17,6 +17,8 @@ The person is not needed in this stage.
    in the conversation. If there is no `## Brief`, move the task back to Briefing and follow
    [briefing.md](briefing.md). If it has a section `## Parts`, it is a parent, which is never built: follow
    [parents.md](../parents.md#continuing-a-parent) instead.
+   **If the Brief has a section `### Outside changes`,** there is nothing to build here: follow
+   [outside-changes.md](../outside-changes.md#building-make-the-changes) instead.
 3. Tell the person once, in one sentence, that you are building and will come back when
    there is something for them to try.
 

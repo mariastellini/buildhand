@@ -9,6 +9,9 @@ their word.
 | **Writes** | `## Acceptance` on the ticket · the merge · the stage |
 | **Ends at** | the Acceptance gate, then Done |
 
+**If the Brief has a section `### Outside changes`,** there is nothing to merge: follow
+[outside-changes.md](../outside-changes.md#acceptance-show-it-and-close) instead.
+
 ## 1. Enter
 
 1. Confirm the stage is **Ready to accept** and `## Change` holds a pull request link.

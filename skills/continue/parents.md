@@ -99,7 +99,7 @@ parts. Never change the record of the agreed split, or any other line that these
    `[buildhand]` comment on it.
 7. Move every other unfinished part, and every waiting task that is dropped too, to Dropped. Start with the ones
    that wait for the others, and add a `[buildhand]` comment with the reason to each. Ask about an open pull
-   request as for any dropped task.
+   request, and about outside changes that are live, as for any dropped task.
 8. Move the parent to Dropped, and add a `[buildhand]` comment with the reason.
 9. For each dropped task that was a part of another parent, follow Closing for that parent.
 

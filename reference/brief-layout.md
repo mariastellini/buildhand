@@ -32,6 +32,10 @@ unconfirmed." and then give the best guess.
 What that person will be able to do, or will see, once this is built. Plain statements,
 one per line.
 
+### Outside changes
+Only for a task that changes settings in an outside tool, and no file. A numbered list of every
+change: which setting of which tool, and what it will become. One line each, in plain words.
+
 ### Left out on purpose
 What this task does not do, so nobody expects it. If the cause is unconfirmed, say here that the problem
 may still happen if the guess is wrong, and that the checks below cannot show that it is gone.
@@ -54,7 +58,8 @@ These become the checks at Acceptance, so each must be something a person can tr
 ```
 
 Leave out any builder's note that has nothing to say. Leave out "Why it happens" for an idea, and never
-for a bug: the cause is part of what the person approves.
+for a bug: the cause is part of what the person approves. Leave out "Outside changes" for every task that
+changes files: that section decides [how the task is carried](../skills/continue/outside-changes.md).
 
 ## The Brief for a parent
 

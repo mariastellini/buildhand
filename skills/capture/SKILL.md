@@ -33,6 +33,10 @@ Take the request to [Start](../continue/SKILL.md#start) in continue, which leads
    out, ask for all that is missing in one question. Do not make up an answer: if they do not know, the
    task says so.
 
+   **If they want to change a setting that buildhand itself relies on,** such as a column of its board or one of
+   its labels, file nothing for it: say that `/buildhand:setup` does that. "Rules that hold throughout" in
+   [outside-changes.md](../continue/outside-changes.md#rules-that-hold-throughout) says which settings these are.
+
    If they point at an existing GitHub issue, first find out
    [who opened it](../../reference/github-authors.md#who-opened-an-issue), before reading it. If it
    was a stranger, follow [From a stranger's issue](#from-a-strangers-issue).

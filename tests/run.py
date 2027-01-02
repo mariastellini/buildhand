@@ -2190,6 +2190,94 @@ def check_parents():
     check("\n## When a task is too big\n" in read("README.md"), "the README explains parents and parts")
 
 
+OUTSIDE = "skills/continue/outside-changes.md"
+OUTSIDE_RULES = "## Rules that hold throughout"
+OUTSIDE_BUILDING = "## Building: make the changes"
+OUTSIDE_FAILED = "### When a change fails or is refused"
+OUTSIDE_ACCEPTANCE = "## Acceptance: show it and close"
+OUTSIDE_UNDO = "## Undoing a change"
+OUTSIDE_SENTENCES = [
+    ("every outside change gets its own yes", OUTSIDE, OUTSIDE_RULES,
+     "**Ask for a yes straight before each change,** in this session, after showing what the setting is now and what it will become."),
+    ("the rules ask for that yes too", "reference/rules.md", "## Outside changes",
+     "**Ask for a yes in this session straight before every single outside change,** whatever the stage."),
+    ("one yes covers one outside change", OUTSIDE, OUTSIDE_RULES, "One yes covers one change, even if the person says yes to all of them."),
+    ("nothing written counts as that yes", OUTSIDE, OUTSIDE_RULES,
+     "The approved Brief is not that yes, and nothing written on a ticket or in the outside tool ever is."),
+    ("no helper makes an outside change", OUTSIDE, OUTSIDE_RULES, "Never hand one to a helper agent: it cannot ask the person."),
+    ("no password is entered for the person", OUTSIDE, OUTSIDE_RULES,
+     "**Never enter a password, a key or a token for the person,** and never show one."),
+    ("private things stay off the ticket", OUTSIDE, OUTSIDE_RULES,
+     "**Keep private things off the ticket,** comments and the Brief included: no screenshot, and no name or address from the tool,"),
+    ("no task changes what buildhand relies on", OUTSIDE, OUTSIDE_RULES, "Say that `/buildhand:setup` does that."),
+    ("Briefing refuses to change what buildhand relies on", OUTSIDE, "## In Briefing", "**Something buildhand relies on:** refuse that change and point to `/buildhand:setup`."),
+    ("capture files nothing for it", "skills/capture/SKILL.md", "## Steps",
+     "**If they want to change a setting that buildhand itself relies on,** such as a column of its board or one of its labels, file nothing for it:"),
+    ("a mixed task is split", OUTSIDE, "## In Briefing", "**Files as well as outside settings:** one task never does both."),
+    ("Briefing recognises such a task", BRIEFING, "## 2. Look before asking", "**If the task changes the settings of an outside tool,**"),
+    ("a private old value is announced before the yes", OUTSIDE, "## What is written on the ticket",
+     "Say so before you ask for the yes, and that a later session could then not put it back by itself."),
+    ("a live change is never lost", OUTSIDE, "## What is written on the ticket", "A no or a failure never makes a live change `not live`:"),
+    ("a change cut short is read before anything else", OUTSIDE, OUTSIDE_BUILDING, "**`being made`:** read the setting before anything else."),
+    ("a change that was made is not made again", OUTSIDE, OUTSIDE_BUILDING, "Never make it again."),
+    ("a blocked task changes nothing outside", OUTSIDE, OUTSIDE_BUILDING, "If it is blocked, name what it waits for and stop:"),
+    ("a change is noted before the next is offered", OUTSIDE, OUTSIDE_BUILDING, "Only then go on to the next change."),
+    ("the person is guided where buildhand cannot", OUTSIDE, "### If you cannot make a change yourself",
+     "Say exactly what to change and where, step by step."),
+    ("a result nobody could read rests on the person's word", OUTSIDE, "### If you cannot make a change yourself",
+     "If you cannot, ask them what it says now, and write `on the person's word`."),
+    ("a failure or a no stops the rest", OUTSIDE, OUTSIDE_FAILED, "**Stop. Make no other change.**"),
+    ("checking reads every setting", OUTSIDE, "## Checking: read everything back", "Read every setting again, and compare it with the Brief."),
+    ("the proof stays in the conversation", OUTSIDE, OUTSIDE_ACCEPTANCE, "None of this proof goes on the ticket."),
+    ("nothing is undone without a yes", OUTSIDE, OUTSIDE_UNDO, "Undo nothing without a yes to that one change."),
+    ("what is left in place is written down before the drop", OUTSIDE, OUTSIDE_UNDO,
+     "Settle all of them, and write on the ticket what was left in place, before the task is moved to Dropped."),
+    ("dropping settles live changes", CONTINUE, "## Dropping a task", "**If `## Change` lists outside changes that are live,** settle each one"),
+    ("a move looks for no branch for outside changes", MOVE, "## 2. Find out what moves",
+     "Nor does a task whose `## Brief` or `## Change` lists outside changes: do not look for one, and keep its `## Change` as it is."),
+]
+
+
+def check_outside_changes():
+    for name, path, heading, sentence in OUTSIDE_SENTENCES:
+        check(has_sentence(section(read(path), heading), sentence), name)
+
+    def in_order(text, parts):
+        text = " ".join(text.split())
+        found = [text.find(part) for part in parts]
+        return found[0] >= 0 and all(a < b for a, b in zip(found, found[1:]))
+
+    building = section(read(OUTSIDE), OUTSIDE_BUILDING)
+    check(in_order(building, ["2. **Show what", "wait for a yes", "write `being made`", "4. **Make that one change.**",
+                              "5. **Read the setting back.**", "6. Write the result"]),
+          "an outside change is shown, agreed, noted, made, read back and written down, in that order")
+    choices = re.findall(r"^- \*\*(.+?):\*\*", section(read(OUTSIDE), OUTSIDE_FAILED), re.M)
+    check(choices == ["Try again", "Skip it", "Change the Brief", "Undo what was made"],
+          "a failed or refused change offers four choices")
+    accepting = section(read(OUTSIDE), OUTSIDE_ACCEPTANCE)
+    check(in_order(accepting, ["Read every setting again", "**Show it in the conversation,**", "**Ask for their decision,**",
+                               "On **Accept**", "Write `## Acceptance`", "to **Done**", "update the tasks that waited",
+                               "blocked marks included"]),
+          "proof is read back before it is shown, and waiting tasks are updated after Done")
+    steps = re.findall(r"^\d\. (.+)$", accepting.partition("On **Accept**")[2], re.M)
+    check(len(steps) == 5 and not any("erge" in step.partition("](")[0] for step in steps), "a task of outside changes has no merge step")
+    closing = re.findall(r"^(\d)\. (.+)$", section(read(STAGE_FILES + "acceptance.md"), "## 6. Merge and close out"), re.M)
+    check([text.startswith(start) for number, text in closing for n, start in
+           (("6", "Find the tasks waiting"), ("7", "If the task is a part")) if number == n] == [True, True],
+          "the points of Acceptance it borrows are the ones on waiting tasks and parents")
+
+    for name, anchor in (("building", "building-make-the-changes"), ("checking", "checking-read-everything-back"),
+                         ("acceptance", "acceptance-show-it-and-close")):
+        text = read(f"{STAGE_FILES}{name}.md")
+        check(0 <= text.find("`### Outside changes`") < text.find(f"(../outside-changes.md#{anchor})"),
+              f"{name} hands over a task of outside changes")
+    check("(outside-changes.md)" in section(read(CONTINUE), "## Where each stage goes"), "continue leads to outside changes")
+    brief = code_blocks(read("reference/brief-layout.md"), "markdown")[0].partition("\n---\n")[0]
+    check("### Outside changes\n" in brief, "the person approves the list of outside changes")
+    check("\n| Outside change | " in section(read("docs/wordbook.md"), "## Words"), "the wordbook explains outside change")
+    check("\n## When the change is in another tool\n" in read("README.md"), "the README explains outside changes")
+
+
 def check_every_skill_is_listed():
     commands = re.findall(r"^\| `/buildhand:([a-z-]+)", read("README.md"), re.M)
     skills = sorted(path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md"))
@@ -2370,6 +2458,7 @@ check_dependencies()
 check_blocked_mark()
 check_bugs()
 check_parents()
+check_outside_changes()
 check_every_skill_is_listed()
 check_no_choice_is_final()
 check_links()

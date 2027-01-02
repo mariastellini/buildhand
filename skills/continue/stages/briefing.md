@@ -61,6 +61,10 @@ choice again. Try again only if there is new detail, starting from it. Take the 
 
 Never choose for them, and never present a guess as the cause.
 
+**If the task changes the settings of an outside tool,** such as a tracker or a chat app, also follow
+[In Briefing](../outside-changes.md#in-briefing) in outside-changes.md. It says what to refuse,
+when to split the task, and what the Brief lists.
+
 **Look for dependencies.** List the open tasks with Search, and Read any whose title suggests that this
 task cannot be built until it is finished. If one is, and there is no link yet, suggest the link as one
 of the questions in section 3, with the reason. Add it only on a yes, as "Dependencies" in

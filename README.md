@@ -11,7 +11,9 @@ running the engineering process themselves. It carries one task at a time from a
    and offers to walk you through trying it. You accept it, and buildhand merges.
 
 Everything in between (building, testing, checking its own work) runs without you. You are
-never asked to approve a technical decision.
+never asked to approve a technical decision. Only a
+[change in an outside tool](#when-the-change-is-in-another-tool) also needs your yes each time, because
+it is live at once.
 
 ## The four commands
 
@@ -32,7 +34,7 @@ never asked to approve a technical decision.
 | Building | buildhand is making the change | buildhand |
 | Checking | buildhand is reviewing and fixing its own work | buildhand |
 | Ready to accept | Evidence is ready and waiting for you | You |
-| Done | Accepted and merged | Nobody |
+| Done | Accepted, and merged if files changed | Nobody |
 | Dropped | Cancelled | Nobody |
 
 The ticket holds everything about a task, so you can stop at any point and pick it up in a
@@ -80,6 +82,26 @@ On GitHub, a parent shows its parts as sub-issues, with how many are finished. I
 the parts inside it. Where Jira does not allow that, it stays an ordinary ticket that lists its parts, and
 buildhand says why. A bug that becomes an Epic loses Jira's Bug type, but its ticket still says that it is a
 bug, and its parts are bugs too.
+
+## When the change is in another tool
+
+Some tasks change no file, only the settings of an outside tool, such as your tracker or a chat app. They
+go through the same stages and close without a pull request. Such a change is live as soon as it is made, so:
+
+- **The Brief lists every change,** and nothing changes before you approve it.
+- **buildhand asks before each one.** It shows what the setting is now and what it will become, and waits for
+  your yes.
+- **If one fails, or you say no,** buildhand stops and says what is live and what is not. You choose: try again,
+  skip it, change the Brief, or undo what was made.
+- **If buildhand cannot make a change itself,** it tells you what to change and where, and checks the result. If it
+  cannot look, the task says that it rests on your word.
+- **You see the proof in the conversation.** The ticket gets one plain line for each change, without
+  screenshots, names or addresses. If an old value is private, buildhand keeps it off the ticket and tells you first,
+  because a later session could then not put it back by itself.
+- **If you drop the task,** buildhand lists what is live and offers to undo each change.
+
+A task that needs both files and outside settings is split in two. buildhand's own board, labels and other
+settings are changed by `/buildhand:setup`, never by a task.
 
 ## When one task waits for another
 
@@ -217,6 +239,8 @@ numbered version.
 ## What buildhand will not do
 
 - Merge without your explicit acceptance, or while a check is failing.
+- Change or undo a setting in an outside tool for a task without your yes to that one change, or enter a
+  password, key or token for you.
 - Create a repository, or change your Jira project, during setup. Those steps stay with
   you. The only things setup adds to your GitHub account are its labels, issues for tasks you move
   there and, if you choose a project board, either a new board or the columns, priorities and view your
@@ -247,6 +271,7 @@ that the instructions fit together, not that they work when followed. What to kn
 - Keeping a split task as the parent of its parts is new, and has not been tried with a real Jira project.
 - Flagging blocked tasks in Jira follows how Jira describes its flag, and has not been tried on a real
   project.
+- Tasks that change settings in an outside tool are new, and have not been tried with a tool other than GitHub.
 - Moving tasks to another tracker is new, and has not been tried with a real Jira project.
 - In a repository you cannot write to, cofounder cannot see who has write access. It relies on
   GitHub's own note of who is a member, which is a weaker check. Someone who keeps their membership of
